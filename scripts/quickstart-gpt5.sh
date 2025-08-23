@@ -3,17 +3,17 @@
 # quickstart-gpt5.sh - One-command setup for CCR×GPT-5 integration
 # 
 # Purpose: Give contributors a reproducible setup to run the CCR×GPT-5 PR stack locally
-#          Pins to specific branches/commits with the fixes for GPT-5 compatibility
+#          Uses PR branches with ALL combined work: PR #28 (LLMS) + PR #677 (CCR)
 #
 # Usage:
 #   export OPENAI_API_KEY=sk-...
 #   bash quickstart-gpt5.sh
 #
 # This script will:
-# 1. Clone/update both repos to the fixed branches
-# 2. Build LLMS with GPT-5 normalization fixes
-# 3. Link LLMS to CCR using yalc (following dev-workflow pattern)
-# 4. Build CCR with the linked package
+# 1. Clone/update both repos to PR branches with ALL combined fixes
+# 2. Build LLMS with GPT-5 normalization + reasoning + tool conversion
+# 3. Link LLMS to CCR using yalc (following dev-workflow pattern)  
+# 4. Build CCR with inline reasoning control enhancements
 # 5. Use existing CCR config.json with env-var interpolation
 # 6. Provide clear next steps for testing
 
@@ -34,9 +34,9 @@ echo ""
 # Configuration
 LLMS_REPO="https://github.com/semikolon/llms.git"
 CCR_REPO="https://github.com/semikolon/claude-code-router.git"
-LLMS_BRANCH="fix/gpt5-openai-normalization"
-LLMS_COMMIT="328f658"  # The commit with our fixes
-CCR_BRANCH="main"
+LLMS_BRANCH="review/llms-pr1-head"  # PR #28 with all combined work
+LLMS_COMMIT="eb1424e"  # Latest commit with normalization + all PR work  
+CCR_BRANCH="review/ccr-pr1-head"  # PR #677 with CCR enhancements
 WORK_DIR="${HOME}/gpt5-test"
 CCR_CONFIG="${HOME}/.claude-code-router/config.json"
 
