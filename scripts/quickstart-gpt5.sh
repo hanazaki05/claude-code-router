@@ -2,18 +2,18 @@
 #
 # quickstart-gpt5.sh - One-command setup for CCR×GPT-5 integration
 # 
-# Purpose: Give contributors a reproducible setup to run the CCR×GPT-5 PR stack locally
-#          Uses PR branches with ALL combined work: PR #28 (LLMS) + PR #677 (CCR)
+# Purpose: Give contributors a reproducible setup to run the CCR×GPT-5 PR stack locally  
+#          Uses feature/dev-workflow-docs branches with ALL 6 PRs combined
 #
 # Usage:
 #   export OPENAI_API_KEY=sk-...
 #   bash quickstart-gpt5.sh
 #
 # This script will:
-# 1. Clone/update both repos to PR branches with ALL combined fixes
-# 2. Build LLMS with GPT-5 normalization + reasoning + tool conversion
+# 1. Clone/update both repos to feature/dev-workflow-docs (contains ALL 6 PRs)
+# 2. Build LLMS with complete GPT-5 integration (normalization + reasoning + docs)
 # 3. Link LLMS to CCR using yalc (following dev-workflow pattern)  
-# 4. Build CCR with inline reasoning control enhancements
+# 4. Build CCR with complete enhancements (reasoning tokens + docs + workflows)
 # 5. Use existing CCR config.json with env-var interpolation
 # 6. Provide clear next steps for testing
 
@@ -34,9 +34,9 @@ echo ""
 # Configuration
 LLMS_REPO="https://github.com/semikolon/llms.git"
 CCR_REPO="https://github.com/semikolon/claude-code-router.git"
-LLMS_BRANCH="review/llms-pr1-head"  # PR #28 with all combined work
-LLMS_COMMIT="eb1424e"  # Latest commit with normalization + all PR work  
-CCR_BRANCH="review/ccr-pr1-head"  # PR #677 with CCR enhancements
+LLMS_BRANCH="feature/dev-workflow-docs"  # Latest branch with ALL 6 PRs included
+LLMS_COMMIT="defcf67"  # Latest commit with all PR work combined
+CCR_BRANCH="feature/dev-workflow-docs"  # Latest CCR branch with all enhancements
 WORK_DIR="${HOME}/gpt5-test"
 CCR_CONFIG="${HOME}/.claude-code-router/config.json"
 
