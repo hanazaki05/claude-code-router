@@ -34,9 +34,9 @@ echo ""
 # Configuration
 LLMS_REPO="https://github.com/semikolon/llms.git"
 CCR_REPO="https://github.com/semikolon/claude-code-router.git"
-LLMS_BRANCH="review/llms-pr1-head"  # Has critical normalization fixes (eb1424e)
-LLMS_COMMIT="eb1424e"  # MUST include normalization fixes for GPT-5 API compatibility
-CCR_BRANCH="feature/dev-workflow-docs"  # Latest CCR branch with all enhancements
+LLMS_BRANCH="gpt5-complete-integration"  # Unified branch with ALL 6 PRs combined (FIXED dead code)
+LLMS_COMMIT="3e7629e"  # Fixed version - no dead code, all functionality working
+CCR_BRANCH="gpt5-complete-integration"  # Unified CCR branch with all enhancements
 WORK_DIR="${HOME}/gpt5-test"
 CCR_CONFIG="${HOME}/.claude-code-router/config.json"
 
