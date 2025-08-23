@@ -34,6 +34,17 @@ Then, install Claude Code Router:
 npm install -g @musistudio/claude-code-router
 ```
 
+#### Quick Start with GPT-5
+
+For testing GPT-5 integration with the latest fixes for image handling and tool calling:
+
+```shell
+export OPENAI_API_KEY=sk-...
+curl -fsSL https://raw.githubusercontent.com/semikolon/claude-code-router/main/scripts/quickstart-gpt5.sh | bash
+```
+
+This script automatically sets up both repositories with GPT-5 compatibility fixes and provides smoke tests to verify everything works correctly.
+
 ### 2. Configuration
 
 Create and configure your `~/.claude-code-router/config.json` file. For more details, you can refer to `config.example.json`.

@@ -5252,7 +5252,7 @@ var require_modifiers = __commonJS({
       var nv;
       var ov;
       var oov = null;
-      var wc = null;
+      var wc2 = null;
       var kIsWc;
       var wcov;
       var consecutive = false;
@@ -5265,19 +5265,19 @@ var require_modifiers = __commonJS({
         depth += 1;
         k = afterPath[i];
         oov = ov;
-        if (k !== "*" && !wc && !(typeof n === "object" && k in n)) {
+        if (k !== "*" && !wc2 && !(typeof n === "object" && k in n)) {
           break;
         }
         if (k === "*") {
-          if (wc === "*") {
+          if (wc2 === "*") {
             consecutive = true;
           }
-          wc = k;
+          wc2 = k;
           if (i !== lastPathIndex) {
             continue;
           }
         }
-        if (wc) {
+        if (wc2) {
           const wcKeys = Object.keys(n);
           for (var j = 0; j < wcKeys.length; j++) {
             const wck = wcKeys[j];
@@ -5313,7 +5313,7 @@ var require_modifiers = __commonJS({
               }
             }
           }
-          wc = null;
+          wc2 = null;
         } else {
           ov = n[k];
           redactPathCurrent = node(redactPathCurrent, k, depth);
@@ -5826,28 +5826,28 @@ var require_atomic_sleep = __commonJS({
   "node_modules/atomic-sleep/index.js"(exports2, module2) {
     "use strict";
     if (typeof SharedArrayBuffer !== "undefined" && typeof Atomics !== "undefined") {
-      let sleep = function(ms) {
-        const valid = ms > 0 && ms < Infinity;
+      let sleep = function(ms2) {
+        const valid = ms2 > 0 && ms2 < Infinity;
         if (valid === false) {
-          if (typeof ms !== "number" && typeof ms !== "bigint") {
+          if (typeof ms2 !== "number" && typeof ms2 !== "bigint") {
             throw TypeError("sleep: ms must be a number");
           }
           throw RangeError("sleep: ms must be a number that is greater than 0 but less than Infinity");
         }
-        Atomics.wait(nil, 0, 0, Number(ms));
+        Atomics.wait(nil, 0, 0, Number(ms2));
       };
       const nil = new Int32Array(new SharedArrayBuffer(4));
       module2.exports = sleep;
     } else {
-      let sleep = function(ms) {
-        const valid = ms > 0 && ms < Infinity;
+      let sleep = function(ms2) {
+        const valid = ms2 > 0 && ms2 < Infinity;
         if (valid === false) {
-          if (typeof ms !== "number" && typeof ms !== "bigint") {
+          if (typeof ms2 !== "number" && typeof ms2 !== "bigint") {
             throw TypeError("sleep: ms must be a number");
           }
           throw RangeError("sleep: ms must be a number that is greater than 0 but less than Infinity");
         }
-        const target = Date.now() + Number(ms);
+        const target = Date.now() + Number(ms2);
         while (target > Date.now()) {
         }
       };
@@ -5860,7 +5860,7 @@ var require_atomic_sleep = __commonJS({
 var require_sonic_boom = __commonJS({
   "node_modules/sonic-boom/index.js"(exports2, module2) {
     "use strict";
-    var fs7 = require("fs");
+    var fs6 = require("fs");
     var EventEmitter = require("events");
     var inherits = require("util").inherits;
     var path7 = require("path");
@@ -5877,7 +5877,7 @@ var require_sonic_boom = __commonJS({
       sonic._opening = true;
       sonic._writing = true;
       sonic._asyncDrainScheduled = false;
-      function fileOpened(err, fd) {
+      function fileOpened(err, fd2) {
         if (err) {
           sonic._reopening = false;
           sonic._writing = false;
@@ -5894,7 +5894,7 @@ var require_sonic_boom = __commonJS({
           return;
         }
         const reopening = sonic._reopening;
-        sonic.fd = fd;
+        sonic.fd = fd2;
         sonic.file = file;
         sonic._reopening = false;
         sonic._opening = false;
@@ -5917,28 +5917,28 @@ var require_sonic_boom = __commonJS({
       const mode = sonic.mode;
       if (sonic.sync) {
         try {
-          if (sonic.mkdir) fs7.mkdirSync(path7.dirname(file), { recursive: true });
-          const fd = fs7.openSync(file, flags, mode);
-          fileOpened(null, fd);
+          if (sonic.mkdir) fs6.mkdirSync(path7.dirname(file), { recursive: true });
+          const fd2 = fs6.openSync(file, flags, mode);
+          fileOpened(null, fd2);
         } catch (err) {
           fileOpened(err);
           throw err;
         }
       } else if (sonic.mkdir) {
-        fs7.mkdir(path7.dirname(file), { recursive: true }, (err) => {
+        fs6.mkdir(path7.dirname(file), { recursive: true }, (err) => {
           if (err) return fileOpened(err);
-          fs7.open(file, flags, mode, fileOpened);
+          fs6.open(file, flags, mode, fileOpened);
         });
       } else {
-        fs7.open(file, flags, mode, fileOpened);
+        fs6.open(file, flags, mode, fileOpened);
       }
     }
     function SonicBoom(opts) {
       if (!(this instanceof SonicBoom)) {
         return new SonicBoom(opts);
       }
-      let { fd, dest, minLength, maxLength, maxWrite, periodicFlush, sync, append = true, mkdir: mkdir2, retryEAGAIN, fsync, contentMode, mode } = opts || {};
-      fd = fd || dest;
+      let { fd: fd2, dest, minLength, maxLength, maxWrite, periodicFlush, sync, append = true, mkdir: mkdir2, retryEAGAIN, fsync, contentMode, mode } = opts || {};
+      fd2 = fd2 || dest;
       this._len = 0;
       this.fd = -1;
       this._bufs = [];
@@ -5971,24 +5971,24 @@ var require_sonic_boom = __commonJS({
         this.flush = flushBuffer;
         this.flushSync = flushBufferSync;
         this._actualWrite = actualWriteBuffer;
-        fsWriteSync = () => fs7.writeSync(this.fd, this._writingBuf);
-        fsWrite = () => fs7.write(this.fd, this._writingBuf, this.release);
+        fsWriteSync = () => fs6.writeSync(this.fd, this._writingBuf);
+        fsWrite = () => fs6.write(this.fd, this._writingBuf, this.release);
       } else if (contentMode === void 0 || contentMode === kContentModeUtf8) {
         this._writingBuf = "";
         this.write = write;
         this.flush = flush;
         this.flushSync = flushSync;
         this._actualWrite = actualWrite;
-        fsWriteSync = () => fs7.writeSync(this.fd, this._writingBuf, "utf8");
-        fsWrite = () => fs7.write(this.fd, this._writingBuf, "utf8", this.release);
+        fsWriteSync = () => fs6.writeSync(this.fd, this._writingBuf, "utf8");
+        fsWrite = () => fs6.write(this.fd, this._writingBuf, "utf8", this.release);
       } else {
         throw new Error(`SonicBoom supports "${kContentModeUtf8}" and "${kContentModeBuffer}", but passed ${contentMode}`);
       }
-      if (typeof fd === "number") {
-        this.fd = fd;
+      if (typeof fd2 === "number") {
+        this.fd = fd2;
         process.nextTick(() => this.emit("ready"));
-      } else if (typeof fd === "string") {
-        openFile(fd, this);
+      } else if (typeof fd2 === "string") {
+        openFile(fd2, this);
       } else {
         throw new Error("SonicBoom supports only file descriptors and files");
       }
@@ -6036,7 +6036,7 @@ var require_sonic_boom = __commonJS({
           }
         }
         if (this._fsync) {
-          fs7.fsyncSync(this.fd);
+          fs6.fsyncSync(this.fd);
         }
         const len = this._len;
         if (this._reopening) {
@@ -6148,7 +6148,7 @@ var require_sonic_boom = __commonJS({
       const onDrain = () => {
         if (!this._fsync) {
           try {
-            fs7.fsync(this.fd, (err) => {
+            fs6.fsync(this.fd, (err) => {
               this._flushPending = false;
               cb(err);
             });
@@ -6247,10 +6247,10 @@ var require_sonic_boom = __commonJS({
       if (this._writing) {
         return;
       }
-      const fd = this.fd;
+      const fd2 = this.fd;
       this.once("ready", () => {
-        if (fd !== this.fd) {
-          fs7.close(fd, (err) => {
+        if (fd2 !== this.fd) {
+          fs6.close(fd2, (err) => {
             if (err) {
               return this.emit("error", err);
             }
@@ -6299,7 +6299,7 @@ var require_sonic_boom = __commonJS({
           buf = this._bufs[0];
         }
         try {
-          const n = fs7.writeSync(this.fd, buf, "utf8");
+          const n = fs6.writeSync(this.fd, buf, "utf8");
           const releasedBufObj = releaseWritingBuf(buf, this._len, n);
           buf = releasedBufObj.writingBuf;
           this._len = releasedBufObj.len;
@@ -6315,7 +6315,7 @@ var require_sonic_boom = __commonJS({
         }
       }
       try {
-        fs7.fsyncSync(this.fd);
+        fs6.fsyncSync(this.fd);
       } catch {
       }
     }
@@ -6336,7 +6336,7 @@ var require_sonic_boom = __commonJS({
           buf = mergeBuf(this._bufs[0], this._lens[0]);
         }
         try {
-          const n = fs7.writeSync(this.fd, buf);
+          const n = fs6.writeSync(this.fd, buf);
           buf = buf.subarray(n);
           this._len = Math.max(this._len - n, 0);
           if (buf.length <= 0) {
@@ -6364,13 +6364,13 @@ var require_sonic_boom = __commonJS({
       this._writingBuf = this._writingBuf || this._bufs.shift() || "";
       if (this.sync) {
         try {
-          const written = fs7.writeSync(this.fd, this._writingBuf, "utf8");
+          const written = fs6.writeSync(this.fd, this._writingBuf, "utf8");
           release(null, written);
         } catch (err) {
           release(err);
         }
       } else {
-        fs7.write(this.fd, this._writingBuf, "utf8", release);
+        fs6.write(this.fd, this._writingBuf, "utf8", release);
       }
     }
     function actualWriteBuffer() {
@@ -6379,7 +6379,7 @@ var require_sonic_boom = __commonJS({
       this._writingBuf = this._writingBuf.length ? this._writingBuf : mergeBuf(this._bufs.shift(), this._lens.shift());
       if (this.sync) {
         try {
-          const written = fs7.writeSync(this.fd, this._writingBuf);
+          const written = fs6.writeSync(this.fd, this._writingBuf);
           release(null, written);
         } catch (err) {
           release(err);
@@ -6388,7 +6388,7 @@ var require_sonic_boom = __commonJS({
         if (kCopyBuffer) {
           this._writingBuf = Buffer.from(this._writingBuf);
         }
-        fs7.write(this.fd, this._writingBuf, release);
+        fs6.write(this.fd, this._writingBuf, release);
       }
     }
     function actualClose(sonic) {
@@ -6404,12 +6404,12 @@ var require_sonic_boom = __commonJS({
       sonic._lens = [];
       assert(typeof sonic.fd === "number", `sonic.fd must be a number, got ${typeof sonic.fd}`);
       try {
-        fs7.fsync(sonic.fd, closeWrapped);
+        fs6.fsync(sonic.fd, closeWrapped);
       } catch {
       }
       function closeWrapped() {
         if (sonic.fd !== 1 && sonic.fd !== 2) {
-          fs7.close(sonic.fd, done);
+          fs6.close(sonic.fd, done);
         } else {
           done();
         }
@@ -7508,9 +7508,9 @@ var require_tools = __commonJS({
       };
     }
     function normalizeDestFileDescriptor(destination) {
-      const fd = Number(destination);
-      if (typeof destination === "string" && Number.isFinite(fd)) {
-        return fd;
+      const fd2 = Number(destination);
+      if (typeof destination === "string" && Number.isFinite(fd2)) {
+        return fd2;
       }
       if (destination === void 0) {
         return 1;
@@ -11573,17 +11573,17 @@ var require_proxy_addr = __commonJS({
       if (!isip(str)) {
         throw new TypeError("invalid IP address: " + str);
       }
-      let ip = parseip(str);
-      if (pos === -1 && ip.kind() === "ipv6" && ip.isIPv4MappedAddress()) {
-        ip = ip.toIPv4Address();
+      let ip2 = parseip(str);
+      if (pos === -1 && ip2.kind() === "ipv6" && ip2.isIPv4MappedAddress()) {
+        ip2 = ip2.toIPv4Address();
       }
-      const max = ip.kind() === "ipv6" ? 128 : 32;
+      const max = ip2.kind() === "ipv6" ? 128 : 32;
       let range = pos !== -1 ? note.substring(pos + 1, note.length) : null;
       if (range === null) {
         range = max;
       } else if (DIGIT_REGEXP.test(range)) {
         range = parseInt(range, 10);
-      } else if (ip.kind() === "ipv4" && isip(range)) {
+      } else if (ip2.kind() === "ipv4" && isip(range)) {
         range = parseNetmask(range);
       } else {
         range = null;
@@ -11591,12 +11591,12 @@ var require_proxy_addr = __commonJS({
       if (range <= 0 || range > max) {
         throw new TypeError("invalid range on address: " + note);
       }
-      return [ip, range];
+      return [ip2, range];
     }
     function parseNetmask(netmask) {
-      const ip = parseip(netmask);
-      const kind = ip.kind();
-      return kind === "ipv4" ? ip.prefixLengthFromSubnetMask() : null;
+      const ip2 = parseip(netmask);
+      const kind = ip2.kind();
+      return kind === "ipv4" ? ip2.prefixLengthFromSubnetMask() : null;
     }
     function proxyaddr(req, trust) {
       if (!req) {
@@ -11615,21 +11615,21 @@ var require_proxy_addr = __commonJS({
     function trustMulti(subnets) {
       return function trust(addr) {
         if (!isip(addr)) return false;
-        const ip = parseip(addr);
+        const ip2 = parseip(addr);
         let ipconv;
-        const kind = ip.kind();
+        const kind = ip2.kind();
         for (var i = 0; i < subnets.length; i++) {
           const subnet = subnets[i];
           const subnetip = subnet[0];
           const subnetkind = subnetip.kind();
           const subnetrange = subnet[1];
-          let trusted = ip;
+          let trusted = ip2;
           if (kind !== subnetkind) {
-            if (subnetkind === "ipv4" && !ip.isIPv4MappedAddress()) {
+            if (subnetkind === "ipv4" && !ip2.isIPv4MappedAddress()) {
               continue;
             }
             if (!ipconv) {
-              ipconv = subnetkind === "ipv4" ? ip.toIPv4Address() : ip.toIPv4MappedAddress();
+              ipconv = subnetkind === "ipv4" ? ip2.toIPv4Address() : ip2.toIPv4MappedAddress();
             }
             trusted = ipconv;
           }
@@ -11647,15 +11647,15 @@ var require_proxy_addr = __commonJS({
       const subnetrange = subnet[1];
       return function trust(addr) {
         if (!isip(addr)) return false;
-        let ip = parseip(addr);
-        const kind = ip.kind();
+        let ip2 = parseip(addr);
+        const kind = ip2.kind();
         if (kind !== subnetkind) {
-          if (subnetisipv4 && !ip.isIPv4MappedAddress()) {
+          if (subnetisipv4 && !ip2.isIPv4MappedAddress()) {
             return false;
           }
-          ip = subnetisipv4 ? ip.toIPv4Address() : ip.toIPv4MappedAddress();
+          ip2 = subnetisipv4 ? ip2.toIPv4Address() : ip2.toIPv4MappedAddress();
         }
-        return ip.match(subnetip, subnetrange);
+        return ip2.match(subnetip, subnetrange);
       };
     }
   }
@@ -17331,12 +17331,12 @@ var require_core = __commonJS({
     };
     var MAX_EXPRESSION = 200;
     function requiredOptions(o) {
-      var _a, _b, _c2, _d, _e, _f, _g, _h2, _j, _k, _l2, _m, _o, _p, _q, _r, _s2, _t, _u2, _v, _w, _x, _y, _z, _02;
+      var _a, _b, _c, _d2, _e, _f, _g, _h2, _j, _k, _l2, _m, _o, _p, _q, _r, _s2, _t, _u2, _v, _w, _x, _y, _z, _02;
       const s = o.strict;
       const _optz = (_a = o.code) === null || _a === void 0 ? void 0 : _a.optimize;
       const optimize = _optz === true || _optz === void 0 ? 1 : _optz || 0;
-      const regExp = (_c2 = (_b = o.code) === null || _b === void 0 ? void 0 : _b.regExp) !== null && _c2 !== void 0 ? _c2 : defaultRegExp;
-      const uriResolver = (_d = o.uriResolver) !== null && _d !== void 0 ? _d : uri_1.default;
+      const regExp = (_c = (_b = o.code) === null || _b === void 0 ? void 0 : _b.regExp) !== null && _c !== void 0 ? _c : defaultRegExp;
+      const uriResolver = (_d2 = o.uriResolver) !== null && _d2 !== void 0 ? _d2 : uri_1.default;
       return {
         strictSchema: (_f = (_e = o.strictSchema) !== null && _e !== void 0 ? _e : s) !== null && _f !== void 0 ? _f : true,
         strictNumbers: (_h2 = (_g = o.strictNumbers) !== null && _g !== void 0 ? _g : s) !== null && _h2 !== void 0 ? _h2 : true,
@@ -20194,12 +20194,12 @@ var require_dist2 = __commonJS({
         throw new Error(`Unknown format "${name}"`);
       return f;
     };
-    function addFormats(ajv, list, fs7, exportName) {
+    function addFormats(ajv, list, fs6, exportName) {
       var _a;
       var _b;
       (_a = (_b = ajv.opts.code).formats) !== null && _a !== void 0 ? _a : _b.formats = (0, codegen_1._)`require("ajv-formats/dist/formats").${exportName}`;
       for (const f of list)
-        ajv.addFormat(f, fs7[f]);
+        ajv.addFormat(f, fs6[f]);
     }
     module2.exports = exports2 = formatsPlugin;
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -20355,9 +20355,9 @@ var require_schema_validator = __commonJS({
           } else {
             var valid0 = true;
             const len0 = data.length;
-            for (let i0 = 0; i0 < len0; i0++) {
+            for (let i02 = 0; i02 < len0; i02++) {
               const _errs1 = errors;
-              if (!root1.validate(data[i0], { instancePath: instancePath + "/" + i0, parentData: data, parentDataProperty: i0, rootData })) {
+              if (!root1.validate(data[i02], { instancePath: instancePath + "/" + i02, parentData: data, parentDataProperty: i02, rootData })) {
                 vErrors = vErrors === null ? root1.validate.errors : vErrors.concat(root1.validate.errors);
                 errors = vErrors.length;
               }
@@ -20777,10 +20777,10 @@ var require_schema_validator = __commonJS({
                                                               if (Array.isArray(data24)) {
                                                                 var valid6 = true;
                                                                 const len0 = data24.length;
-                                                                for (let i0 = 0; i0 < len0; i0++) {
+                                                                for (let i02 = 0; i02 < len0; i02++) {
                                                                   const _errs52 = errors;
-                                                                  if (typeof data24[i0] !== "string") {
-                                                                    validate10.errors = [{ instancePath: instancePath + "/required/" + i0, schemaPath: "#/definitions/stringArray/items/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
+                                                                  if (typeof data24[i02] !== "string") {
+                                                                    validate10.errors = [{ instancePath: instancePath + "/required/" + i02, schemaPath: "#/definitions/stringArray/items/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
                                                                     return false;
                                                                   }
                                                                   var valid6 = _errs52 === errors;
@@ -25930,19 +25930,19 @@ var require_range = __commonJS({
     var replaceCaret = (comp, options) => {
       debug("caret", comp, options);
       const r = options.loose ? re[t.CARETLOOSE] : re[t.CARET];
-      const z = options.includePrerelease ? "-0" : "";
+      const z2 = options.includePrerelease ? "-0" : "";
       return comp.replace(r, (_, M, m, p, pr) => {
         debug("caret", comp, _, M, m, p, pr);
         let ret;
         if (isX(M)) {
           ret = "";
         } else if (isX(m)) {
-          ret = `>=${M}.0.0${z} <${+M + 1}.0.0-0`;
+          ret = `>=${M}.0.0${z2} <${+M + 1}.0.0-0`;
         } else if (isX(p)) {
           if (M === "0") {
-            ret = `>=${M}.${m}.0${z} <${M}.${+m + 1}.0-0`;
+            ret = `>=${M}.${m}.0${z2} <${M}.${+m + 1}.0-0`;
           } else {
-            ret = `>=${M}.${m}.0${z} <${+M + 1}.0.0-0`;
+            ret = `>=${M}.${m}.0${z2} <${+M + 1}.0.0-0`;
           }
         } else if (pr) {
           debug("replaceCaret pr", pr);
@@ -25959,9 +25959,9 @@ var require_range = __commonJS({
           debug("no pr");
           if (M === "0") {
             if (m === "0") {
-              ret = `>=${M}.${m}.${p}${z} <${M}.${m}.${+p + 1}-0`;
+              ret = `>=${M}.${m}.${p}${z2} <${M}.${m}.${+p + 1}-0`;
             } else {
-              ret = `>=${M}.${m}.${p}${z} <${M}.${+m + 1}.0-0`;
+              ret = `>=${M}.${m}.${p}${z2} <${M}.${+m + 1}.0-0`;
             }
           } else {
             ret = `>=${M}.${m}.${p} <${+M + 1}.0.0-0`;
@@ -25981,9 +25981,9 @@ var require_range = __commonJS({
       return comp.replace(r, (ret, gtlt, M, m, p, pr) => {
         debug("xRange", comp, ret, gtlt, M, m, p, pr);
         const xM = isX(M);
-        const xm = xM || isX(m);
-        const xp2 = xm || isX(p);
-        const anyX = xp2;
+        const xm2 = xM || isX(m);
+        const xp = xm2 || isX(p);
+        const anyX = xp;
         if (gtlt === "=" && anyX) {
           gtlt = "";
         }
@@ -25995,13 +25995,13 @@ var require_range = __commonJS({
             ret = "*";
           }
         } else if (gtlt && anyX) {
-          if (xm) {
+          if (xm2) {
             m = 0;
           }
           p = 0;
           if (gtlt === ">") {
             gtlt = ">=";
-            if (xm) {
+            if (xm2) {
               M = +M + 1;
               m = 0;
               p = 0;
@@ -26011,7 +26011,7 @@ var require_range = __commonJS({
             }
           } else if (gtlt === "<=") {
             gtlt = "<";
-            if (xm) {
+            if (xm2) {
               M = +M + 1;
             } else {
               m = +m + 1;
@@ -26021,9 +26021,9 @@ var require_range = __commonJS({
             pr = "-0";
           }
           ret = `${gtlt + M}.${m}.${p}${pr}`;
-        } else if (xm) {
+        } else if (xm2) {
           ret = `>=${M}.0.0${pr} <${+M + 1}.0.0-0`;
-        } else if (xp2) {
+        } else if (xp) {
           ret = `>=${M}.${m}.0${pr} <${M}.${+m + 1}.0-0`;
         }
         debug("xRange return", ret);
@@ -27909,11 +27909,11 @@ var require_util3 = __commonJS({
       });
     };
     exports2.tokenizeClass = (str, regexpStr) => {
-      var _a, _b, _c2, _d, _e, _f, _g;
+      var _a, _b, _c, _d2, _e, _f, _g;
       let tokens = [], rs, c;
       const regexp = /\\(?:(w)|(d)|(s)|(W)|(D)|(S))|((?:(?:\\)(.)|([^\]\\]))-(((?:\\)])|(((?:\\)?([^\]])))))|(\])|(?:\\)?([^])/g;
       while ((rs = regexp.exec(str)) !== null) {
-        const p = (_g = (_f = (_e = (_d = (_c2 = (_b = (_a = rs[1] && sets.words()) !== null && _a !== void 0 ? _a : rs[2] && sets.ints()) !== null && _b !== void 0 ? _b : rs[3] && sets.whitespace()) !== null && _c2 !== void 0 ? _c2 : rs[4] && sets.notWords()) !== null && _d !== void 0 ? _d : rs[5] && sets.notInts()) !== null && _e !== void 0 ? _e : rs[6] && sets.notWhitespace()) !== null && _f !== void 0 ? _f : rs[7] && {
+        const p = (_g = (_f = (_e = (_d2 = (_c = (_b = (_a = rs[1] && sets.words()) !== null && _a !== void 0 ? _a : rs[2] && sets.ints()) !== null && _b !== void 0 ? _b : rs[3] && sets.whitespace()) !== null && _c !== void 0 ? _c : rs[4] && sets.notWords()) !== null && _d2 !== void 0 ? _d2 : rs[5] && sets.notInts()) !== null && _e !== void 0 ? _e : rs[6] && sets.notWhitespace()) !== null && _f !== void 0 ? _f : rs[7] && {
           type: types_1.types.RANGE,
           from: (rs[8] || rs[9]).charCodeAt(0),
           to: (c = rs[10]).charCodeAt(c.length - 1)
@@ -35113,7 +35113,7 @@ var require_package2 = __commonJS({
 // node_modules/dotenv/lib/main.js
 var require_main = __commonJS({
   "node_modules/dotenv/lib/main.js"(exports2, module2) {
-    var fs7 = require("fs");
+    var fs6 = require("fs");
     var path7 = require("path");
     var os2 = require("os");
     var crypto2 = require("crypto");
@@ -35222,7 +35222,7 @@ var require_main = __commonJS({
       if (options && options.path && options.path.length > 0) {
         if (Array.isArray(options.path)) {
           for (const filepath of options.path) {
-            if (fs7.existsSync(filepath)) {
+            if (fs6.existsSync(filepath)) {
               possibleVaultPath = filepath.endsWith(".vault") ? filepath : `${filepath}.vault`;
             }
           }
@@ -35232,7 +35232,7 @@ var require_main = __commonJS({
       } else {
         possibleVaultPath = path7.resolve(process.cwd(), ".env.vault");
       }
-      if (fs7.existsSync(possibleVaultPath)) {
+      if (fs6.existsSync(possibleVaultPath)) {
         return possibleVaultPath;
       }
       return null;
@@ -35281,7 +35281,7 @@ var require_main = __commonJS({
       const parsedAll = {};
       for (const path8 of optionPaths) {
         try {
-          const parsed = DotenvModule.parse(fs7.readFileSync(path8, { encoding }));
+          const parsed = DotenvModule.parse(fs6.readFileSync(path8, { encoding }));
           DotenvModule.populate(parsedAll, parsed, options);
         } catch (e) {
           if (debug) {
@@ -40546,7 +40546,7 @@ var require_formdata_parser = __commonJS({
     var assert = require("node:assert");
     var formDataNameBuffer = Buffer.from('form-data; name="');
     var filenameBuffer = Buffer.from("filename");
-    var dd2 = Buffer.from("--");
+    var dd = Buffer.from("--");
     var ddcrlf = Buffer.from("--\r\n");
     function isAsciiString(chars) {
       for (let i = 0; i < chars.length; ++i) {
@@ -40562,8 +40562,8 @@ var require_formdata_parser = __commonJS({
         return false;
       }
       for (let i = 0; i < length; ++i) {
-        const cp2 = boundary.charCodeAt(i);
-        if (!(cp2 >= 48 && cp2 <= 57 || cp2 >= 65 && cp2 <= 90 || cp2 >= 97 && cp2 <= 122 || cp2 === 39 || cp2 === 45 || cp2 === 95)) {
+        const cp = boundary.charCodeAt(i);
+        if (!(cp >= 48 && cp <= 57 || cp >= 65 && cp <= 90 || cp >= 97 && cp <= 122 || cp === 39 || cp === 45 || cp === 95)) {
           return false;
         }
       }
@@ -40594,7 +40594,7 @@ var require_formdata_parser = __commonJS({
         } else {
           throw parsingError("expected a value starting with -- and the boundary");
         }
-        if (position.position === input.length - 2 && bufferStartsWith(input, dd2, position) || position.position === input.length - 4 && bufferStartsWith(input, ddcrlf, position)) {
+        if (position.position === input.length - 2 && bufferStartsWith(input, dd, position) || position.position === input.length - 4 && bufferStartsWith(input, ddcrlf, position)) {
           return entryList;
         }
         if (input[position.position] !== 13 || input[position.position + 1] !== 10) {
@@ -41045,17 +41045,17 @@ Content-Type: ${value.type || "application/octet-stream"}\r
               switch (mimeType.essence) {
                 case "multipart/form-data": {
                   const parsed = multipartFormDataParser(value, mimeType);
-                  const fd = new FormData2();
-                  setFormDataState(fd, parsed);
-                  return fd;
+                  const fd2 = new FormData2();
+                  setFormDataState(fd2, parsed);
+                  return fd2;
                 }
                 case "application/x-www-form-urlencoded": {
                   const entries = new URLSearchParams(value.toString());
-                  const fd = new FormData2();
+                  const fd2 = new FormData2();
                   for (const [name, value2] of entries) {
-                    fd.append(name, value2);
+                    fd2.append(name, value2);
                   }
-                  return fd;
+                  return fd2;
                 }
               }
             }
@@ -43170,9 +43170,9 @@ var require_client = __commonJS({
       if (hostname[0] === "[") {
         const idx = hostname.indexOf("]");
         assert(idx !== -1);
-        const ip = hostname.substring(1, idx);
-        assert(net.isIPv6(ip));
-        hostname = ip;
+        const ip2 = hostname.substring(1, idx);
+        assert(net.isIPv6(ip2));
+        hostname = ip2;
       }
       client[kConnecting] = true;
       if (channels.beforeConnect.hasSubscribers) {
@@ -48278,14 +48278,14 @@ var require_dns = __commonJS({
             }
             this.setRecords(origin, addresses);
             const records = this.#records.get(origin.hostname);
-            const ip = this.pick(
+            const ip2 = this.pick(
               origin,
               records,
               newOpts.affinity
             );
             let port;
-            if (typeof ip.port === "number") {
-              port = `:${ip.port}`;
+            if (typeof ip2.port === "number") {
+              port = `:${ip2.port}`;
             } else if (origin.port !== "") {
               port = `:${origin.port}`;
             } else {
@@ -48293,23 +48293,23 @@ var require_dns = __commonJS({
             }
             cb(
               null,
-              new URL(`${origin.protocol}//${ip.family === 6 ? `[${ip.address}]` : ip.address}${port}`)
+              new URL(`${origin.protocol}//${ip2.family === 6 ? `[${ip2.address}]` : ip2.address}${port}`)
             );
           });
         } else {
-          const ip = this.pick(
+          const ip2 = this.pick(
             origin,
             ips,
             newOpts.affinity
           );
-          if (ip == null) {
+          if (ip2 == null) {
             this.#records.delete(origin.hostname);
             this.runLookup(origin, opts, cb);
             return;
           }
           let port;
-          if (typeof ip.port === "number") {
-            port = `:${ip.port}`;
+          if (typeof ip2.port === "number") {
+            port = `:${ip2.port}`;
           } else if (origin.port !== "") {
             port = `:${origin.port}`;
           } else {
@@ -48317,7 +48317,7 @@ var require_dns = __commonJS({
           }
           cb(
             null,
-            new URL(`${origin.protocol}//${ip.family === 6 ? `[${ip.address}]` : ip.address}${port}`)
+            new URL(`${origin.protocol}//${ip2.family === 6 ? `[${ip2.address}]` : ip2.address}${port}`)
           );
         }
       }
@@ -48342,7 +48342,7 @@ var require_dns = __commonJS({
         );
       }
       #defaultPick(origin, hostnameRecords, affinity) {
-        let ip = null;
+        let ip2 = null;
         const { records, offset } = hostnameRecords;
         let family;
         if (this.dualStack) {
@@ -48364,7 +48364,7 @@ var require_dns = __commonJS({
           family = records[affinity];
         }
         if (family == null || family.ips.length === 0) {
-          return ip;
+          return ip2;
         }
         if (family.offset == null || family.offset === maxInt) {
           family.offset = 0;
@@ -48372,15 +48372,15 @@ var require_dns = __commonJS({
           family.offset++;
         }
         const position = family.offset % family.ips.length;
-        ip = family.ips[position] ?? null;
-        if (ip == null) {
-          return ip;
+        ip2 = family.ips[position] ?? null;
+        if (ip2 == null) {
+          return ip2;
         }
-        if (Date.now() - ip.timestamp > ip.ttl) {
+        if (Date.now() - ip2.timestamp > ip2.ttl) {
           family.ips.splice(position, 1);
           return this.pick(origin, hostnameRecords, affinity);
         }
-        return ip;
+        return ip2;
       }
       pickFamily(origin, ipFamily) {
         const records = this.#records.get(origin.hostname)?.records;
@@ -48397,14 +48397,14 @@ var require_dns = __commonJS({
           family.offset++;
         }
         const position = family.offset % family.ips.length;
-        const ip = family.ips[position] ?? null;
-        if (ip == null) {
-          return ip;
+        const ip2 = family.ips[position] ?? null;
+        if (ip2 == null) {
+          return ip2;
         }
-        if (Date.now() - ip.timestamp > ip.ttl) {
+        if (Date.now() - ip2.timestamp > ip2.ttl) {
           family.ips.splice(position, 1);
         }
-        return ip;
+        return ip2;
       }
       setRecords(origin, addresses) {
         const timestamp = Date.now();
@@ -48456,14 +48456,14 @@ var require_dns = __commonJS({
               }
               this.#firstTry = false;
               const otherFamily = this.#newOrigin.hostname[0] === "[" ? 4 : 6;
-              const ip = this.#state.pickFamily(this.#origin, otherFamily);
-              if (ip == null) {
+              const ip2 = this.#state.pickFamily(this.#origin, otherFamily);
+              if (ip2 == null) {
                 super.onResponseError(controller, err);
                 return;
               }
               let port;
-              if (typeof ip.port === "number") {
-                port = `:${ip.port}`;
+              if (typeof ip2.port === "number") {
+                port = `:${ip2.port}`;
               } else if (this.#origin.port !== "") {
                 port = `:${this.#origin.port}`;
               } else {
@@ -48471,7 +48471,7 @@ var require_dns = __commonJS({
               }
               const dispatchOpts = {
                 ...this.#opts,
-                origin: `${this.#origin.protocol}//${ip.family === 6 ? `[${ip.address}]` : ip.address}${port}`
+                origin: `${this.#origin.protocol}//${ip2.family === 6 ? `[${ip2.address}]` : ip2.address}${port}`
               };
               this.#dispatch(dispatchOpts, this);
               return;
@@ -51104,12 +51104,12 @@ var require_request4 = __commonJS({
     function buildAbort(acRef) {
       return abort;
       function abort() {
-        const ac = acRef.deref();
-        if (ac !== void 0) {
+        const ac2 = acRef.deref();
+        if (ac2 !== void 0) {
           requestFinalizer.unregister(abort);
           this.removeEventListener("abort", abort);
-          ac.abort(this.reason);
-          const controllerList = dependentControllerMap.get(ac.signal);
+          ac2.abort(this.reason);
+          const controllerList = dependentControllerMap.get(ac2.signal);
           if (controllerList !== void 0) {
             if (controllerList.size !== 0) {
               for (const ref of controllerList) {
@@ -51120,7 +51120,7 @@ var require_request4 = __commonJS({
               }
               controllerList.clear();
             }
-            dependentControllerMap.delete(ac.signal);
+            dependentControllerMap.delete(ac2.signal);
           }
         }
       }
@@ -51319,20 +51319,20 @@ var require_request4 = __commonJS({
           signal = init.signal;
         }
         this.#state = request;
-        const ac = new AbortController();
-        this.#signal = ac.signal;
+        const ac2 = new AbortController();
+        this.#signal = ac2.signal;
         if (signal != null) {
           if (signal.aborted) {
-            ac.abort(signal.reason);
+            ac2.abort(signal.reason);
           } else {
-            this[kAbortController] = ac;
-            const acRef = new WeakRef(ac);
+            this[kAbortController] = ac2;
+            const acRef = new WeakRef(ac2);
             const abort = buildAbort(acRef);
             if (abortSignalHasEventHandlerLeakWarning && getMaxListeners(signal) === defaultMaxListeners) {
               setMaxListeners(1500, signal);
             }
             util.addAbortListener(signal, abort);
-            requestFinalizer.register(ac, { signal, abort }, abort);
+            requestFinalizer.register(ac2, { signal, abort }, abort);
           }
         }
         this.#headers = new Headers2(kConstruct);
@@ -51528,23 +51528,23 @@ var require_request4 = __commonJS({
           throw new TypeError("unusable");
         }
         const clonedRequest = cloneRequest(this.#state);
-        const ac = new AbortController();
+        const ac2 = new AbortController();
         if (this.signal.aborted) {
-          ac.abort(this.signal.reason);
+          ac2.abort(this.signal.reason);
         } else {
           let list = dependentControllerMap.get(this.signal);
           if (list === void 0) {
             list = /* @__PURE__ */ new Set();
             dependentControllerMap.set(this.signal, list);
           }
-          const acRef = new WeakRef(ac);
+          const acRef = new WeakRef(ac2);
           list.add(acRef);
           util.addAbortListener(
-            ac.signal,
+            ac2.signal,
             buildAbort(acRef)
           );
         }
-        return fromInnerRequest(clonedRequest, this.#dispatcher, ac.signal, getHeadersGuard(this.#headers));
+        return fromInnerRequest(clonedRequest, this.#dispatcher, ac2.signal, getHeadersGuard(this.#headers));
       }
       [nodeUtil.inspect.custom](depth, options) {
         if (options.depth === null) {
@@ -56101,9 +56101,9 @@ var require_util9 = __commonJS({
       }
       return true;
     }
-    function delay(ms) {
+    function delay(ms2) {
       return new Promise((resolve) => {
-        setTimeout(resolve, ms);
+        setTimeout(resolve, ms2);
       });
     }
     module2.exports = {
@@ -57026,11 +57026,11 @@ var require_commonjs2 = __commonJS({
               if (pad) {
                 const need = width - c.length;
                 if (need > 0) {
-                  const z = new Array(need + 1).join("0");
+                  const z2 = new Array(need + 1).join("0");
                   if (i < 0) {
-                    c = "-" + z + c.slice(1);
+                    c = "-" + z2 + c.slice(1);
                   } else {
-                    c = z + c;
+                    c = z2 + c;
                   }
                 }
               }
@@ -57285,18 +57285,18 @@ var require_ast = __commonJS({
           if (n.type !== "!")
             continue;
           let p = n;
-          let pp2 = p.#parent;
-          while (pp2) {
-            for (let i = p.#parentIndex + 1; !pp2.type && i < pp2.#parts.length; i++) {
+          let pp = p.#parent;
+          while (pp) {
+            for (let i = p.#parentIndex + 1; !pp.type && i < pp.#parts.length; i++) {
               for (const part of n.#parts) {
                 if (typeof part === "string") {
                   throw new Error("string part in extglob AST??");
                 }
-                part.copyIn(pp2.#parts[i]);
+                part.copyIn(pp.#parts[i]);
               }
             }
-            p = pp2;
-            pp2 = p.#parent;
+            p = pp;
+            pp = p.#parent;
           }
         }
         return this;
@@ -57329,8 +57329,8 @@ var require_ast = __commonJS({
           return true;
         const p = this.#parent;
         for (let i = 0; i < this.#parentIndex; i++) {
-          const pp2 = p.#parts[i];
-          if (!(pp2 instanceof _AST && pp2.type === "!")) {
+          const pp = p.#parts[i];
+          if (!(pp instanceof _AST && pp.type === "!")) {
             return false;
           }
         }
@@ -57933,7 +57933,7 @@ var require_commonjs3 = __commonJS({
         const rawGlobParts = this.globSet.map((s) => this.slashSplit(s));
         this.globParts = this.preprocess(rawGlobParts);
         this.debug(this.pattern, this.globParts);
-        let set = this.globParts.map((s, _, __) => {
+        let set = this.globParts.map((s, _, __2) => {
           if (this.isWindows && this.windowsNoMagicRoot) {
             const isUNC = s[0] === "" && s[1] === "" && (s[2] === "?" || !globMagic.test(s[2])) && !globMagic.test(s[3]);
             const isDrive = /^[a-z]:/i.test(s[0]);
@@ -58042,13 +58042,13 @@ var require_commonjs3 = __commonJS({
               parts.pop();
             }
           }
-          let dd2 = 0;
-          while (-1 !== (dd2 = parts.indexOf("..", dd2 + 1))) {
-            const p = parts[dd2 - 1];
+          let dd = 0;
+          while (-1 !== (dd = parts.indexOf("..", dd + 1))) {
+            const p = parts[dd - 1];
             if (p && p !== "." && p !== ".." && p !== "**") {
               didSomething = true;
-              parts.splice(dd2 - 1, 2);
-              dd2 -= 2;
+              parts.splice(dd - 1, 2);
+              dd -= 2;
             }
           }
         } while (didSomething);
@@ -58117,17 +58117,17 @@ var require_commonjs3 = __commonJS({
                 parts.pop();
               }
             }
-            let dd2 = 0;
-            while (-1 !== (dd2 = parts.indexOf("..", dd2 + 1))) {
-              const p = parts[dd2 - 1];
+            let dd = 0;
+            while (-1 !== (dd = parts.indexOf("..", dd + 1))) {
+              const p = parts[dd - 1];
               if (p && p !== "." && p !== ".." && p !== "**") {
                 didSomething = true;
-                const needDot = dd2 === 1 && parts[dd2 + 1] === "**";
+                const needDot = dd === 1 && parts[dd + 1] === "**";
                 const splin = needDot ? ["."] : [];
-                parts.splice(dd2 - 1, 2, ...splin);
+                parts.splice(dd - 1, 2, ...splin);
                 if (parts.length === 0)
                   parts.push("");
-                dd2 -= 2;
+                dd -= 2;
               }
             }
           }
@@ -58219,9 +58219,9 @@ var require_commonjs3 = __commonJS({
           const fdi = fileUNC ? 3 : fileDrive ? 0 : void 0;
           const pdi = patternUNC ? 3 : patternDrive ? 0 : void 0;
           if (typeof fdi === "number" && typeof pdi === "number") {
-            const [fd, pd2] = [file[fdi], pattern[pdi]];
-            if (fd.toLowerCase() === pd2.toLowerCase()) {
-              pattern[pdi] = fd;
+            const [fd2, pd] = [file[fdi], pattern[pdi]];
+            if (fd2.toLowerCase() === pd.toLowerCase()) {
+              pattern[pdi] = fd2;
               if (pdi > fdi) {
                 pattern = pattern.slice(pdi);
               } else if (fdi > pdi) {
@@ -58341,33 +58341,33 @@ var require_commonjs3 = __commonJS({
         const twoStar = options.noglobstar ? star : options.dot ? twoStarDot : twoStarNoDot;
         const flags = new Set(options.nocase ? ["i"] : []);
         let re = set.map((pattern) => {
-          const pp2 = pattern.map((p) => {
+          const pp = pattern.map((p) => {
             if (p instanceof RegExp) {
               for (const f of p.flags.split(""))
                 flags.add(f);
             }
             return typeof p === "string" ? regExpEscape(p) : p === exports2.GLOBSTAR ? exports2.GLOBSTAR : p._src;
           });
-          pp2.forEach((p, i) => {
-            const next = pp2[i + 1];
-            const prev = pp2[i - 1];
+          pp.forEach((p, i) => {
+            const next = pp[i + 1];
+            const prev = pp[i - 1];
             if (p !== exports2.GLOBSTAR || prev === exports2.GLOBSTAR) {
               return;
             }
             if (prev === void 0) {
               if (next !== void 0 && next !== exports2.GLOBSTAR) {
-                pp2[i + 1] = "(?:\\/|" + twoStar + "\\/)?" + next;
+                pp[i + 1] = "(?:\\/|" + twoStar + "\\/)?" + next;
               } else {
-                pp2[i] = twoStar;
+                pp[i] = twoStar;
               }
             } else if (next === void 0) {
-              pp2[i - 1] = prev + "(?:\\/|" + twoStar + ")?";
+              pp[i - 1] = prev + "(?:\\/|" + twoStar + ")?";
             } else if (next !== exports2.GLOBSTAR) {
-              pp2[i - 1] = prev + "(?:\\/|\\/" + twoStar + "\\/)" + next;
-              pp2[i + 1] = exports2.GLOBSTAR;
+              pp[i - 1] = prev + "(?:\\/|\\/" + twoStar + "\\/)" + next;
+              pp[i + 1] = exports2.GLOBSTAR;
             }
           });
-          return pp2.filter((p) => p !== exports2.GLOBSTAR).join("/");
+          return pp.filter((p) => p !== exports2.GLOBSTAR).join("/");
         }).join("|");
         const [open2, close] = set.length > 1 ? ["(?:", ")"] : ["", ""];
         re = "^" + open2 + re + close + "$";
@@ -59468,23 +59468,23 @@ var require_commonjs4 = __commonJS({
         if (this.#isBackgroundFetch(v)) {
           return v;
         }
-        const ac = new AC();
+        const ac2 = new AC();
         const { signal } = options;
-        signal?.addEventListener("abort", () => ac.abort(signal.reason), {
-          signal: ac.signal
+        signal?.addEventListener("abort", () => ac2.abort(signal.reason), {
+          signal: ac2.signal
         });
         const fetchOpts = {
-          signal: ac.signal,
+          signal: ac2.signal,
           options,
           context
         };
         const cb = (v2, updateCache = false) => {
-          const { aborted } = ac.signal;
+          const { aborted } = ac2.signal;
           const ignoreAbort = options.ignoreFetchAbort && v2 !== void 0;
           if (options.status) {
             if (aborted && !updateCache) {
               options.status.fetchAborted = true;
-              options.status.fetchError = ac.signal.reason;
+              options.status.fetchError = ac2.signal.reason;
               if (ignoreAbort)
                 options.status.fetchAbortIgnored = true;
             } else {
@@ -59492,7 +59492,7 @@ var require_commonjs4 = __commonJS({
             }
           }
           if (aborted && !ignoreAbort && !updateCache) {
-            return fetchFail(ac.signal.reason);
+            return fetchFail(ac2.signal.reason);
           }
           const bf2 = p;
           if (this.#valList[index] === p) {
@@ -59518,7 +59518,7 @@ var require_commonjs4 = __commonJS({
           return fetchFail(er);
         };
         const fetchFail = (er) => {
-          const { aborted } = ac.signal;
+          const { aborted } = ac2.signal;
           const allowStaleAborted = aborted && options.allowStaleOnFetchAbort;
           const allowStale = allowStaleAborted || options.allowStaleOnFetchRejection;
           const noDelete = allowStale || options.noDeleteOnFetchRejection;
@@ -59545,7 +59545,7 @@ var require_commonjs4 = __commonJS({
           if (fmp && fmp instanceof Promise) {
             fmp.then((v2) => res(v2 === void 0 ? void 0 : v2), rej);
           }
-          ac.signal.addEventListener("abort", () => {
+          ac2.signal.addEventListener("abort", () => {
             if (!options.ignoreFetchAbort || options.allowStaleOnFetchAbort) {
               res(void 0);
               if (options.allowStaleOnFetchAbort) {
@@ -59558,7 +59558,7 @@ var require_commonjs4 = __commonJS({
           options.status.fetchDispatched = true;
         const p = new Promise(pcall).then(cb, eb);
         const bf = Object.assign(p, {
-          __abortController: ac,
+          __abortController: ac2,
           __staleWhileFetching: v,
           __returned: void 0
         });
@@ -60720,9 +60720,9 @@ var require_commonjs5 = __commonJS({
         this[DISCARDED] = true;
         this[BUFFER].length = 0;
         this[BUFFERLENGTH] = 0;
-        const wc = this;
-        if (typeof wc.close === "function" && !this[CLOSED])
-          wc.close();
+        const wc2 = this;
+        if (typeof wc2.close === "function" && !this[CLOSED])
+          wc2.close();
         if (er)
           this.emit("error", er);
         else
@@ -61907,8 +61907,8 @@ var require_commonjs6 = __commonJS({
        *
        * @internal
        */
-      constructor(cwd = process.cwd(), pathImpl, sep2, { nocase, childrenCacheSize = 16 * 1024, fs: fs7 = defaultFS } = {}) {
-        this.#fs = fsFromOption(fs7);
+      constructor(cwd = process.cwd(), pathImpl, sep2, { nocase, childrenCacheSize = 16 * 1024, fs: fs6 = defaultFS } = {}) {
+        this.#fs = fsFromOption(fs6);
         if (cwd instanceof URL || cwd.startsWith("file://")) {
           cwd = (0, node_url_1.fileURLToPath)(cwd);
         }
@@ -62467,8 +62467,8 @@ var require_commonjs6 = __commonJS({
       /**
        * @internal
        */
-      newRoot(fs7) {
-        return new PathWin32(this.rootPath, IFDIR, void 0, this.roots, this.nocase, this.childrenCache(), { fs: fs7 });
+      newRoot(fs6) {
+        return new PathWin32(this.rootPath, IFDIR, void 0, this.roots, this.nocase, this.childrenCache(), { fs: fs6 });
       }
       /**
        * Return true if the provided path string is an absolute path
@@ -62497,8 +62497,8 @@ var require_commonjs6 = __commonJS({
       /**
        * @internal
        */
-      newRoot(fs7) {
-        return new PathPosix(this.rootPath, IFDIR, void 0, this.roots, this.nocase, this.childrenCache(), { fs: fs7 });
+      newRoot(fs6) {
+        return new PathPosix(this.rootPath, IFDIR, void 0, this.roots, this.nocase, this.childrenCache(), { fs: fs6 });
       }
       /**
        * Return true if the provided path string is an absolute path
@@ -62994,8 +62994,8 @@ var require_processor = __commonJS({
           rp !== ".." && rp !== "" && rp !== ".") {
             this.testString(e, rp, rest.rest(), absolute);
           } else if (rp === "..") {
-            const ep2 = e.parent || e;
-            this.subwalks.add(ep2, rest);
+            const ep = e.parent || e;
+            this.subwalks.add(ep, rest);
           } else if (rp instanceof RegExp) {
             this.testRegExp(e, rp, rest.rest(), absolute);
           }
@@ -64763,14 +64763,14 @@ var require_createHttpError = __commonJS({
 var require_send = __commonJS({
   "node_modules/@fastify/send/lib/send.js"(exports2, module2) {
     "use strict";
-    var fs7 = require("node:fs");
+    var fs6 = require("node:fs");
     var path7 = require("node:path");
     var stream = require("node:stream");
     var debug = require("node:util").debuglog("send");
     var decode = require_fast_decode_uri_component();
     var escapeHtml = require_escape_html();
     var mime = require_mime();
-    var ms = require_dist5();
+    var ms2 = require_dist5();
     var { collapseLeadingSlashes } = require_collapseLeadingSlashes();
     var { containsDotFile } = require_containsDotFile();
     var { contentRange } = require_contentRange();
@@ -64805,7 +64805,7 @@ var require_send = __commonJS({
     function normalizeMaxAge(_maxage) {
       let maxage;
       if (typeof _maxage === "string") {
-        maxage = ms.parse(_maxage);
+        maxage = ms2.parse(_maxage);
       } else {
         maxage = Number(_maxage);
       }
@@ -64972,7 +64972,7 @@ var require_send = __commonJS({
     }
     function tryStat(path8) {
       return new Promise((resolve2) => {
-        fs7.stat(path8, function onstat(error, stat2) {
+        fs6.stat(path8, function onstat(error, stat2) {
           resolve2({ error, stat: stat2 });
         });
       });
@@ -65112,7 +65112,7 @@ var require_send = __commonJS({
           metadata: { path: path8, stat: stat2 }
         };
       }
-      const stream2 = fs7.createReadStream(path8, {
+      const stream2 = fs6.createReadStream(path8, {
         highWaterMark: options.highWaterMark,
         start: offset,
         end: Math.max(offset, offset + len - 1)
@@ -65610,18 +65610,18 @@ var require_dirList = __commonJS({
     "use strict";
     var os2 = require("node:os");
     var path7 = require("node:path");
-    var fs7 = require("node:fs/promises");
+    var fs6 = require("node:fs/promises");
     var fastq = require_queue();
     var fastqConcurrency = Math.max(1, os2.cpus().length - 1);
     var dirList = {
       _getExtendedInfo: async function(dir, info) {
         const depth = dir.split(path7.sep).length;
-        const files = await fs7.readdir(dir);
+        const files = await fs6.readdir(dir);
         const worker = async (filename) => {
           const filePath = path7.join(dir, filename);
           let stats;
           try {
-            stats = await fs7.stat(filePath);
+            stats = await fs6.stat(filePath);
           } catch {
             return;
           }
@@ -65665,7 +65665,7 @@ var require_dirList = __commonJS({
        */
       list: async function(dir, options, dotfiles) {
         const entries = { dirs: [], files: [] };
-        let files = await fs7.readdir(dir);
+        let files = await fs6.readdir(dir);
         if (dotfiles === "deny" || dotfiles === "ignore") {
           files = files.filter((file) => file.charAt(0) !== ".");
         }
@@ -65675,7 +65675,7 @@ var require_dirList = __commonJS({
         const worker = async (filename) => {
           let stats;
           try {
-            stats = await fs7.stat(path7.join(dir, filename));
+            stats = await fs6.stat(path7.join(dir, filename));
           } catch {
             return;
           }
@@ -66713,7 +66713,7 @@ var require_tiktoken = __commonJS({
     var imports = {};
     imports["./tiktoken_bg.js"] = wasm;
     var path7 = require("path");
-    var fs7 = require("fs");
+    var fs6 = require("fs");
     var candidates = __dirname.split(path7.sep).reduce((memo, _, index, array) => {
       const prefix = array.slice(0, index + 1).join(path7.sep) + path7.sep;
       if (!prefix.includes("node_modules" + path7.sep)) {
@@ -66733,7 +66733,7 @@ var require_tiktoken = __commonJS({
     var bytes = null;
     for (const candidate of candidates) {
       try {
-        bytes = fs7.readFileSync(candidate);
+        bytes = fs6.readFileSync(candidate);
         break;
       } catch {
       }
@@ -66781,82 +66781,82 @@ var import_undici = __toESM(require_undici(), 1);
 var import_crypto = require("crypto");
 var import_crypto2 = require("crypto");
 var zy = Object.create;
-var Ba = Object.defineProperty;
-var Vy = Object.getOwnPropertyDescriptor;
-var Ky = Object.getOwnPropertyNames;
-var Yy = Object.getPrototypeOf;
-var Xy = Object.prototype.hasOwnProperty;
+var xa = Object.defineProperty;
+var Jy = Object.getOwnPropertyDescriptor;
+var Vy = Object.getOwnPropertyNames;
+var Ky = Object.getPrototypeOf;
+var Yy = Object.prototype.hasOwnProperty;
 var X = ((r) => typeof require < "u" ? require : typeof Proxy < "u" ? new Proxy(r, { get: (e, t) => (typeof require < "u" ? require : e)[t] }) : r)(function(r) {
   if (typeof require < "u") return require.apply(this, arguments);
   throw Error('Dynamic require of "' + r + '" is not supported');
 });
 var Me = (r, e) => () => (r && (e = r(r = 0)), e);
-var J = (r, e) => () => (e || r((e = { exports: {} }).exports, e), e.exports);
-var Tf = (r, e) => {
-  for (var t in e) Ba(r, t, { get: e[t], enumerable: true });
+var z = (r, e) => () => (e || r((e = { exports: {} }).exports, e), e.exports);
+var vf = (r, e) => {
+  for (var t in e) xa(r, t, { get: e[t], enumerable: true });
 };
-var Qy = (r, e, t, n) => {
-  if (e && typeof e == "object" || typeof e == "function") for (let s of Ky(e)) !Xy.call(r, s) && s !== t && Ba(r, s, { get: () => e[s], enumerable: !(n = Vy(e, s)) || n.enumerable });
+var Xy = (r, e, t, n) => {
+  if (e && typeof e == "object" || typeof e == "function") for (let s of Vy(e)) !Yy.call(r, s) && s !== t && xa(r, s, { get: () => e[s], enumerable: !(n = Jy(e, s)) || n.enumerable });
   return r;
 };
-var zr = (r, e, t) => (t = r != null ? zy(Yy(r)) : {}, Qy(e || !r || !r.__esModule ? Ba(t, "default", { value: r, enumerable: true }) : t, r));
-var Rf = J((cw, ds) => {
-  ds.exports.Space_Separator = /[\u1680\u2000-\u200A\u202F\u205F\u3000]/;
-  ds.exports.ID_Start = /[\xAA\xB5\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0370-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386\u0388-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u048A-\u052F\u0531-\u0556\u0559\u0561-\u0587\u05D0-\u05EA\u05F0-\u05F2\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06E5\u06E6\u06EE\u06EF\u06FA-\u06FC\u06FF\u0710\u0712-\u072F\u074D-\u07A5\u07B1\u07CA-\u07EA\u07F4\u07F5\u07FA\u0800-\u0815\u081A\u0824\u0828\u0840-\u0858\u0860-\u086A\u08A0-\u08B4\u08B6-\u08BD\u0904-\u0939\u093D\u0950\u0958-\u0961\u0971-\u0980\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BD\u09CE\u09DC\u09DD\u09DF-\u09E1\u09F0\u09F1\u09FC\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A59-\u0A5C\u0A5E\u0A72-\u0A74\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABD\u0AD0\u0AE0\u0AE1\u0AF9\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3D\u0B5C\u0B5D\u0B5F-\u0B61\u0B71\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BD0\u0C05-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3D\u0C58-\u0C5A\u0C60\u0C61\u0C80\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBD\u0CDE\u0CE0\u0CE1\u0CF1\u0CF2\u0D05-\u0D0C\u0D0E-\u0D10\u0D12-\u0D3A\u0D3D\u0D4E\u0D54-\u0D56\u0D5F-\u0D61\u0D7A-\u0D7F\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0E01-\u0E30\u0E32\u0E33\u0E40-\u0E46\u0E81\u0E82\u0E84\u0E87\u0E88\u0E8A\u0E8D\u0E94-\u0E97\u0E99-\u0E9F\u0EA1-\u0EA3\u0EA5\u0EA7\u0EAA\u0EAB\u0EAD-\u0EB0\u0EB2\u0EB3\u0EBD\u0EC0-\u0EC4\u0EC6\u0EDC-\u0EDF\u0F00\u0F40-\u0F47\u0F49-\u0F6C\u0F88-\u0F8C\u1000-\u102A\u103F\u1050-\u1055\u105A-\u105D\u1061\u1065\u1066\u106E-\u1070\u1075-\u1081\u108E\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u170C\u170E-\u1711\u1720-\u1731\u1740-\u1751\u1760-\u176C\u176E-\u1770\u1780-\u17B3\u17D7\u17DC\u1820-\u1877\u1880-\u1884\u1887-\u18A8\u18AA\u18B0-\u18F5\u1900-\u191E\u1950-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u1A00-\u1A16\u1A20-\u1A54\u1AA7\u1B05-\u1B33\u1B45-\u1B4B\u1B83-\u1BA0\u1BAE\u1BAF\u1BBA-\u1BE5\u1C00-\u1C23\u1C4D-\u1C4F\u1C5A-\u1C7D\u1C80-\u1C88\u1CE9-\u1CEC\u1CEE-\u1CF1\u1CF5\u1CF6\u1D00-\u1DBF\u1E00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u2071\u207F\u2090-\u209C\u2102\u2107\u210A-\u2113\u2115\u2119-\u211D\u2124\u2126\u2128\u212A-\u212D\u212F-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2C2E\u2C30-\u2C5E\u2C60-\u2CE4\u2CEB-\u2CEE\u2CF2\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D80-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u2E2F\u3005-\u3007\u3021-\u3029\u3031-\u3035\u3038-\u303C\u3041-\u3096\u309D-\u309F\u30A1-\u30FA\u30FC-\u30FF\u3105-\u312E\u3131-\u318E\u31A0-\u31BA\u31F0-\u31FF\u3400-\u4DB5\u4E00-\u9FEA\uA000-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA61F\uA62A\uA62B\uA640-\uA66E\uA67F-\uA69D\uA6A0-\uA6EF\uA717-\uA71F\uA722-\uA788\uA78B-\uA7AE\uA7B0-\uA7B7\uA7F7-\uA801\uA803-\uA805\uA807-\uA80A\uA80C-\uA822\uA840-\uA873\uA882-\uA8B3\uA8F2-\uA8F7\uA8FB\uA8FD\uA90A-\uA925\uA930-\uA946\uA960-\uA97C\uA984-\uA9B2\uA9CF\uA9E0-\uA9E4\uA9E6-\uA9EF\uA9FA-\uA9FE\uAA00-\uAA28\uAA40-\uAA42\uAA44-\uAA4B\uAA60-\uAA76\uAA7A\uAA7E-\uAAAF\uAAB1\uAAB5\uAAB6\uAAB9-\uAABD\uAAC0\uAAC2\uAADB-\uAADD\uAAE0-\uAAEA\uAAF2-\uAAF4\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB65\uAB70-\uABE2\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D\uFB1F-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE70-\uFE74\uFE76-\uFEFC\uFF21-\uFF3A\uFF41-\uFF5A\uFF66-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDE80-\uDE9C\uDEA0-\uDED0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF75\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD80-\uDDB7\uDDBE\uDDBF\uDE00\uDE10-\uDE13\uDE15-\uDE17\uDE19-\uDE33\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE4\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2]|\uD804[\uDC03-\uDC37\uDC83-\uDCAF\uDCD0-\uDCE8\uDD03-\uDD26\uDD50-\uDD72\uDD76\uDD83-\uDDB2\uDDC1-\uDDC4\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE2B\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEDE\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3D\uDF50\uDF5D-\uDF61]|\uD805[\uDC00-\uDC34\uDC47-\uDC4A\uDC80-\uDCAF\uDCC4\uDCC5\uDCC7\uDD80-\uDDAE\uDDD8-\uDDDB\uDE00-\uDE2F\uDE44\uDE80-\uDEAA\uDF00-\uDF19]|\uD806[\uDCA0-\uDCDF\uDCFF\uDE00\uDE0B-\uDE32\uDE3A\uDE50\uDE5C-\uDE83\uDE86-\uDE89\uDEC0-\uDEF8]|\uD807[\uDC00-\uDC08\uDC0A-\uDC2E\uDC40\uDC72-\uDC8F\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD30\uDD46]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6E\uDC80-\uDD43]|[\uD80C\uD81C-\uD820\uD840-\uD868\uD86A-\uD86C\uD86F-\uD872\uD874-\uD879][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2E]|\uD811[\uDC00-\uDE46]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDED0-\uDEED\uDF00-\uDF2F\uDF40-\uDF43\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDF00-\uDF44\uDF50\uDF93-\uDF9F\uDFE0\uDFE1]|\uD821[\uDC00-\uDFEC]|\uD822[\uDC00-\uDEF2]|\uD82C[\uDC00-\uDD1E\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA5\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB]|\uD83A[\uDC00-\uDCC4\uDD00-\uDD43]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD869[\uDC00-\uDED6\uDF00-\uDFFF]|\uD86D[\uDC00-\uDF34\uDF40-\uDFFF]|\uD86E[\uDC00-\uDC1D\uDC20-\uDFFF]|\uD873[\uDC00-\uDEA1\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0]|\uD87E[\uDC00-\uDE1D]/;
-  ds.exports.ID_Continue = /[\xAA\xB5\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0300-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386\u0388-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u0483-\u0487\u048A-\u052F\u0531-\u0556\u0559\u0561-\u0587\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7\u05D0-\u05EA\u05F0-\u05F2\u0610-\u061A\u0620-\u0669\u066E-\u06D3\u06D5-\u06DC\u06DF-\u06E8\u06EA-\u06FC\u06FF\u0710-\u074A\u074D-\u07B1\u07C0-\u07F5\u07FA\u0800-\u082D\u0840-\u085B\u0860-\u086A\u08A0-\u08B4\u08B6-\u08BD\u08D4-\u08E1\u08E3-\u0963\u0966-\u096F\u0971-\u0983\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BC-\u09C4\u09C7\u09C8\u09CB-\u09CE\u09D7\u09DC\u09DD\u09DF-\u09E3\u09E6-\u09F1\u09FC\u0A01-\u0A03\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A3C\u0A3E-\u0A42\u0A47\u0A48\u0A4B-\u0A4D\u0A51\u0A59-\u0A5C\u0A5E\u0A66-\u0A75\u0A81-\u0A83\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABC-\u0AC5\u0AC7-\u0AC9\u0ACB-\u0ACD\u0AD0\u0AE0-\u0AE3\u0AE6-\u0AEF\u0AF9-\u0AFF\u0B01-\u0B03\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3C-\u0B44\u0B47\u0B48\u0B4B-\u0B4D\u0B56\u0B57\u0B5C\u0B5D\u0B5F-\u0B63\u0B66-\u0B6F\u0B71\u0B82\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BBE-\u0BC2\u0BC6-\u0BC8\u0BCA-\u0BCD\u0BD0\u0BD7\u0BE6-\u0BEF\u0C00-\u0C03\u0C05-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3D-\u0C44\u0C46-\u0C48\u0C4A-\u0C4D\u0C55\u0C56\u0C58-\u0C5A\u0C60-\u0C63\u0C66-\u0C6F\u0C80-\u0C83\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBC-\u0CC4\u0CC6-\u0CC8\u0CCA-\u0CCD\u0CD5\u0CD6\u0CDE\u0CE0-\u0CE3\u0CE6-\u0CEF\u0CF1\u0CF2\u0D00-\u0D03\u0D05-\u0D0C\u0D0E-\u0D10\u0D12-\u0D44\u0D46-\u0D48\u0D4A-\u0D4E\u0D54-\u0D57\u0D5F-\u0D63\u0D66-\u0D6F\u0D7A-\u0D7F\u0D82\u0D83\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0DCA\u0DCF-\u0DD4\u0DD6\u0DD8-\u0DDF\u0DE6-\u0DEF\u0DF2\u0DF3\u0E01-\u0E3A\u0E40-\u0E4E\u0E50-\u0E59\u0E81\u0E82\u0E84\u0E87\u0E88\u0E8A\u0E8D\u0E94-\u0E97\u0E99-\u0E9F\u0EA1-\u0EA3\u0EA5\u0EA7\u0EAA\u0EAB\u0EAD-\u0EB9\u0EBB-\u0EBD\u0EC0-\u0EC4\u0EC6\u0EC8-\u0ECD\u0ED0-\u0ED9\u0EDC-\u0EDF\u0F00\u0F18\u0F19\u0F20-\u0F29\u0F35\u0F37\u0F39\u0F3E-\u0F47\u0F49-\u0F6C\u0F71-\u0F84\u0F86-\u0F97\u0F99-\u0FBC\u0FC6\u1000-\u1049\u1050-\u109D\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u135D-\u135F\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u170C\u170E-\u1714\u1720-\u1734\u1740-\u1753\u1760-\u176C\u176E-\u1770\u1772\u1773\u1780-\u17D3\u17D7\u17DC\u17DD\u17E0-\u17E9\u180B-\u180D\u1810-\u1819\u1820-\u1877\u1880-\u18AA\u18B0-\u18F5\u1900-\u191E\u1920-\u192B\u1930-\u193B\u1946-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u19D0-\u19D9\u1A00-\u1A1B\u1A20-\u1A5E\u1A60-\u1A7C\u1A7F-\u1A89\u1A90-\u1A99\u1AA7\u1AB0-\u1ABD\u1B00-\u1B4B\u1B50-\u1B59\u1B6B-\u1B73\u1B80-\u1BF3\u1C00-\u1C37\u1C40-\u1C49\u1C4D-\u1C7D\u1C80-\u1C88\u1CD0-\u1CD2\u1CD4-\u1CF9\u1D00-\u1DF9\u1DFB-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u203F\u2040\u2054\u2071\u207F\u2090-\u209C\u20D0-\u20DC\u20E1\u20E5-\u20F0\u2102\u2107\u210A-\u2113\u2115\u2119-\u211D\u2124\u2126\u2128\u212A-\u212D\u212F-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2C2E\u2C30-\u2C5E\u2C60-\u2CE4\u2CEB-\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D7F-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u2DE0-\u2DFF\u2E2F\u3005-\u3007\u3021-\u302F\u3031-\u3035\u3038-\u303C\u3041-\u3096\u3099\u309A\u309D-\u309F\u30A1-\u30FA\u30FC-\u30FF\u3105-\u312E\u3131-\u318E\u31A0-\u31BA\u31F0-\u31FF\u3400-\u4DB5\u4E00-\u9FEA\uA000-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA62B\uA640-\uA66F\uA674-\uA67D\uA67F-\uA6F1\uA717-\uA71F\uA722-\uA788\uA78B-\uA7AE\uA7B0-\uA7B7\uA7F7-\uA827\uA840-\uA873\uA880-\uA8C5\uA8D0-\uA8D9\uA8E0-\uA8F7\uA8FB\uA8FD\uA900-\uA92D\uA930-\uA953\uA960-\uA97C\uA980-\uA9C0\uA9CF-\uA9D9\uA9E0-\uA9FE\uAA00-\uAA36\uAA40-\uAA4D\uAA50-\uAA59\uAA60-\uAA76\uAA7A-\uAAC2\uAADB-\uAADD\uAAE0-\uAAEF\uAAF2-\uAAF6\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB65\uAB70-\uABEA\uABEC\uABED\uABF0-\uABF9\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE00-\uFE0F\uFE20-\uFE2F\uFE33\uFE34\uFE4D-\uFE4F\uFE70-\uFE74\uFE76-\uFEFC\uFF10-\uFF19\uFF21-\uFF3A\uFF3F\uFF41-\uFF5A\uFF66-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDDFD\uDE80-\uDE9C\uDEA0-\uDED0\uDEE0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF7A\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCA0-\uDCA9\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD80-\uDDB7\uDDBE\uDDBF\uDE00-\uDE03\uDE05\uDE06\uDE0C-\uDE13\uDE15-\uDE17\uDE19-\uDE33\uDE38-\uDE3A\uDE3F\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE6\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2]|\uD804[\uDC00-\uDC46\uDC66-\uDC6F\uDC7F-\uDCBA\uDCD0-\uDCE8\uDCF0-\uDCF9\uDD00-\uDD34\uDD36-\uDD3F\uDD50-\uDD73\uDD76\uDD80-\uDDC4\uDDCA-\uDDCC\uDDD0-\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE37\uDE3E\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEEA\uDEF0-\uDEF9\uDF00-\uDF03\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3C-\uDF44\uDF47\uDF48\uDF4B-\uDF4D\uDF50\uDF57\uDF5D-\uDF63\uDF66-\uDF6C\uDF70-\uDF74]|\uD805[\uDC00-\uDC4A\uDC50-\uDC59\uDC80-\uDCC5\uDCC7\uDCD0-\uDCD9\uDD80-\uDDB5\uDDB8-\uDDC0\uDDD8-\uDDDD\uDE00-\uDE40\uDE44\uDE50-\uDE59\uDE80-\uDEB7\uDEC0-\uDEC9\uDF00-\uDF19\uDF1D-\uDF2B\uDF30-\uDF39]|\uD806[\uDCA0-\uDCE9\uDCFF\uDE00-\uDE3E\uDE47\uDE50-\uDE83\uDE86-\uDE99\uDEC0-\uDEF8]|\uD807[\uDC00-\uDC08\uDC0A-\uDC36\uDC38-\uDC40\uDC50-\uDC59\uDC72-\uDC8F\uDC92-\uDCA7\uDCA9-\uDCB6\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD36\uDD3A\uDD3C\uDD3D\uDD3F-\uDD47\uDD50-\uDD59]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6E\uDC80-\uDD43]|[\uD80C\uD81C-\uD820\uD840-\uD868\uD86A-\uD86C\uD86F-\uD872\uD874-\uD879][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2E]|\uD811[\uDC00-\uDE46]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE60-\uDE69\uDED0-\uDEED\uDEF0-\uDEF4\uDF00-\uDF36\uDF40-\uDF43\uDF50-\uDF59\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDF00-\uDF44\uDF50-\uDF7E\uDF8F-\uDF9F\uDFE0\uDFE1]|\uD821[\uDC00-\uDFEC]|\uD822[\uDC00-\uDEF2]|\uD82C[\uDC00-\uDD1E\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99\uDC9D\uDC9E]|\uD834[\uDD65-\uDD69\uDD6D-\uDD72\uDD7B-\uDD82\uDD85-\uDD8B\uDDAA-\uDDAD\uDE42-\uDE44]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA5\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB\uDFCE-\uDFFF]|\uD836[\uDE00-\uDE36\uDE3B-\uDE6C\uDE75\uDE84\uDE9B-\uDE9F\uDEA1-\uDEAF]|\uD838[\uDC00-\uDC06\uDC08-\uDC18\uDC1B-\uDC21\uDC23\uDC24\uDC26-\uDC2A]|\uD83A[\uDC00-\uDCC4\uDCD0-\uDCD6\uDD00-\uDD4A\uDD50-\uDD59]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD869[\uDC00-\uDED6\uDF00-\uDFFF]|\uD86D[\uDC00-\uDF34\uDF40-\uDFFF]|\uD86E[\uDC00-\uDC1D\uDC20-\uDFFF]|\uD873[\uDC00-\uDEA1\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0]|\uD87E[\uDC00-\uDE1D]|\uDB40[\uDD00-\uDDEF]/;
+var Jr = (r, e, t) => (t = r != null ? zy(Ky(r)) : {}, Xy(e || !r || !r.__esModule ? xa(t, "default", { value: r, enumerable: true }) : t, r));
+var Tf = z((uw, fs6) => {
+  fs6.exports.Space_Separator = /[\u1680\u2000-\u200A\u202F\u205F\u3000]/;
+  fs6.exports.ID_Start = /[\xAA\xB5\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0370-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386\u0388-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u048A-\u052F\u0531-\u0556\u0559\u0561-\u0587\u05D0-\u05EA\u05F0-\u05F2\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06E5\u06E6\u06EE\u06EF\u06FA-\u06FC\u06FF\u0710\u0712-\u072F\u074D-\u07A5\u07B1\u07CA-\u07EA\u07F4\u07F5\u07FA\u0800-\u0815\u081A\u0824\u0828\u0840-\u0858\u0860-\u086A\u08A0-\u08B4\u08B6-\u08BD\u0904-\u0939\u093D\u0950\u0958-\u0961\u0971-\u0980\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BD\u09CE\u09DC\u09DD\u09DF-\u09E1\u09F0\u09F1\u09FC\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A59-\u0A5C\u0A5E\u0A72-\u0A74\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABD\u0AD0\u0AE0\u0AE1\u0AF9\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3D\u0B5C\u0B5D\u0B5F-\u0B61\u0B71\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BD0\u0C05-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3D\u0C58-\u0C5A\u0C60\u0C61\u0C80\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBD\u0CDE\u0CE0\u0CE1\u0CF1\u0CF2\u0D05-\u0D0C\u0D0E-\u0D10\u0D12-\u0D3A\u0D3D\u0D4E\u0D54-\u0D56\u0D5F-\u0D61\u0D7A-\u0D7F\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0E01-\u0E30\u0E32\u0E33\u0E40-\u0E46\u0E81\u0E82\u0E84\u0E87\u0E88\u0E8A\u0E8D\u0E94-\u0E97\u0E99-\u0E9F\u0EA1-\u0EA3\u0EA5\u0EA7\u0EAA\u0EAB\u0EAD-\u0EB0\u0EB2\u0EB3\u0EBD\u0EC0-\u0EC4\u0EC6\u0EDC-\u0EDF\u0F00\u0F40-\u0F47\u0F49-\u0F6C\u0F88-\u0F8C\u1000-\u102A\u103F\u1050-\u1055\u105A-\u105D\u1061\u1065\u1066\u106E-\u1070\u1075-\u1081\u108E\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u170C\u170E-\u1711\u1720-\u1731\u1740-\u1751\u1760-\u176C\u176E-\u1770\u1780-\u17B3\u17D7\u17DC\u1820-\u1877\u1880-\u1884\u1887-\u18A8\u18AA\u18B0-\u18F5\u1900-\u191E\u1950-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u1A00-\u1A16\u1A20-\u1A54\u1AA7\u1B05-\u1B33\u1B45-\u1B4B\u1B83-\u1BA0\u1BAE\u1BAF\u1BBA-\u1BE5\u1C00-\u1C23\u1C4D-\u1C4F\u1C5A-\u1C7D\u1C80-\u1C88\u1CE9-\u1CEC\u1CEE-\u1CF1\u1CF5\u1CF6\u1D00-\u1DBF\u1E00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u2071\u207F\u2090-\u209C\u2102\u2107\u210A-\u2113\u2115\u2119-\u211D\u2124\u2126\u2128\u212A-\u212D\u212F-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2C2E\u2C30-\u2C5E\u2C60-\u2CE4\u2CEB-\u2CEE\u2CF2\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D80-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u2E2F\u3005-\u3007\u3021-\u3029\u3031-\u3035\u3038-\u303C\u3041-\u3096\u309D-\u309F\u30A1-\u30FA\u30FC-\u30FF\u3105-\u312E\u3131-\u318E\u31A0-\u31BA\u31F0-\u31FF\u3400-\u4DB5\u4E00-\u9FEA\uA000-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA61F\uA62A\uA62B\uA640-\uA66E\uA67F-\uA69D\uA6A0-\uA6EF\uA717-\uA71F\uA722-\uA788\uA78B-\uA7AE\uA7B0-\uA7B7\uA7F7-\uA801\uA803-\uA805\uA807-\uA80A\uA80C-\uA822\uA840-\uA873\uA882-\uA8B3\uA8F2-\uA8F7\uA8FB\uA8FD\uA90A-\uA925\uA930-\uA946\uA960-\uA97C\uA984-\uA9B2\uA9CF\uA9E0-\uA9E4\uA9E6-\uA9EF\uA9FA-\uA9FE\uAA00-\uAA28\uAA40-\uAA42\uAA44-\uAA4B\uAA60-\uAA76\uAA7A\uAA7E-\uAAAF\uAAB1\uAAB5\uAAB6\uAAB9-\uAABD\uAAC0\uAAC2\uAADB-\uAADD\uAAE0-\uAAEA\uAAF2-\uAAF4\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB65\uAB70-\uABE2\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D\uFB1F-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE70-\uFE74\uFE76-\uFEFC\uFF21-\uFF3A\uFF41-\uFF5A\uFF66-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDE80-\uDE9C\uDEA0-\uDED0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF75\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD80-\uDDB7\uDDBE\uDDBF\uDE00\uDE10-\uDE13\uDE15-\uDE17\uDE19-\uDE33\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE4\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2]|\uD804[\uDC03-\uDC37\uDC83-\uDCAF\uDCD0-\uDCE8\uDD03-\uDD26\uDD50-\uDD72\uDD76\uDD83-\uDDB2\uDDC1-\uDDC4\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE2B\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEDE\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3D\uDF50\uDF5D-\uDF61]|\uD805[\uDC00-\uDC34\uDC47-\uDC4A\uDC80-\uDCAF\uDCC4\uDCC5\uDCC7\uDD80-\uDDAE\uDDD8-\uDDDB\uDE00-\uDE2F\uDE44\uDE80-\uDEAA\uDF00-\uDF19]|\uD806[\uDCA0-\uDCDF\uDCFF\uDE00\uDE0B-\uDE32\uDE3A\uDE50\uDE5C-\uDE83\uDE86-\uDE89\uDEC0-\uDEF8]|\uD807[\uDC00-\uDC08\uDC0A-\uDC2E\uDC40\uDC72-\uDC8F\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD30\uDD46]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6E\uDC80-\uDD43]|[\uD80C\uD81C-\uD820\uD840-\uD868\uD86A-\uD86C\uD86F-\uD872\uD874-\uD879][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2E]|\uD811[\uDC00-\uDE46]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDED0-\uDEED\uDF00-\uDF2F\uDF40-\uDF43\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDF00-\uDF44\uDF50\uDF93-\uDF9F\uDFE0\uDFE1]|\uD821[\uDC00-\uDFEC]|\uD822[\uDC00-\uDEF2]|\uD82C[\uDC00-\uDD1E\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA5\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB]|\uD83A[\uDC00-\uDCC4\uDD00-\uDD43]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD869[\uDC00-\uDED6\uDF00-\uDFFF]|\uD86D[\uDC00-\uDF34\uDF40-\uDFFF]|\uD86E[\uDC00-\uDC1D\uDC20-\uDFFF]|\uD873[\uDC00-\uDEA1\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0]|\uD87E[\uDC00-\uDE1D]/;
+  fs6.exports.ID_Continue = /[\xAA\xB5\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0300-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386\u0388-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u0483-\u0487\u048A-\u052F\u0531-\u0556\u0559\u0561-\u0587\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7\u05D0-\u05EA\u05F0-\u05F2\u0610-\u061A\u0620-\u0669\u066E-\u06D3\u06D5-\u06DC\u06DF-\u06E8\u06EA-\u06FC\u06FF\u0710-\u074A\u074D-\u07B1\u07C0-\u07F5\u07FA\u0800-\u082D\u0840-\u085B\u0860-\u086A\u08A0-\u08B4\u08B6-\u08BD\u08D4-\u08E1\u08E3-\u0963\u0966-\u096F\u0971-\u0983\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BC-\u09C4\u09C7\u09C8\u09CB-\u09CE\u09D7\u09DC\u09DD\u09DF-\u09E3\u09E6-\u09F1\u09FC\u0A01-\u0A03\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A3C\u0A3E-\u0A42\u0A47\u0A48\u0A4B-\u0A4D\u0A51\u0A59-\u0A5C\u0A5E\u0A66-\u0A75\u0A81-\u0A83\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABC-\u0AC5\u0AC7-\u0AC9\u0ACB-\u0ACD\u0AD0\u0AE0-\u0AE3\u0AE6-\u0AEF\u0AF9-\u0AFF\u0B01-\u0B03\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3C-\u0B44\u0B47\u0B48\u0B4B-\u0B4D\u0B56\u0B57\u0B5C\u0B5D\u0B5F-\u0B63\u0B66-\u0B6F\u0B71\u0B82\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BBE-\u0BC2\u0BC6-\u0BC8\u0BCA-\u0BCD\u0BD0\u0BD7\u0BE6-\u0BEF\u0C00-\u0C03\u0C05-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3D-\u0C44\u0C46-\u0C48\u0C4A-\u0C4D\u0C55\u0C56\u0C58-\u0C5A\u0C60-\u0C63\u0C66-\u0C6F\u0C80-\u0C83\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBC-\u0CC4\u0CC6-\u0CC8\u0CCA-\u0CCD\u0CD5\u0CD6\u0CDE\u0CE0-\u0CE3\u0CE6-\u0CEF\u0CF1\u0CF2\u0D00-\u0D03\u0D05-\u0D0C\u0D0E-\u0D10\u0D12-\u0D44\u0D46-\u0D48\u0D4A-\u0D4E\u0D54-\u0D57\u0D5F-\u0D63\u0D66-\u0D6F\u0D7A-\u0D7F\u0D82\u0D83\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0DCA\u0DCF-\u0DD4\u0DD6\u0DD8-\u0DDF\u0DE6-\u0DEF\u0DF2\u0DF3\u0E01-\u0E3A\u0E40-\u0E4E\u0E50-\u0E59\u0E81\u0E82\u0E84\u0E87\u0E88\u0E8A\u0E8D\u0E94-\u0E97\u0E99-\u0E9F\u0EA1-\u0EA3\u0EA5\u0EA7\u0EAA\u0EAB\u0EAD-\u0EB9\u0EBB-\u0EBD\u0EC0-\u0EC4\u0EC6\u0EC8-\u0ECD\u0ED0-\u0ED9\u0EDC-\u0EDF\u0F00\u0F18\u0F19\u0F20-\u0F29\u0F35\u0F37\u0F39\u0F3E-\u0F47\u0F49-\u0F6C\u0F71-\u0F84\u0F86-\u0F97\u0F99-\u0FBC\u0FC6\u1000-\u1049\u1050-\u109D\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u135D-\u135F\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u170C\u170E-\u1714\u1720-\u1734\u1740-\u1753\u1760-\u176C\u176E-\u1770\u1772\u1773\u1780-\u17D3\u17D7\u17DC\u17DD\u17E0-\u17E9\u180B-\u180D\u1810-\u1819\u1820-\u1877\u1880-\u18AA\u18B0-\u18F5\u1900-\u191E\u1920-\u192B\u1930-\u193B\u1946-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u19D0-\u19D9\u1A00-\u1A1B\u1A20-\u1A5E\u1A60-\u1A7C\u1A7F-\u1A89\u1A90-\u1A99\u1AA7\u1AB0-\u1ABD\u1B00-\u1B4B\u1B50-\u1B59\u1B6B-\u1B73\u1B80-\u1BF3\u1C00-\u1C37\u1C40-\u1C49\u1C4D-\u1C7D\u1C80-\u1C88\u1CD0-\u1CD2\u1CD4-\u1CF9\u1D00-\u1DF9\u1DFB-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u203F\u2040\u2054\u2071\u207F\u2090-\u209C\u20D0-\u20DC\u20E1\u20E5-\u20F0\u2102\u2107\u210A-\u2113\u2115\u2119-\u211D\u2124\u2126\u2128\u212A-\u212D\u212F-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2C2E\u2C30-\u2C5E\u2C60-\u2CE4\u2CEB-\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D7F-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u2DE0-\u2DFF\u2E2F\u3005-\u3007\u3021-\u302F\u3031-\u3035\u3038-\u303C\u3041-\u3096\u3099\u309A\u309D-\u309F\u30A1-\u30FA\u30FC-\u30FF\u3105-\u312E\u3131-\u318E\u31A0-\u31BA\u31F0-\u31FF\u3400-\u4DB5\u4E00-\u9FEA\uA000-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA62B\uA640-\uA66F\uA674-\uA67D\uA67F-\uA6F1\uA717-\uA71F\uA722-\uA788\uA78B-\uA7AE\uA7B0-\uA7B7\uA7F7-\uA827\uA840-\uA873\uA880-\uA8C5\uA8D0-\uA8D9\uA8E0-\uA8F7\uA8FB\uA8FD\uA900-\uA92D\uA930-\uA953\uA960-\uA97C\uA980-\uA9C0\uA9CF-\uA9D9\uA9E0-\uA9FE\uAA00-\uAA36\uAA40-\uAA4D\uAA50-\uAA59\uAA60-\uAA76\uAA7A-\uAAC2\uAADB-\uAADD\uAAE0-\uAAEF\uAAF2-\uAAF6\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB65\uAB70-\uABEA\uABEC\uABED\uABF0-\uABF9\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE00-\uFE0F\uFE20-\uFE2F\uFE33\uFE34\uFE4D-\uFE4F\uFE70-\uFE74\uFE76-\uFEFC\uFF10-\uFF19\uFF21-\uFF3A\uFF3F\uFF41-\uFF5A\uFF66-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDDFD\uDE80-\uDE9C\uDEA0-\uDED0\uDEE0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF7A\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCA0-\uDCA9\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD80-\uDDB7\uDDBE\uDDBF\uDE00-\uDE03\uDE05\uDE06\uDE0C-\uDE13\uDE15-\uDE17\uDE19-\uDE33\uDE38-\uDE3A\uDE3F\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE6\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2]|\uD804[\uDC00-\uDC46\uDC66-\uDC6F\uDC7F-\uDCBA\uDCD0-\uDCE8\uDCF0-\uDCF9\uDD00-\uDD34\uDD36-\uDD3F\uDD50-\uDD73\uDD76\uDD80-\uDDC4\uDDCA-\uDDCC\uDDD0-\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE37\uDE3E\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEEA\uDEF0-\uDEF9\uDF00-\uDF03\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3C-\uDF44\uDF47\uDF48\uDF4B-\uDF4D\uDF50\uDF57\uDF5D-\uDF63\uDF66-\uDF6C\uDF70-\uDF74]|\uD805[\uDC00-\uDC4A\uDC50-\uDC59\uDC80-\uDCC5\uDCC7\uDCD0-\uDCD9\uDD80-\uDDB5\uDDB8-\uDDC0\uDDD8-\uDDDD\uDE00-\uDE40\uDE44\uDE50-\uDE59\uDE80-\uDEB7\uDEC0-\uDEC9\uDF00-\uDF19\uDF1D-\uDF2B\uDF30-\uDF39]|\uD806[\uDCA0-\uDCE9\uDCFF\uDE00-\uDE3E\uDE47\uDE50-\uDE83\uDE86-\uDE99\uDEC0-\uDEF8]|\uD807[\uDC00-\uDC08\uDC0A-\uDC36\uDC38-\uDC40\uDC50-\uDC59\uDC72-\uDC8F\uDC92-\uDCA7\uDCA9-\uDCB6\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD36\uDD3A\uDD3C\uDD3D\uDD3F-\uDD47\uDD50-\uDD59]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6E\uDC80-\uDD43]|[\uD80C\uD81C-\uD820\uD840-\uD868\uD86A-\uD86C\uD86F-\uD872\uD874-\uD879][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2E]|\uD811[\uDC00-\uDE46]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE60-\uDE69\uDED0-\uDEED\uDEF0-\uDEF4\uDF00-\uDF36\uDF40-\uDF43\uDF50-\uDF59\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDF00-\uDF44\uDF50-\uDF7E\uDF8F-\uDF9F\uDFE0\uDFE1]|\uD821[\uDC00-\uDFEC]|\uD822[\uDC00-\uDEF2]|\uD82C[\uDC00-\uDD1E\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99\uDC9D\uDC9E]|\uD834[\uDD65-\uDD69\uDD6D-\uDD72\uDD7B-\uDD82\uDD85-\uDD8B\uDDAA-\uDDAD\uDE42-\uDE44]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA5\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB\uDFCE-\uDFFF]|\uD836[\uDE00-\uDE36\uDE3B-\uDE6C\uDE75\uDE84\uDE9B-\uDE9F\uDEA1-\uDEAF]|\uD838[\uDC00-\uDC06\uDC08-\uDC18\uDC1B-\uDC21\uDC23\uDC24\uDC26-\uDC2A]|\uD83A[\uDC00-\uDCC4\uDCD0-\uDCD6\uDD00-\uDD4A\uDD50-\uDD59]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD869[\uDC00-\uDED6\uDF00-\uDFFF]|\uD86D[\uDC00-\uDF34\uDF40-\uDFFF]|\uD86E[\uDC00-\uDC1D\uDC20-\uDFFF]|\uD873[\uDC00-\uDEA1\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0]|\uD87E[\uDC00-\uDE1D]|\uDB40[\uDD00-\uDDEF]/;
 });
-var Ia = J((lw, kf) => {
-  var Na = Rf();
-  kf.exports = { isSpaceSeparator(r) {
-    return typeof r == "string" && Na.Space_Separator.test(r);
+var Ia = z((cw, Rf) => {
+  var Ba = Tf();
+  Rf.exports = { isSpaceSeparator(r) {
+    return typeof r == "string" && Ba.Space_Separator.test(r);
   }, isIdStartChar(r) {
-    return typeof r == "string" && (r >= "a" && r <= "z" || r >= "A" && r <= "Z" || r === "$" || r === "_" || Na.ID_Start.test(r));
+    return typeof r == "string" && (r >= "a" && r <= "z" || r >= "A" && r <= "Z" || r === "$" || r === "_" || Ba.ID_Start.test(r));
   }, isIdContinueChar(r) {
-    return typeof r == "string" && (r >= "a" && r <= "z" || r >= "A" && r <= "Z" || r >= "0" && r <= "9" || r === "$" || r === "_" || r === "\u200C" || r === "\u200D" || Na.ID_Continue.test(r));
+    return typeof r == "string" && (r >= "a" && r <= "z" || r >= "A" && r <= "Z" || r >= "0" && r <= "9" || r === "$" || r === "_" || r === "\u200C" || r === "\u200D" || Ba.ID_Continue.test(r));
   }, isDigit(r) {
     return typeof r == "string" && /[0-9]/.test(r);
   }, isHexDigit(r) {
     return typeof r == "string" && /[0-9A-Fa-f]/.test(r);
   } };
 });
-var Bf = J((fw, xf) => {
-  var $e = Ia(), La, Ze, cr, ps, vr, xt, He, Ma, so;
-  xf.exports = function(e, t) {
-    La = String(e), Ze = "start", cr = [], ps = 0, vr = 1, xt = 0, He = void 0, Ma = void 0, so = void 0;
+var xf = z((lw, Pf) => {
+  var $e = Ia(), ja, Ze, cr, hs, vr, xt, He, qa, so;
+  Pf.exports = function(e, t) {
+    ja = String(e), Ze = "start", cr = [], hs = 0, vr = 1, xt = 0, He = void 0, qa = void 0, so = void 0;
     do
-      He = Zy(), r0[Ze]();
+      He = Qy(), t0[Ze]();
     while (He.type !== "eof");
-    return typeof t == "function" ? Ua({ "": so }, "", t) : so;
+    return typeof t == "function" ? La({ "": so }, "", t) : so;
   };
-  function Ua(r, e, t) {
+  function La(r, e, t) {
     let n = r[e];
     if (n != null && typeof n == "object") if (Array.isArray(n)) for (let s = 0; s < n.length; s++) {
-      let a = String(s), u = Ua(n, a, t);
+      let a = String(s), u = La(n, a, t);
       u === void 0 ? delete n[a] : Object.defineProperty(n, a, { value: u, writable: true, enumerable: true, configurable: true });
     }
     else for (let s in n) {
-      let a = Ua(n, s, t);
+      let a = La(n, s, t);
       a === void 0 ? delete n[s] : Object.defineProperty(n, s, { value: a, writable: true, enumerable: true, configurable: true });
     }
     return t.call(r, e, n);
   }
   var me, le, oo, ur, be;
-  function Zy() {
+  function Qy() {
     for (me = "default", le = "", oo = false, ur = 1; ; ) {
       be = lr();
-      let r = Of[me]();
+      let r = Ff[me]();
       if (r) return r;
     }
   }
   function lr() {
-    if (La[ps]) return String.fromCodePoint(La.codePointAt(ps));
+    if (ja[hs]) return String.fromCodePoint(ja.codePointAt(hs));
   }
   function $() {
     let r = lr();
     return r === `
-` ? (vr++, xt = 0) : r ? xt += r.length : xt++, r && (ps += r.length), r;
+` ? (vr++, xt = 0) : r ? xt += r.length : xt++, r && (hs += r.length), r;
   }
-  var Of = { default() {
+  var Ff = { default() {
     switch (be) {
       case "	":
       case "\v":
@@ -66881,7 +66881,7 @@ var Bf = J((fw, xf) => {
       $();
       return;
     }
-    return Of[Ze]();
+    return Ff[Ze]();
   }, comment() {
     switch (be) {
       case "*":
@@ -66971,13 +66971,13 @@ var Bf = J((fw, xf) => {
   }, identifierNameStartEscape() {
     if (be !== "u") throw Pe($());
     $();
-    let r = qa();
+    let r = Ua();
     switch (r) {
       case "$":
       case "_":
         break;
       default:
-        if (!$e.isIdStartChar(r)) throw Ff();
+        if (!$e.isIdStartChar(r)) throw kf();
         break;
     }
     le += r, me = "identifierName";
@@ -67001,7 +67001,7 @@ var Bf = J((fw, xf) => {
   }, identifierNameEscape() {
     if (be !== "u") throw Pe($());
     $();
-    let r = qa();
+    let r = Ua();
     switch (r) {
       case "$":
       case "_":
@@ -67009,7 +67009,7 @@ var Bf = J((fw, xf) => {
       case "\u200D":
         break;
       default:
-        if (!$e.isIdContinueChar(r)) throw Ff();
+        if (!$e.isIdContinueChar(r)) throw kf();
         break;
     }
     le += r, me = "identifierName";
@@ -67137,7 +67137,7 @@ var Bf = J((fw, xf) => {
   }, string() {
     switch (be) {
       case "\\":
-        $(), le += e0();
+        $(), le += Zy();
         return;
       case '"':
         if (oo) return $(), Oe("string", le);
@@ -67153,7 +67153,7 @@ var Bf = J((fw, xf) => {
         throw Pe($());
       case "\u2028":
       case "\u2029":
-        n0(be);
+        r0(be);
         break;
       case void 0:
         throw Pe($());
@@ -67221,7 +67221,7 @@ var Bf = J((fw, xf) => {
       $();
     }
   }
-  function e0() {
+  function Zy() {
     switch (lr()) {
       case "b":
         return $(), "\b";
@@ -67240,9 +67240,9 @@ var Bf = J((fw, xf) => {
         if ($(), $e.isDigit(lr())) throw Pe($());
         return "\0";
       case "x":
-        return $(), t0();
+        return $(), e0();
       case "u":
-        return $(), qa();
+        return $(), Ua();
       case `
 `:
       case "\u2028":
@@ -67266,12 +67266,12 @@ var Bf = J((fw, xf) => {
     }
     return $();
   }
-  function t0() {
+  function e0() {
     let r = "", e = lr();
     if (!$e.isHexDigit(e) || (r += $(), e = lr(), !$e.isHexDigit(e))) throw Pe($());
     return r += $(), String.fromCodePoint(parseInt(r, 16));
   }
-  function qa() {
+  function Ua() {
     let r = "", e = 4;
     for (; e-- > 0; ) {
       let t = lr();
@@ -67280,17 +67280,17 @@ var Bf = J((fw, xf) => {
     }
     return String.fromCodePoint(parseInt(r, 16));
   }
-  var r0 = { start() {
+  var t0 = { start() {
     if (He.type === "eof") throw Kr();
-    ja();
+    Na();
   }, beforePropertyName() {
     switch (He.type) {
       case "identifier":
       case "string":
-        Ma = He.value, Ze = "afterPropertyName";
+        qa = He.value, Ze = "afterPropertyName";
         return;
       case "punctuator":
-        hs();
+        ds();
         return;
       case "eof":
         throw Kr();
@@ -67300,14 +67300,14 @@ var Bf = J((fw, xf) => {
     Ze = "beforePropertyValue";
   }, beforePropertyValue() {
     if (He.type === "eof") throw Kr();
-    ja();
+    Na();
   }, beforeArrayValue() {
     if (He.type === "eof") throw Kr();
     if (He.type === "punctuator" && He.value === "]") {
-      hs();
+      ds();
       return;
     }
-    ja();
+    Na();
   }, afterPropertyValue() {
     if (He.type === "eof") throw Kr();
     switch (He.value) {
@@ -67315,7 +67315,7 @@ var Bf = J((fw, xf) => {
         Ze = "beforePropertyName";
         return;
       case "}":
-        hs();
+        ds();
     }
   }, afterArrayValue() {
     if (He.type === "eof") throw Kr();
@@ -67324,11 +67324,11 @@ var Bf = J((fw, xf) => {
         Ze = "beforeArrayValue";
         return;
       case "]":
-        hs();
+        ds();
     }
   }, end() {
   } };
-  function ja() {
+  function Na() {
     let r;
     switch (He.type) {
       case "punctuator":
@@ -67351,7 +67351,7 @@ var Bf = J((fw, xf) => {
     if (so === void 0) so = r;
     else {
       let e = cr[cr.length - 1];
-      Array.isArray(e) ? e.push(r) : Object.defineProperty(e, Ma, { value: r, writable: true, enumerable: true, configurable: true });
+      Array.isArray(e) ? e.push(r) : Object.defineProperty(e, qa, { value: r, writable: true, enumerable: true, configurable: true });
     }
     if (r !== null && typeof r == "object") cr.push(r), Array.isArray(r) ? Ze = "beforeArrayValue" : Ze = "beforePropertyName";
     else {
@@ -67359,24 +67359,24 @@ var Bf = J((fw, xf) => {
       e == null ? Ze = "end" : Array.isArray(e) ? Ze = "afterArrayValue" : Ze = "afterPropertyValue";
     }
   }
-  function hs() {
+  function ds() {
     cr.pop();
     let r = cr[cr.length - 1];
     r == null ? Ze = "end" : Array.isArray(r) ? Ze = "afterArrayValue" : Ze = "afterPropertyValue";
   }
   function Pe(r) {
-    return ms(r === void 0 ? `JSON5: invalid end of input at ${vr}:${xt}` : `JSON5: invalid character '${Pf(r)}' at ${vr}:${xt}`);
+    return ps(r === void 0 ? `JSON5: invalid end of input at ${vr}:${xt}` : `JSON5: invalid character '${Of(r)}' at ${vr}:${xt}`);
   }
   function Kr() {
-    return ms(`JSON5: invalid end of input at ${vr}:${xt}`);
+    return ps(`JSON5: invalid end of input at ${vr}:${xt}`);
   }
-  function Ff() {
-    return xt -= 5, ms(`JSON5: invalid identifier character at ${vr}:${xt}`);
+  function kf() {
+    return xt -= 5, ps(`JSON5: invalid identifier character at ${vr}:${xt}`);
   }
-  function n0(r) {
-    console.warn(`JSON5: '${Pf(r)}' in strings is not valid ECMAScript; consider escaping`);
+  function r0(r) {
+    console.warn(`JSON5: '${Of(r)}' in strings is not valid ECMAScript; consider escaping`);
   }
-  function Pf(r) {
+  function Of(r) {
     let e = { "'": "\\'", '"': '\\"', "\\": "\\\\", "\b": "\\b", "\f": "\\f", "\n": "\\n", "\r": "\\r", "	": "\\t", "\v": "\\v", "\0": "\\0", "\u2028": "\\u2028", "\u2029": "\\u2029" };
     if (e[r]) return e[r];
     if (r < " ") {
@@ -67385,14 +67385,14 @@ var Bf = J((fw, xf) => {
     }
     return r;
   }
-  function ms(r) {
+  function ps(r) {
     let e = new SyntaxError(r);
     return e.lineNumber = vr, e.columnNumber = xt, e;
   }
 });
-var If = J((dw, Nf) => {
-  var $a = Ia();
-  Nf.exports = function(e, t, n) {
+var If = z((fw, Bf) => {
+  var Ma = Ia();
+  Bf.exports = function(e, t, n) {
     let s = [], a = "", u, l, f = "", h;
     if (t != null && typeof t == "object" && !Array.isArray(t) && (n = t.space, h = t.quote, t = t.replacer), typeof t == "function") l = t;
     else if (Array.isArray(t)) {
@@ -67419,15 +67419,15 @@ var If = J((dw, Nf) => {
     }
     function _(A) {
       let g = { "'": 0.1, '"': 0.2 }, b = { "'": "\\'", '"': '\\"', "\\": "\\\\", "\b": "\\b", "\f": "\\f", "\n": "\\n", "\r": "\\r", "	": "\\t", "\v": "\\v", "\0": "\\0", "\u2028": "\\u2028", "\u2029": "\\u2029" }, R = "";
-      for (let I = 0; I < A.length; I++) {
-        let L = A[I];
+      for (let N = 0; N < A.length; N++) {
+        let L = A[N];
         switch (L) {
           case "'":
           case '"':
             g[L]++, R += L;
             continue;
           case "\0":
-            if ($a.isDigit(A[I + 1])) {
+            if (Ma.isDigit(A[N + 1])) {
               R += "\\x00";
               continue;
             }
@@ -67443,7 +67443,7 @@ var If = J((dw, Nf) => {
         }
         R += L;
       }
-      let S = h || Object.keys(g).reduce((I, L) => g[I] < g[L] ? I : L);
+      let S = h || Object.keys(g).reduce((N, L) => g[N] < g[L] ? N : L);
       return R = R.replace(new RegExp(S, "g"), b[S]), S + R + S;
     }
     function E(A) {
@@ -67452,23 +67452,23 @@ var If = J((dw, Nf) => {
       let g = a;
       a = a + f;
       let b = u || Object.keys(A), R = [];
-      for (let I of b) {
-        let L = d(I, A);
+      for (let N of b) {
+        let L = d(N, A);
         if (L !== void 0) {
-          let U = P(I) + ":";
+          let U = P(N) + ":";
           f !== "" && (U += " "), U += L, R.push(U);
         }
       }
       let S;
       if (R.length === 0) S = "{}";
       else {
-        let I;
-        if (f === "") I = R.join(","), S = "{" + I + "}";
+        let N;
+        if (f === "") N = R.join(","), S = "{" + N + "}";
         else {
           let L = `,
 ` + a;
-          I = R.join(L), S = `{
-` + a + I + `,
+          N = R.join(L), S = `{
+` + a + N + `,
 ` + g + "}";
         }
       }
@@ -67477,8 +67477,8 @@ var If = J((dw, Nf) => {
     function P(A) {
       if (A.length === 0) return _(A, true);
       let g = String.fromCodePoint(A.codePointAt(0));
-      if (!$a.isIdStartChar(g)) return _(A, true);
-      for (let b = g.length; b < A.length; b++) if (!$a.isIdContinueChar(String.fromCodePoint(A.codePointAt(b)))) return _(A, true);
+      if (!Ma.isIdStartChar(g)) return _(A, true);
+      for (let b = g.length; b < A.length; b++) if (!Ma.isIdContinueChar(String.fromCodePoint(A.codePointAt(b)))) return _(A, true);
       return A;
     }
     function v(A) {
@@ -67488,71 +67488,71 @@ var If = J((dw, Nf) => {
       a = a + f;
       let b = [];
       for (let S = 0; S < A.length; S++) {
-        let I = d(String(S), A);
-        b.push(I !== void 0 ? I : "null");
+        let N = d(String(S), A);
+        b.push(N !== void 0 ? N : "null");
       }
       let R;
       if (b.length === 0) R = "[]";
       else if (f === "") R = "[" + b.join(",") + "]";
       else {
         let S = `,
-` + a, I = b.join(S);
+` + a, N = b.join(S);
         R = `[
-` + a + I + `,
+` + a + N + `,
 ` + g + "]";
       }
       return s.pop(), a = g, R;
     }
   };
 });
-var Ha = J((hw, jf) => {
-  var o0 = Bf(), s0 = If(), i0 = { parse: o0, stringify: s0 };
-  jf.exports = i0;
+var $a = z((dw, Nf) => {
+  var n0 = xf(), o0 = If(), s0 = { parse: n0, stringify: o0 };
+  Nf.exports = s0;
 });
-var Ja = J((Kw, rd) => {
+var Wa = z((Vw, td) => {
   "use strict";
-  var vs = Object.prototype.hasOwnProperty, td = Object.prototype.toString, Kf = Object.defineProperty, Yf = Object.getOwnPropertyDescriptor, Xf = function(e) {
-    return typeof Array.isArray == "function" ? Array.isArray(e) : td.call(e) === "[object Array]";
-  }, Qf = function(e) {
-    if (!e || td.call(e) !== "[object Object]") return false;
-    var t = vs.call(e, "constructor"), n = e.constructor && e.constructor.prototype && vs.call(e.constructor.prototype, "isPrototypeOf");
+  var Ss = Object.prototype.hasOwnProperty, ed = Object.prototype.toString, Vf = Object.defineProperty, Kf = Object.getOwnPropertyDescriptor, Yf = function(e) {
+    return typeof Array.isArray == "function" ? Array.isArray(e) : ed.call(e) === "[object Array]";
+  }, Xf = function(e) {
+    if (!e || ed.call(e) !== "[object Object]") return false;
+    var t = Ss.call(e, "constructor"), n = e.constructor && e.constructor.prototype && Ss.call(e.constructor.prototype, "isPrototypeOf");
     if (e.constructor && !t && !n) return false;
     var s;
     for (s in e) ;
-    return typeof s > "u" || vs.call(e, s);
+    return typeof s > "u" || Ss.call(e, s);
+  }, Qf = function(e, t) {
+    Vf && t.name === "__proto__" ? Vf(e, t.name, { enumerable: true, configurable: true, value: t.newValue, writable: true }) : e[t.name] = t.newValue;
   }, Zf = function(e, t) {
-    Kf && t.name === "__proto__" ? Kf(e, t.name, { enumerable: true, configurable: true, value: t.newValue, writable: true }) : e[t.name] = t.newValue;
-  }, ed = function(e, t) {
-    if (t === "__proto__") if (vs.call(e, t)) {
-      if (Yf) return Yf(e, t).value;
+    if (t === "__proto__") if (Ss.call(e, t)) {
+      if (Kf) return Kf(e, t).value;
     } else return;
     return e[t];
   };
-  rd.exports = function r() {
+  td.exports = function r() {
     var e, t, n, s, a, u, l = arguments[0], f = 1, h = arguments.length, d = false;
-    for (typeof l == "boolean" && (d = l, l = arguments[1] || {}, f = 2), (l == null || typeof l != "object" && typeof l != "function") && (l = {}); f < h; ++f) if (e = arguments[f], e != null) for (t in e) n = ed(l, t), s = ed(e, t), l !== s && (d && s && (Qf(s) || (a = Xf(s))) ? (a ? (a = false, u = n && Xf(n) ? n : []) : u = n && Qf(n) ? n : {}, Zf(l, { name: t, newValue: r(d, u, s) })) : typeof s < "u" && Zf(l, { name: t, newValue: s }));
+    for (typeof l == "boolean" && (d = l, l = arguments[1] || {}, f = 2), (l == null || typeof l != "object" && typeof l != "function") && (l = {}); f < h; ++f) if (e = arguments[f], e != null) for (t in e) n = Zf(l, t), s = Zf(e, t), l !== s && (d && s && (Xf(s) || (a = Yf(s))) ? (a ? (a = false, u = n && Yf(n) ? n : []) : u = n && Xf(n) ? n : {}, Qf(l, { name: t, newValue: r(d, u, s) })) : typeof s < "u" && Qf(l, { name: t, newValue: s }));
     return l;
   };
 });
-var nd = J((Yw, w0) => {
-  w0.exports = { name: "gaxios", version: "7.1.1", description: "A simple common HTTP client specifically for Google APIs and services.", main: "build/cjs/src/index.js", types: "build/cjs/src/index.d.ts", files: ["build/"], exports: { ".": { import: { types: "./build/esm/src/index.d.ts", default: "./build/esm/src/index.js" }, require: { types: "./build/cjs/src/index.d.ts", default: "./build/cjs/src/index.js" } } }, scripts: { lint: "gts check --no-inline-config", test: "c8 mocha build/esm/test", "presystem-test": "npm run compile", "system-test": "mocha build/esm/system-test --timeout 80000", compile: "tsc -b ./tsconfig.json ./tsconfig.cjs.json && node utils/enable-esm.mjs", fix: "gts fix", prepare: "npm run compile", pretest: "npm run compile", webpack: "webpack", "prebrowser-test": "npm run compile", "browser-test": "node build/browser-test/browser-test-runner.js", docs: "jsdoc -c .jsdoc.js", "docs-test": "linkinator docs", "predocs-test": "npm run docs", "samples-test": "cd samples/ && npm link ../ && npm test && cd ../", prelint: "cd samples; npm link ../; npm install", clean: "gts clean" }, repository: "googleapis/gaxios", keywords: ["google"], engines: { node: ">=18" }, author: "Google, LLC", license: "Apache-2.0", devDependencies: { "@babel/plugin-proposal-private-methods": "^7.18.6", "@types/cors": "^2.8.6", "@types/express": "^5.0.0", "@types/extend": "^3.0.1", "@types/mocha": "^10.0.10", "@types/multiparty": "4.2.1", "@types/mv": "^2.1.0", "@types/ncp": "^2.0.1", "@types/node": "^22.0.0", "@types/sinon": "^17.0.0", "@types/tmp": "0.2.6", assert: "^2.0.0", browserify: "^17.0.0", c8: "^10.0.0", cors: "^2.8.5", express: "^5.0.0", gts: "^6.0.0", "is-docker": "^3.0.0", jsdoc: "^4.0.0", "jsdoc-fresh": "^4.0.0", "jsdoc-region-tag": "^3.0.0", karma: "^6.0.0", "karma-chrome-launcher": "^3.0.0", "karma-coverage": "^2.0.0", "karma-firefox-launcher": "^2.0.0", "karma-mocha": "^2.0.0", "karma-remap-coverage": "^0.1.5", "karma-sourcemap-loader": "^0.4.0", "karma-webpack": "^5.0.1", linkinator: "^6.1.2", mocha: "^11.1.0", multiparty: "^4.2.1", mv: "^2.1.1", ncp: "^2.0.0", nock: "^14.0.0-beta.13", "null-loader": "^4.0.0", "pack-n-play": "^3.0.0", puppeteer: "^24.0.0", sinon: "^20.0.0", "stream-browserify": "^3.0.0", tmp: "0.2.3", "ts-loader": "^9.5.2", typescript: "^5.8.3", webpack: "^5.35.0", "webpack-cli": "^6.0.1" }, dependencies: { extend: "^3.0.2", "https-proxy-agent": "^7.0.1", "node-fetch": "^3.3.2" } };
+var rd = z((Kw, A0) => {
+  A0.exports = { name: "gaxios", version: "7.1.1", description: "A simple common HTTP client specifically for Google APIs and services.", main: "build/cjs/src/index.js", types: "build/cjs/src/index.d.ts", files: ["build/"], exports: { ".": { import: { types: "./build/esm/src/index.d.ts", default: "./build/esm/src/index.js" }, require: { types: "./build/cjs/src/index.d.ts", default: "./build/cjs/src/index.js" } } }, scripts: { lint: "gts check --no-inline-config", test: "c8 mocha build/esm/test", "presystem-test": "npm run compile", "system-test": "mocha build/esm/system-test --timeout 80000", compile: "tsc -b ./tsconfig.json ./tsconfig.cjs.json && node utils/enable-esm.mjs", fix: "gts fix", prepare: "npm run compile", pretest: "npm run compile", webpack: "webpack", "prebrowser-test": "npm run compile", "browser-test": "node build/browser-test/browser-test-runner.js", docs: "jsdoc -c .jsdoc.js", "docs-test": "linkinator docs", "predocs-test": "npm run docs", "samples-test": "cd samples/ && npm link ../ && npm test && cd ../", prelint: "cd samples; npm link ../; npm install", clean: "gts clean" }, repository: "googleapis/gaxios", keywords: ["google"], engines: { node: ">=18" }, author: "Google, LLC", license: "Apache-2.0", devDependencies: { "@babel/plugin-proposal-private-methods": "^7.18.6", "@types/cors": "^2.8.6", "@types/express": "^5.0.0", "@types/extend": "^3.0.1", "@types/mocha": "^10.0.10", "@types/multiparty": "4.2.1", "@types/mv": "^2.1.0", "@types/ncp": "^2.0.1", "@types/node": "^22.0.0", "@types/sinon": "^17.0.0", "@types/tmp": "0.2.6", assert: "^2.0.0", browserify: "^17.0.0", c8: "^10.0.0", cors: "^2.8.5", express: "^5.0.0", gts: "^6.0.0", "is-docker": "^3.0.0", jsdoc: "^4.0.0", "jsdoc-fresh": "^4.0.0", "jsdoc-region-tag": "^3.0.0", karma: "^6.0.0", "karma-chrome-launcher": "^3.0.0", "karma-coverage": "^2.0.0", "karma-firefox-launcher": "^2.0.0", "karma-mocha": "^2.0.0", "karma-remap-coverage": "^0.1.5", "karma-sourcemap-loader": "^0.4.0", "karma-webpack": "^5.0.1", linkinator: "^6.1.2", mocha: "^11.1.0", multiparty: "^4.2.1", mv: "^2.1.1", ncp: "^2.0.0", nock: "^14.0.0-beta.13", "null-loader": "^4.0.0", "pack-n-play": "^3.0.0", puppeteer: "^24.0.0", sinon: "^20.0.0", "stream-browserify": "^3.0.0", tmp: "0.2.3", "ts-loader": "^9.5.2", typescript: "^5.8.3", webpack: "^5.35.0", "webpack-cli": "^6.0.1" }, dependencies: { extend: "^3.0.2", "https-proxy-agent": "^7.0.1", "node-fetch": "^3.3.2" } };
 });
-var sd = J((Xw, od) => {
+var od = z((Yw, nd) => {
   "use strict";
-  var D0 = nd();
-  od.exports = { pkg: D0 };
+  var w0 = rd();
+  nd.exports = { pkg: w0 };
 });
-var Ka = J((Et) => {
+var Va = z((Et) => {
   "use strict";
-  var ad = Et && Et.__importDefault || function(r) {
+  var id = Et && Et.__importDefault || function(r) {
     return r && r.__esModule ? r : { default: r };
   };
   Object.defineProperty(Et, "__esModule", { value: true });
   Et.GaxiosError = Et.GAXIOS_ERROR_SYMBOL = void 0;
-  Et.defaultErrorRedactor = ud;
-  var id = ad(Ja()), S0 = ad(sd()), za = S0.default.pkg;
+  Et.defaultErrorRedactor = ad;
+  var sd = id(Wa()), D0 = id(od()), za = D0.default.pkg;
   Et.GAXIOS_ERROR_SYMBOL = Symbol.for(`${za.name}-gaxios-error`);
-  var Va = class r extends Error {
+  var Ja = class r extends Error {
     config;
     response;
     code;
@@ -67563,9 +67563,9 @@ var Ka = J((Et) => {
       return e && typeof e == "object" && Et.GAXIOS_ERROR_SYMBOL in e && e[Et.GAXIOS_ERROR_SYMBOL] === za.version ? true : Function.prototype[Symbol.hasInstance].call(r, e);
     }
     constructor(e, t, n, s) {
-      if (super(e, { cause: s }), this.config = t, this.response = n, this.error = s instanceof Error ? s : void 0, this.config = (0, id.default)(true, {}, t), this.response && (this.response.config = (0, id.default)(true, {}, this.response.config)), this.response) {
+      if (super(e, { cause: s }), this.config = t, this.response = n, this.error = s instanceof Error ? s : void 0, this.config = (0, sd.default)(true, {}, t), this.response && (this.response.config = (0, sd.default)(true, {}, this.response.config)), this.response) {
         try {
-          this.response.data = v0(this.config.responseType, this.response?.bodyUsed ? this.response?.data : void 0);
+          this.response.data = S0(this.config.responseType, this.response?.bodyUsed ? this.response?.data : void 0);
         } catch {
         }
         this.status = this.response.status;
@@ -67591,8 +67591,8 @@ var Ka = J((Et) => {
       return { message: n, code: e.status, status: e.statusText };
     }
   };
-  Et.GaxiosError = Va;
-  function v0(r, e) {
+  Et.GaxiosError = Ja;
+  function S0(r, e) {
     switch (r) {
       case "stream":
         return e;
@@ -67606,7 +67606,7 @@ var Ka = J((Et) => {
         return e;
     }
   }
-  function ud(r) {
+  function ad(r) {
     let e = "<<REDACTED> - See `errorRedactor` option in `gaxios` for configuration>.";
     function t(a) {
       a && a.forEach((u, l) => {
@@ -67624,28 +67624,28 @@ var Ka = J((Et) => {
         (["grant_type", "assertion"].includes(l) || /secret/.test(l)) && a.set(l, e);
       }) : ("grant_type" in a && (a.grant_type = e), "assertion" in a && (a.assertion = e), "client_secret" in a && (a.client_secret = e)));
     }
-    return r.config && (t(r.config.headers), n(r.config, "data"), s(r.config.data), n(r.config, "body"), s(r.config.body), r.config.url.searchParams.has("token") && r.config.url.searchParams.set("token", e), r.config.url.searchParams.has("client_secret") && r.config.url.searchParams.set("client_secret", e)), r.response && (ud({ config: r.response.config }), t(r.response.headers), r.response.bodyUsed && (n(r.response, "data"), s(r.response.data))), r;
+    return r.config && (t(r.config.headers), n(r.config, "data"), s(r.config.data), n(r.config, "body"), s(r.config.body), r.config.url.searchParams.has("token") && r.config.url.searchParams.set("token", e), r.config.url.searchParams.has("client_secret") && r.config.url.searchParams.set("client_secret", e)), r.response && (ad({ config: r.response.config }), t(r.response.headers), r.response.bodyUsed && (n(r.response, "data"), s(r.response.data))), r;
   }
 });
-var ld = J((Ya) => {
+var cd = z((Ka) => {
   "use strict";
-  Object.defineProperty(Ya, "__esModule", { value: true });
-  Ya.getRetryConfig = T0;
-  async function T0(r) {
-    let e = cd(r);
+  Object.defineProperty(Ka, "__esModule", { value: true });
+  Ka.getRetryConfig = v0;
+  async function v0(r) {
+    let e = ud(r);
     if (!r || !r.config || !e && !r.config.retry) return { shouldRetry: false };
     e = e || {}, e.currentRetryAttempt = e.currentRetryAttempt || 0, e.retry = e.retry === void 0 || e.retry === null ? 3 : e.retry, e.httpMethodsToRetry = e.httpMethodsToRetry || ["GET", "HEAD", "PUT", "OPTIONS", "DELETE"], e.noResponseRetries = e.noResponseRetries === void 0 || e.noResponseRetries === null ? 2 : e.noResponseRetries, e.retryDelayMultiplier = e.retryDelayMultiplier ? e.retryDelayMultiplier : 2, e.timeOfFirstRequest = e.timeOfFirstRequest ? e.timeOfFirstRequest : Date.now(), e.totalTimeout = e.totalTimeout ? e.totalTimeout : Number.MAX_SAFE_INTEGER, e.maxRetryDelay = e.maxRetryDelay ? e.maxRetryDelay : Number.MAX_SAFE_INTEGER;
     let t = [[100, 199], [408, 408], [429, 429], [500, 599]];
-    if (e.statusCodesToRetry = e.statusCodesToRetry || t, r.config.retryConfig = e, !await (e.shouldRetry || R0)(r)) return { shouldRetry: false, config: r.config };
-    let s = k0(e);
+    if (e.statusCodesToRetry = e.statusCodesToRetry || t, r.config.retryConfig = e, !await (e.shouldRetry || T0)(r)) return { shouldRetry: false, config: r.config };
+    let s = R0(e);
     r.config.retryConfig.currentRetryAttempt += 1;
     let a = e.retryBackoff ? e.retryBackoff(r, s) : new Promise((u) => {
       setTimeout(u, s);
     });
     return e.onRetryAttempt && await e.onRetryAttempt(r), await a, { shouldRetry: true, config: r.config };
   }
-  function R0(r) {
-    let e = cd(r);
+  function T0(r) {
+    let e = ud(r);
     if (r.config.signal?.aborted && r.code !== "TimeoutError" || r.code === "AbortError" || !e || e.retry === 0 || !r.response && (e.currentRetryAttempt || 0) >= e.noResponseRetries || !e.httpMethodsToRetry || !e.httpMethodsToRetry.includes(r.config.method?.toUpperCase() || "GET")) return false;
     if (r.response && r.response.status) {
       let t = false;
@@ -67660,32 +67660,32 @@ var ld = J((Ya) => {
     }
     return e.currentRetryAttempt = e.currentRetryAttempt || 0, !(e.currentRetryAttempt >= e.retry);
   }
-  function cd(r) {
+  function ud(r) {
     if (r && r.config && r.config.retryConfig) return r.config.retryConfig;
   }
-  function k0(r) {
+  function R0(r) {
     let t = (r.currentRetryAttempt ? 0 : r.retryDelay ?? 100) + (Math.pow(r.retryDelayMultiplier, r.currentRetryAttempt) - 1) / 2 * 1e3, n = r.totalTimeout - (Date.now() - r.timeOfFirstRequest);
     return Math.min(t, n, r.maxRetryDelay);
   }
 });
-var Qa = J((Ts) => {
+var Xa = z((vs) => {
   "use strict";
-  Object.defineProperty(Ts, "__esModule", { value: true });
-  Ts.GaxiosInterceptorManager = void 0;
-  var Xa = class extends Set {
+  Object.defineProperty(vs, "__esModule", { value: true });
+  vs.GaxiosInterceptorManager = void 0;
+  var Ya = class extends Set {
   };
-  Ts.GaxiosInterceptorManager = Xa;
+  vs.GaxiosInterceptorManager = Ya;
 });
-var dd = J((tD, fd) => {
-  var En = 1e3, An = En * 60, wn = An * 60, Yr = wn * 24, F0 = Yr * 7, O0 = Yr * 365.25;
-  fd.exports = function(r, e) {
+var fd = z((eD, ld) => {
+  var En = 1e3, An = En * 60, wn = An * 60, Yr = wn * 24, k0 = Yr * 7, F0 = Yr * 365.25;
+  ld.exports = function(r, e) {
     e = e || {};
     var t = typeof r;
-    if (t === "string" && r.length > 0) return P0(r);
-    if (t === "number" && isFinite(r)) return e.long ? B0(r) : x0(r);
+    if (t === "string" && r.length > 0) return O0(r);
+    if (t === "number" && isFinite(r)) return e.long ? x0(r) : P0(r);
     throw new Error("val is not a non-empty string or a valid number. val=" + JSON.stringify(r));
   };
-  function P0(r) {
+  function O0(r) {
     if (r = String(r), !(r.length > 100)) {
       var e = /^(-?(?:\d+)?\.?\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|w|years?|yrs?|y)?$/i.exec(r);
       if (e) {
@@ -67696,11 +67696,11 @@ var dd = J((tD, fd) => {
           case "yrs":
           case "yr":
           case "y":
-            return t * O0;
+            return t * F0;
           case "weeks":
           case "week":
           case "w":
-            return t * F0;
+            return t * k0;
           case "days":
           case "day":
           case "d":
@@ -67735,22 +67735,22 @@ var dd = J((tD, fd) => {
       }
     }
   }
-  function x0(r) {
+  function P0(r) {
     var e = Math.abs(r);
     return e >= Yr ? Math.round(r / Yr) + "d" : e >= wn ? Math.round(r / wn) + "h" : e >= An ? Math.round(r / An) + "m" : e >= En ? Math.round(r / En) + "s" : r + "ms";
   }
-  function B0(r) {
+  function x0(r) {
     var e = Math.abs(r);
-    return e >= Yr ? Rs(r, e, Yr, "day") : e >= wn ? Rs(r, e, wn, "hour") : e >= An ? Rs(r, e, An, "minute") : e >= En ? Rs(r, e, En, "second") : r + " ms";
+    return e >= Yr ? Ts(r, e, Yr, "day") : e >= wn ? Ts(r, e, wn, "hour") : e >= An ? Ts(r, e, An, "minute") : e >= En ? Ts(r, e, En, "second") : r + " ms";
   }
-  function Rs(r, e, t, n) {
+  function Ts(r, e, t, n) {
     var s = e >= t * 1.5;
     return Math.round(r / t) + " " + n + (s ? "s" : "");
   }
 });
-var Za = J((rD, hd) => {
-  function N0(r) {
-    t.debug = t, t.default = t, t.coerce = f, t.disable = u, t.enable = s, t.enabled = l, t.humanize = dd(), t.destroy = h, Object.keys(r).forEach((d) => {
+var Qa = z((tD, dd) => {
+  function B0(r) {
+    t.debug = t, t.default = t, t.coerce = f, t.disable = u, t.enable = s, t.enabled = l, t.humanize = fd(), t.destroy = h, Object.keys(r).forEach((d) => {
       t[d] = r[d];
     }), t.names = [], t.skips = [], t.formatters = {};
     function e(d) {
@@ -67765,14 +67765,14 @@ var Za = J((rD, hd) => {
         if (!A.enabled) return;
         let b = A, R = Number(/* @__PURE__ */ new Date()), S = R - (_ || R);
         b.diff = S, b.prev = _, b.curr = R, _ = R, g[0] = t.coerce(g[0]), typeof g[0] != "string" && g.unshift("%O");
-        let I = 0;
+        let N = 0;
         g[0] = g[0].replace(/%([a-zA-Z%])/g, (U, H) => {
           if (U === "%%") return "%";
-          I++;
+          N++;
           let K = t.formatters[H];
           if (typeof K == "function") {
-            let W = g[I];
-            U = K.call(b, W), g.splice(I, 1), I--;
+            let W = g[N];
+            U = K.call(b, W), g.splice(N, 1), N--;
           }
           return U;
         }), t.formatArgs.call(b, g), (b.log || t.log).apply(b, g);
@@ -67815,14 +67815,14 @@ var Za = J((rD, hd) => {
     }
     return t.enable(t.load()), t;
   }
-  hd.exports = N0;
+  dd.exports = B0;
 });
-var pd = J((ot, ks) => {
-  ot.formatArgs = j0;
-  ot.save = L0;
-  ot.load = U0;
+var hd = z((ot, Rs) => {
+  ot.formatArgs = N0;
+  ot.save = j0;
+  ot.load = L0;
   ot.useColors = I0;
-  ot.storage = q0();
+  ot.storage = U0();
   ot.destroy = /* @__PURE__ */ (() => {
     let r = false;
     return () => {
@@ -67836,8 +67836,8 @@ var pd = J((ot, ks) => {
     let r;
     return typeof document < "u" && document.documentElement && document.documentElement.style && document.documentElement.style.WebkitAppearance || typeof window < "u" && window.console && (window.console.firebug || window.console.exception && window.console.table) || typeof navigator < "u" && navigator.userAgent && (r = navigator.userAgent.toLowerCase().match(/firefox\/(\d+)/)) && parseInt(r[1], 10) >= 31 || typeof navigator < "u" && navigator.userAgent && navigator.userAgent.toLowerCase().match(/applewebkit\/(\d+)/);
   }
-  function j0(r) {
-    if (r[0] = (this.useColors ? "%c" : "") + this.namespace + (this.useColors ? " %c" : " ") + r[0] + (this.useColors ? "%c " : " ") + "+" + ks.exports.humanize(this.diff), !this.useColors) return;
+  function N0(r) {
+    if (r[0] = (this.useColors ? "%c" : "") + this.namespace + (this.useColors ? " %c" : " ") + r[0] + (this.useColors ? "%c " : " ") + "+" + Rs.exports.humanize(this.diff), !this.useColors) return;
     let e = "color: " + this.color;
     r.splice(1, 0, e, "color: inherit");
     let t = 0, n = 0;
@@ -67847,13 +67847,13 @@ var pd = J((ot, ks) => {
   }
   ot.log = console.debug || console.log || (() => {
   });
-  function L0(r) {
+  function j0(r) {
     try {
       r ? ot.storage.setItem("debug", r) : ot.storage.removeItem("debug");
     } catch {
     }
   }
-  function U0() {
+  function L0() {
     let r;
     try {
       r = ot.storage.getItem("debug") || ot.storage.getItem("DEBUG");
@@ -67861,15 +67861,15 @@ var pd = J((ot, ks) => {
     }
     return !r && typeof process < "u" && "env" in process && (r = process.env.DEBUG), r;
   }
-  function q0() {
+  function U0() {
     try {
       return localStorage;
     } catch {
     }
   }
-  ks.exports = Za()(ot);
-  var { formatters: M0 } = ks.exports;
-  M0.j = function(r) {
+  Rs.exports = Qa()(ot);
+  var { formatters: q0 } = Rs.exports;
+  q0.j = function(r) {
     try {
       return JSON.stringify(r);
     } catch (e) {
@@ -67877,22 +67877,22 @@ var pd = J((ot, ks) => {
     }
   };
 });
-var gd = J((nD, md) => {
+var md = z((rD, pd) => {
   "use strict";
-  md.exports = (r, e = process.argv) => {
+  pd.exports = (r, e = process.argv) => {
     let t = r.startsWith("-") ? "" : r.length === 1 ? "-" : "--", n = e.indexOf(t + r), s = e.indexOf("--");
     return n !== -1 && (s === -1 || n < s);
   };
 });
-var bd = J((oD, _d) => {
+var _d = z((nD, yd) => {
   "use strict";
-  var $0 = X("os"), yd = X("tty"), At = gd(), { env: Ge } = process, Rr;
+  var M0 = X("os"), gd = X("tty"), At = md(), { env: Ge } = process, Rr;
   At("no-color") || At("no-colors") || At("color=false") || At("color=never") ? Rr = 0 : (At("color") || At("colors") || At("color=true") || At("color=always")) && (Rr = 1);
   "FORCE_COLOR" in Ge && (Ge.FORCE_COLOR === "true" ? Rr = 1 : Ge.FORCE_COLOR === "false" ? Rr = 0 : Rr = Ge.FORCE_COLOR.length === 0 ? 1 : Math.min(parseInt(Ge.FORCE_COLOR, 10), 3));
-  function eu(r) {
+  function Za(r) {
     return r === 0 ? false : { level: r, hasBasic: true, has256: r >= 2, has16m: r >= 3 };
   }
-  function tu(r, e) {
+  function eu(r, e) {
     if (Rr === 0) return 0;
     if (At("color=16m") || At("color=full") || At("color=truecolor")) return 3;
     if (At("color=256")) return 2;
@@ -67900,7 +67900,7 @@ var bd = J((oD, _d) => {
     let t = Rr || 0;
     if (Ge.TERM === "dumb") return t;
     if (process.platform === "win32") {
-      let n = $0.release().split(".");
+      let n = M0.release().split(".");
       return Number(n[0]) >= 10 && Number(n[2]) >= 10586 ? Number(n[2]) >= 14931 ? 3 : 2 : 1;
     }
     if ("CI" in Ge) return ["TRAVIS", "CIRCLECI", "APPVEYOR", "GITLAB_CI", "GITHUB_ACTIONS", "BUILDKITE"].some((n) => n in Ge) || Ge.CI_NAME === "codeship" ? 1 : t;
@@ -67917,25 +67917,25 @@ var bd = J((oD, _d) => {
     }
     return /-256(color)?$/i.test(Ge.TERM) ? 2 : /^screen|^xterm|^vt100|^vt220|^rxvt|color|ansi|cygwin|linux/i.test(Ge.TERM) || "COLORTERM" in Ge ? 1 : t;
   }
-  function H0(r) {
-    let e = tu(r, r && r.isTTY);
-    return eu(e);
+  function $0(r) {
+    let e = eu(r, r && r.isTTY);
+    return Za(e);
   }
-  _d.exports = { supportsColor: H0, stdout: eu(tu(true, yd.isatty(1))), stderr: eu(tu(true, yd.isatty(2))) };
+  yd.exports = { supportsColor: $0, stdout: Za(eu(true, gd.isatty(1))), stderr: Za(eu(true, gd.isatty(2))) };
 });
-var Ed = J((We, Os) => {
-  var G0 = X("tty"), Fs = X("util");
-  We.init = X0;
-  We.log = V0;
-  We.formatArgs = J0;
-  We.save = K0;
-  We.load = Y0;
-  We.useColors = W0;
-  We.destroy = Fs.deprecate(() => {
+var Cd = z((We, Fs) => {
+  var H0 = X("tty"), ks = X("util");
+  We.init = Y0;
+  We.log = J0;
+  We.formatArgs = W0;
+  We.save = V0;
+  We.load = K0;
+  We.useColors = G0;
+  We.destroy = ks.deprecate(() => {
   }, "Instance method `debug.destroy()` is deprecated and no longer does anything. It will be removed in the next major version of `debug`.");
   We.colors = [6, 2, 3, 4, 5, 1];
   try {
-    let r = bd();
+    let r = _d();
     r && (r.stderr || r).level >= 2 && (We.colors = [20, 21, 26, 27, 32, 33, 38, 39, 40, 41, 42, 43, 44, 45, 56, 57, 62, 63, 68, 69, 74, 75, 76, 77, 78, 79, 80, 81, 92, 93, 98, 99, 112, 113, 128, 129, 134, 135, 148, 149, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 178, 179, 184, 185, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 214, 215, 220, 221]);
   } catch {
   }
@@ -67943,52 +67943,52 @@ var Ed = J((We, Os) => {
     let t = e.substring(6).toLowerCase().replace(/_([a-z])/g, (s, a) => a.toUpperCase()), n = process.env[e];
     return /^(yes|on|true|enabled)$/i.test(n) ? n = true : /^(no|off|false|disabled)$/i.test(n) ? n = false : n === "null" ? n = null : n = Number(n), r[t] = n, r;
   }, {});
-  function W0() {
-    return "colors" in We.inspectOpts ? !!We.inspectOpts.colors : G0.isatty(process.stderr.fd);
+  function G0() {
+    return "colors" in We.inspectOpts ? !!We.inspectOpts.colors : H0.isatty(process.stderr.fd);
   }
-  function J0(r) {
+  function W0(r) {
     let { namespace: e, useColors: t } = this;
     if (t) {
       let n = this.color, s = "\x1B[3" + (n < 8 ? n : "8;5;" + n), a = `  ${s};1m${e} \x1B[0m`;
       r[0] = a + r[0].split(`
 `).join(`
-` + a), r.push(s + "m+" + Os.exports.humanize(this.diff) + "\x1B[0m");
+` + a), r.push(s + "m+" + Fs.exports.humanize(this.diff) + "\x1B[0m");
     } else r[0] = z0() + e + " " + r[0];
   }
   function z0() {
     return We.inspectOpts.hideDate ? "" : (/* @__PURE__ */ new Date()).toISOString() + " ";
   }
-  function V0(...r) {
-    return process.stderr.write(Fs.formatWithOptions(We.inspectOpts, ...r) + `
+  function J0(...r) {
+    return process.stderr.write(ks.formatWithOptions(We.inspectOpts, ...r) + `
 `);
   }
-  function K0(r) {
+  function V0(r) {
     r ? process.env.DEBUG = r : delete process.env.DEBUG;
   }
-  function Y0() {
+  function K0() {
     return process.env.DEBUG;
   }
-  function X0(r) {
+  function Y0(r) {
     r.inspectOpts = {};
     let e = Object.keys(We.inspectOpts);
     for (let t = 0; t < e.length; t++) r.inspectOpts[e[t]] = We.inspectOpts[e[t]];
   }
-  Os.exports = Za()(We);
-  var { formatters: Cd } = Os.exports;
-  Cd.o = function(r) {
-    return this.inspectOpts.colors = this.useColors, Fs.inspect(r, this.inspectOpts).split(`
+  Fs.exports = Qa()(We);
+  var { formatters: bd } = Fs.exports;
+  bd.o = function(r) {
+    return this.inspectOpts.colors = this.useColors, ks.inspect(r, this.inspectOpts).split(`
 `).map((e) => e.trim()).join(" ");
   };
-  Cd.O = function(r) {
-    return this.inspectOpts.colors = this.useColors, Fs.inspect(r, this.inspectOpts);
+  bd.O = function(r) {
+    return this.inspectOpts.colors = this.useColors, ks.inspect(r, this.inspectOpts);
   };
 });
-var nu = J((sD, ru) => {
-  typeof process > "u" || process.type === "renderer" || process.browser === true || process.__nwjs ? ru.exports = pd() : ru.exports = Ed();
+var ru = z((oD, tu) => {
+  typeof process > "u" || process.type === "renderer" || process.browser === true || process.__nwjs ? tu.exports = hd() : tu.exports = Cd();
 });
-var Dd = J((st) => {
+var wd = z((st) => {
   "use strict";
-  var Q0 = st && st.__createBinding || (Object.create ? (function(r, e, t, n) {
+  var X0 = st && st.__createBinding || (Object.create ? (function(r, e, t, n) {
     n === void 0 && (n = t);
     var s = Object.getOwnPropertyDescriptor(e, t);
     (!s || ("get" in s ? !e.__esModule : s.writable || s.configurable)) && (s = { enumerable: true, get: function() {
@@ -67996,27 +67996,27 @@ var Dd = J((st) => {
     } }), Object.defineProperty(r, n, s);
   }) : (function(r, e, t, n) {
     n === void 0 && (n = t), r[n] = e[t];
-  })), Z0 = st && st.__setModuleDefault || (Object.create ? (function(r, e) {
+  })), Q0 = st && st.__setModuleDefault || (Object.create ? (function(r, e) {
     Object.defineProperty(r, "default", { enumerable: true, value: e });
   }) : function(r, e) {
     r.default = e;
-  }), Ad = st && st.__importStar || function(r) {
+  }), Ed = st && st.__importStar || function(r) {
     if (r && r.__esModule) return r;
     var e = {};
-    if (r != null) for (var t in r) t !== "default" && Object.prototype.hasOwnProperty.call(r, t) && Q0(e, r, t);
-    return Z0(e, r), e;
+    if (r != null) for (var t in r) t !== "default" && Object.prototype.hasOwnProperty.call(r, t) && X0(e, r, t);
+    return Q0(e, r), e;
   };
   Object.defineProperty(st, "__esModule", { value: true });
   st.req = st.json = st.toBuffer = void 0;
-  var e_ = Ad(X("http")), t_ = Ad(X("https"));
-  async function wd(r) {
+  var Z0 = Ed(X("http")), e_ = Ed(X("https"));
+  async function Ad(r) {
     let e = 0, t = [];
     for await (let n of r) e += n.length, t.push(n);
     return Buffer.concat(t, e);
   }
-  st.toBuffer = wd;
-  async function r_(r) {
-    let t = (await wd(r)).toString("utf8");
+  st.toBuffer = Ad;
+  async function t_(r) {
+    let t = (await Ad(r)).toString("utf8");
     try {
       return JSON.parse(t);
     } catch (n) {
@@ -68024,18 +68024,18 @@ var Dd = J((st) => {
       throw s.message += ` (input: ${t})`, s;
     }
   }
-  st.json = r_;
-  function n_(r, e = {}) {
-    let n = ((typeof r == "string" ? r : r.href).startsWith("https:") ? t_ : e_).request(r, e), s = new Promise((a, u) => {
+  st.json = t_;
+  function r_(r, e = {}) {
+    let n = ((typeof r == "string" ? r : r.href).startsWith("https:") ? e_ : Z0).request(r, e), s = new Promise((a, u) => {
       n.once("response", a).once("error", u).end();
     });
     return n.then = s.then.bind(s), n;
   }
-  st.req = n_;
+  st.req = r_;
 });
-var Rd = J((lt) => {
+var Td = z((lt) => {
   "use strict";
-  var vd = lt && lt.__createBinding || (Object.create ? (function(r, e, t, n) {
+  var Sd = lt && lt.__createBinding || (Object.create ? (function(r, e, t, n) {
     n === void 0 && (n = t);
     var s = Object.getOwnPropertyDescriptor(e, t);
     (!s || ("get" in s ? !e.__esModule : s.writable || s.configurable)) && (s = { enumerable: true, get: function() {
@@ -68043,23 +68043,23 @@ var Rd = J((lt) => {
     } }), Object.defineProperty(r, n, s);
   }) : (function(r, e, t, n) {
     n === void 0 && (n = t), r[n] = e[t];
-  })), o_ = lt && lt.__setModuleDefault || (Object.create ? (function(r, e) {
+  })), n_ = lt && lt.__setModuleDefault || (Object.create ? (function(r, e) {
     Object.defineProperty(r, "default", { enumerable: true, value: e });
   }) : function(r, e) {
     r.default = e;
-  }), Td = lt && lt.__importStar || function(r) {
+  }), vd = lt && lt.__importStar || function(r) {
     if (r && r.__esModule) return r;
     var e = {};
-    if (r != null) for (var t in r) t !== "default" && Object.prototype.hasOwnProperty.call(r, t) && vd(e, r, t);
-    return o_(e, r), e;
-  }, s_ = lt && lt.__exportStar || function(r, e) {
-    for (var t in r) t !== "default" && !Object.prototype.hasOwnProperty.call(e, t) && vd(e, r, t);
+    if (r != null) for (var t in r) t !== "default" && Object.prototype.hasOwnProperty.call(r, t) && Sd(e, r, t);
+    return n_(e, r), e;
+  }, o_ = lt && lt.__exportStar || function(r, e) {
+    for (var t in r) t !== "default" && !Object.prototype.hasOwnProperty.call(e, t) && Sd(e, r, t);
   };
   Object.defineProperty(lt, "__esModule", { value: true });
   lt.Agent = void 0;
-  var i_ = Td(X("net")), Sd = Td(X("http")), a_ = X("https");
-  s_(Dd(), lt);
-  var Gt = Symbol("AgentBaseInternalState"), ou = class extends Sd.Agent {
+  var s_ = vd(X("net")), Dd = vd(X("http")), i_ = X("https");
+  o_(wd(), lt);
+  var Gt = Symbol("AgentBaseInternalState"), nu = class extends Dd.Agent {
     constructor(e) {
       super(e), this[Gt] = {};
     }
@@ -68075,7 +68075,7 @@ var Rd = J((lt) => {
     incrementSockets(e) {
       if (this.maxSockets === 1 / 0 && this.maxTotalSockets === 1 / 0) return null;
       this.sockets[e] || (this.sockets[e] = []);
-      let t = new i_.Socket({ writable: false });
+      let t = new s_.Socket({ writable: false });
       return this.sockets[e].push(t), this.totalSocketCount++, t;
     }
     decrementSockets(e, t) {
@@ -68084,12 +68084,12 @@ var Rd = J((lt) => {
       s !== -1 && (n.splice(s, 1), this.totalSocketCount--, n.length === 0 && delete this.sockets[e]);
     }
     getName(e) {
-      return this.isSecureEndpoint(e) ? a_.Agent.prototype.getName.call(this, e) : super.getName(e);
+      return this.isSecureEndpoint(e) ? i_.Agent.prototype.getName.call(this, e) : super.getName(e);
     }
     createSocket(e, t, n) {
       let s = { ...t, secureEndpoint: this.isSecureEndpoint(t) }, a = this.getName(s), u = this.incrementSockets(a);
       Promise.resolve().then(() => this.connect(e, s)).then((l) => {
-        if (this.decrementSockets(a, u), l instanceof Sd.Agent) try {
+        if (this.decrementSockets(a, u), l instanceof Dd.Agent) try {
           return l.addRequest(e, s);
         } catch (f) {
           return n(f);
@@ -68117,17 +68117,17 @@ var Rd = J((lt) => {
       this[Gt] && (this[Gt].protocol = e);
     }
   };
-  lt.Agent = ou;
+  lt.Agent = nu;
 });
-var kd = J((Dn) => {
+var Rd = z((Dn) => {
   "use strict";
-  var u_ = Dn && Dn.__importDefault || function(r) {
+  var a_ = Dn && Dn.__importDefault || function(r) {
     return r && r.__esModule ? r : { default: r };
   };
   Object.defineProperty(Dn, "__esModule", { value: true });
   Dn.parseProxyResponse = void 0;
-  var c_ = u_(nu()), Ps = (0, c_.default)("https-proxy-agent:parse-proxy-response");
-  function l_(r) {
+  var u_ = a_(ru()), Os = (0, u_.default)("https-proxy-agent:parse-proxy-response");
+  function c_(r) {
     return new Promise((e, t) => {
       let n = 0, s = [];
       function a() {
@@ -68138,10 +68138,10 @@ var kd = J((Dn) => {
         r.removeListener("end", l), r.removeListener("error", f), r.removeListener("readable", a);
       }
       function l() {
-        u(), Ps("onend"), t(new Error("Proxy connection ended before receiving CONNECT response"));
+        u(), Os("onend"), t(new Error("Proxy connection ended before receiving CONNECT response"));
       }
       function f(d) {
-        u(), Ps("onerror %o", d), t(d);
+        u(), Os("onerror %o", d), t(d);
       }
       function h(d) {
         s.push(d), n += d.length;
@@ -68149,7 +68149,7 @@ var kd = J((Dn) => {
 \r
 `);
         if (E === -1) {
-          Ps("have not received end of HTTP headers yet..."), a();
+          Os("have not received end of HTTP headers yet..."), a();
           return;
         }
         let P = _.slice(0, E).toString("ascii").split(`\r
@@ -68158,21 +68158,21 @@ var kd = J((Dn) => {
         let A = v.split(" "), g = +A[1], b = A.slice(2).join(" "), R = {};
         for (let S of P) {
           if (!S) continue;
-          let I = S.indexOf(":");
-          if (I === -1) return r.destroy(), t(new Error(`Invalid header from proxy CONNECT response: "${S}"`));
-          let L = S.slice(0, I).toLowerCase(), U = S.slice(I + 1).trimStart(), H = R[L];
+          let N = S.indexOf(":");
+          if (N === -1) return r.destroy(), t(new Error(`Invalid header from proxy CONNECT response: "${S}"`));
+          let L = S.slice(0, N).toLowerCase(), U = S.slice(N + 1).trimStart(), H = R[L];
           typeof H == "string" ? R[L] = [H, U] : Array.isArray(H) ? H.push(U) : R[L] = U;
         }
-        Ps("got proxy server response: %o %o", v, R), u(), e({ connect: { statusCode: g, statusText: b, headers: R }, buffered: _ });
+        Os("got proxy server response: %o %o", v, R), u(), e({ connect: { statusCode: g, statusText: b, headers: R }, buffered: _ });
       }
       r.on("error", f), r.on("end", l), a();
     });
   }
-  Dn.parseProxyResponse = l_;
+  Dn.parseProxyResponse = c_;
 });
-var Nd = J((wt) => {
+var Bd = z((wt) => {
   "use strict";
-  var f_ = wt && wt.__createBinding || (Object.create ? (function(r, e, t, n) {
+  var l_ = wt && wt.__createBinding || (Object.create ? (function(r, e, t, n) {
     n === void 0 && (n = t);
     var s = Object.getOwnPropertyDescriptor(e, t);
     (!s || ("get" in s ? !e.__esModule : s.writable || s.configurable)) && (s = { enumerable: true, get: function() {
@@ -68180,32 +68180,32 @@ var Nd = J((wt) => {
     } }), Object.defineProperty(r, n, s);
   }) : (function(r, e, t, n) {
     n === void 0 && (n = t), r[n] = e[t];
-  })), d_ = wt && wt.__setModuleDefault || (Object.create ? (function(r, e) {
+  })), f_ = wt && wt.__setModuleDefault || (Object.create ? (function(r, e) {
     Object.defineProperty(r, "default", { enumerable: true, value: e });
   }) : function(r, e) {
     r.default = e;
-  }), xd = wt && wt.__importStar || function(r) {
+  }), Pd = wt && wt.__importStar || function(r) {
     if (r && r.__esModule) return r;
     var e = {};
-    if (r != null) for (var t in r) t !== "default" && Object.prototype.hasOwnProperty.call(r, t) && f_(e, r, t);
-    return d_(e, r), e;
-  }, Bd = wt && wt.__importDefault || function(r) {
+    if (r != null) for (var t in r) t !== "default" && Object.prototype.hasOwnProperty.call(r, t) && l_(e, r, t);
+    return f_(e, r), e;
+  }, xd = wt && wt.__importDefault || function(r) {
     return r && r.__esModule ? r : { default: r };
   };
   Object.defineProperty(wt, "__esModule", { value: true });
   wt.HttpsProxyAgent = void 0;
-  var xs = xd(X("net")), Fd = xd(X("tls")), h_ = Bd(X("assert")), p_ = Bd(nu()), m_ = Rd(), g_ = X("url"), y_ = kd(), ao = (0, p_.default)("https-proxy-agent"), Od = (r) => r.servername === void 0 && r.host && !xs.isIP(r.host) ? { ...r, servername: r.host } : r, Bs = class extends m_.Agent {
+  var Ps = Pd(X("net")), kd = Pd(X("tls")), d_ = xd(X("assert")), h_ = xd(ru()), p_ = Td(), m_ = X("url"), g_ = Rd(), ao = (0, h_.default)("https-proxy-agent"), Fd = (r) => r.servername === void 0 && r.host && !Ps.isIP(r.host) ? { ...r, servername: r.host } : r, xs = class extends p_.Agent {
     constructor(e, t) {
-      super(t), this.options = { path: void 0 }, this.proxy = typeof e == "string" ? new g_.URL(e) : e, this.proxyHeaders = t?.headers ?? {}, ao("Creating new HttpsProxyAgent instance: %o", this.proxy.href);
+      super(t), this.options = { path: void 0 }, this.proxy = typeof e == "string" ? new m_.URL(e) : e, this.proxyHeaders = t?.headers ?? {}, ao("Creating new HttpsProxyAgent instance: %o", this.proxy.href);
       let n = (this.proxy.hostname || this.proxy.host).replace(/^\[|\]$/g, ""), s = this.proxy.port ? parseInt(this.proxy.port, 10) : this.proxy.protocol === "https:" ? 443 : 80;
-      this.connectOpts = { ALPNProtocols: ["http/1.1"], ...t ? Pd(t, "headers") : null, host: n, port: s };
+      this.connectOpts = { ALPNProtocols: ["http/1.1"], ...t ? Od(t, "headers") : null, host: n, port: s };
     }
     async connect(e, t) {
       let { proxy: n } = this;
       if (!t.host) throw new TypeError('No "host" provided');
       let s;
-      n.protocol === "https:" ? (ao("Creating `tls.Socket`: %o", this.connectOpts), s = Fd.connect(Od(this.connectOpts))) : (ao("Creating `net.Socket`: %o", this.connectOpts), s = xs.connect(this.connectOpts));
-      let a = typeof this.proxyHeaders == "function" ? this.proxyHeaders() : { ...this.proxyHeaders }, u = xs.isIPv6(t.host) ? `[${t.host}]` : t.host, l = `CONNECT ${u}:${t.port} HTTP/1.1\r
+      n.protocol === "https:" ? (ao("Creating `tls.Socket`: %o", this.connectOpts), s = kd.connect(Fd(this.connectOpts))) : (ao("Creating `net.Socket`: %o", this.connectOpts), s = Ps.connect(this.connectOpts));
+      let a = typeof this.proxyHeaders == "function" ? this.proxyHeaders() : { ...this.proxyHeaders }, u = Ps.isIPv6(t.host) ? `[${t.host}]` : t.host, l = `CONNECT ${u}:${t.port} HTTP/1.1\r
 `;
       if (n.username || n.password) {
         let E = `${decodeURIComponent(n.username)}:${decodeURIComponent(n.password)}`;
@@ -68214,30 +68214,30 @@ var Nd = J((wt) => {
       a.Host = `${u}:${t.port}`, a["Proxy-Connection"] || (a["Proxy-Connection"] = this.keepAlive ? "Keep-Alive" : "close");
       for (let E of Object.keys(a)) l += `${E}: ${a[E]}\r
 `;
-      let f = (0, y_.parseProxyResponse)(s);
+      let f = (0, g_.parseProxyResponse)(s);
       s.write(`${l}\r
 `);
       let { connect: h, buffered: d } = await f;
-      if (e.emit("proxyConnect", h), this.emit("proxyConnect", h, e), h.statusCode === 200) return e.once("socket", __), t.secureEndpoint ? (ao("Upgrading socket connection to TLS"), Fd.connect({ ...Pd(Od(t), "host", "path", "port"), socket: s })) : s;
+      if (e.emit("proxyConnect", h), this.emit("proxyConnect", h, e), h.statusCode === 200) return e.once("socket", y_), t.secureEndpoint ? (ao("Upgrading socket connection to TLS"), kd.connect({ ...Od(Fd(t), "host", "path", "port"), socket: s })) : s;
       s.destroy();
-      let _ = new xs.Socket({ writable: false });
+      let _ = new Ps.Socket({ writable: false });
       return _.readable = true, e.once("socket", (E) => {
-        ao("Replaying proxy buffer for failed request"), (0, h_.default)(E.listenerCount("data") > 0), E.push(d), E.push(null);
+        ao("Replaying proxy buffer for failed request"), (0, d_.default)(E.listenerCount("data") > 0), E.push(d), E.push(null);
       }), _;
     }
   };
-  Bs.protocols = ["http", "https"];
-  wt.HttpsProxyAgent = Bs;
-  function __(r) {
+  xs.protocols = ["http", "https"];
+  wt.HttpsProxyAgent = xs;
+  function y_(r) {
     r.resume();
   }
-  function Pd(r, ...e) {
+  function Od(r, ...e) {
     let t = {}, n;
     for (n in r) e.includes(n) || (t[n] = r[n]);
     return t;
   }
 });
-function b_(r) {
+function __(r) {
   if (!/^data:/i.test(r)) throw new TypeError('`uri` does not appear to be a Data URI (must begin with "data:")');
   r = r.replace(/\r?\n/g, "");
   let e = r.indexOf(",");
@@ -68249,13 +68249,13 @@ function b_(r) {
   return h.type = a, h.typeFull = u, h.charset = n, h;
 }
 var Id;
-var jd = Me(() => {
-  Id = b_;
+var Nd = Me(() => {
+  Id = __;
 });
-var Ud = J((Ns, Ld) => {
+var Ld = z((Bs, jd) => {
   (function(r, e) {
-    typeof Ns == "object" && typeof Ld < "u" ? e(Ns) : typeof define == "function" && define.amd ? define(["exports"], e) : (r = typeof globalThis < "u" ? globalThis : r || self, e(r.WebStreamsPolyfill = {}));
-  })(Ns, (function(r) {
+    typeof Bs == "object" && typeof jd < "u" ? e(Bs) : typeof define == "function" && define.amd ? define(["exports"], e) : (r = typeof globalThis < "u" ? globalThis : r || self, e(r.WebStreamsPolyfill = {}));
+  })(Bs, (function(r) {
     "use strict";
     function e() {
     }
@@ -68316,7 +68316,7 @@ var Ud = J((Ns, Ld) => {
         return d(m);
       }
     }
-    let I = 16384;
+    let N = 16384;
     class L {
       constructor() {
         this._cursor = 0, this._size = 0, this._front = { _elements: [], _next: void 0 }, this._back = this._front, this._cursor = 0, this._size = 0;
@@ -68326,11 +68326,11 @@ var Ud = J((Ns, Ld) => {
       }
       push(i) {
         let c = this._back, m = c;
-        c._elements.length === I - 1 && (m = { _elements: [], _next: void 0 }), c._elements.push(i), m !== c && (this._back = m, c._next = m), ++this._size;
+        c._elements.length === N - 1 && (m = { _elements: [], _next: void 0 }), c._elements.push(i), m !== c && (this._back = m, c._next = m), ++this._size;
       }
       shift() {
-        let i = this._front, c = i, m = this._cursor, w = m + 1, N = i._elements, q = N[m];
-        return w === I && (c = i._next, w = 0), --this._size, this._cursor = w, i !== c && (this._front = c), N[m] = void 0, q;
+        let i = this._front, c = i, m = this._cursor, w = m + 1, I = i._elements, q = I[m];
+        return w === N && (c = i._next, w = 0), --this._size, this._cursor = w, i !== c && (this._front = c), I[m] = void 0, q;
       }
       forEach(i) {
         let c = this._cursor, m = this._front, w = m._elements;
@@ -68351,7 +68351,7 @@ var Ud = J((Ns, Ld) => {
     }
     function ye(o) {
       let i = o._ownerReadableStream;
-      i._state === "readable" ? z(o, new TypeError("Reader was released and can no longer be used to monitor the stream's closedness")) : oe(o, new TypeError("Reader was released and can no longer be used to monitor the stream's closedness")), i._readableStreamController[we](), i._reader = void 0, o._ownerReadableStream = void 0;
+      i._state === "readable" ? J(o, new TypeError("Reader was released and can no longer be used to monitor the stream's closedness")) : oe(o, new TypeError("Reader was released and can no longer be used to monitor the stream's closedness")), i._readableStreamController[we](), i._reader = void 0, o._ownerReadableStream = void 0;
     }
     function re(o) {
       return new TypeError("Cannot " + o + " a stream using a released reader");
@@ -68362,12 +68362,12 @@ var Ud = J((Ns, Ld) => {
       });
     }
     function Z(o, i) {
-      de(o), z(o, i);
+      de(o), J(o, i);
     }
     function ue(o) {
       de(o), se(o);
     }
-    function z(o, i) {
+    function J(o, i) {
       o._closedPromise_reject !== void 0 && (g(o._closedPromise), o._closedPromise_reject(i), o._closedPromise_resolve = void 0, o._closedPromise_reject = void 0);
     }
     function oe(o, i) {
@@ -68376,7 +68376,7 @@ var Ud = J((Ns, Ld) => {
     function se(o) {
       o._closedPromise_resolve !== void 0 && (o._closedPromise_resolve(void 0), o._closedPromise_resolve = void 0, o._closedPromise_reject = void 0);
     }
-    let Ne = Number.isFinite || function(o) {
+    let Ie = Number.isFinite || function(o) {
       return typeof o == "number" && isFinite(o);
     }, Le = Math.trunc || function(o) {
       return o < 0 ? Math.ceil(o) : Math.floor(o);
@@ -68396,7 +68396,7 @@ var Ud = J((Ns, Ld) => {
     function xe(o, i) {
       if (!er(o)) throw new TypeError(`${i} is not an object.`);
     }
-    function Ie(o, i, c) {
+    function Ne(o, i, c) {
       if (o === void 0) throw new TypeError(`Parameter ${i} is required in '${c}'.`);
     }
     function p(o, i, c) {
@@ -68413,9 +68413,9 @@ var Ud = J((Ns, Ld) => {
     }
     function T(o, i) {
       let m = Number.MAX_SAFE_INTEGER, w = Number(o);
-      if (w = C(w), !Ne(w)) throw new TypeError(`${i} is not a finite number`);
+      if (w = C(w), !Ie(w)) throw new TypeError(`${i} is not a finite number`);
       if (w = x(w), w < 0 || w > m) throw new TypeError(`${i} is outside the accepted range of 0 to ${m}, inclusive`);
-      return !Ne(w) || w === 0 ? 0 : w;
+      return !Ie(w) || w === 0 ? 0 : w;
     }
     function F(o, i) {
       if (!Ar(o)) throw new TypeError(`${i} is not a ReadableStream.`);
@@ -68439,7 +68439,7 @@ var Ud = J((Ns, Ld) => {
     }
     class M {
       constructor(i) {
-        if (Ie(i, 1, "ReadableStreamDefaultReader"), F(i, "First parameter"), wr(i)) throw new TypeError("This stream has already been locked for exclusive reading by another reader");
+        if (Ne(i, 1, "ReadableStreamDefaultReader"), F(i, "First parameter"), wr(i)) throw new TypeError("This stream has already been locked for exclusive reading by another reader");
         he(this, i), this._readRequests = new L();
       }
       get closed() {
@@ -68451,10 +68451,10 @@ var Ud = J((Ns, Ld) => {
       read() {
         if (!Y(this)) return d(Be("read"));
         if (this._ownerReadableStream === void 0) return d(re("read from"));
-        let i, c, m = f((N, q) => {
-          i = N, c = q;
+        let i, c, m = f((I, q) => {
+          i = I, c = q;
         });
-        return Q(this, { _chunkSteps: (N) => i({ value: N, done: false }), _closeSteps: () => i({ value: void 0, done: true }), _errorSteps: (N) => c(N) }), m;
+        return Q(this, { _chunkSteps: (I) => i({ value: I, done: false }), _closeSteps: () => i({ value: void 0, done: true }), _errorSteps: (I) => c(I) }), m;
       }
       releaseLock() {
         if (!Y(this)) throw Be("releaseLock");
@@ -68549,14 +68549,14 @@ var Ud = J((Ns, Ld) => {
     function Se(o) {
       return o.slice();
     }
-    function Dl(o, i, c, m, w) {
+    function wl(o, i, c, m, w) {
       new Uint8Array(o).set(new Uint8Array(c, m, w), i);
     }
     let rr = (o) => (typeof o.transfer == "function" ? rr = (i) => i.transfer() : typeof structuredClone == "function" ? rr = (i) => structuredClone(i, { transfer: [i] }) : rr = (i) => i, rr(o)), _r = (o) => (typeof o.detached == "boolean" ? _r = (i) => i.detached : _r = (i) => i.byteLength === 0, _r(o));
-    function Sl(o, i, c) {
+    function Dl(o, i, c) {
       if (o.slice) return o.slice(i, c);
       let m = c - i, w = new ArrayBuffer(m);
-      return Dl(w, 0, o, i, m), w;
+      return wl(w, 0, o, i, m), w;
     }
     function Lo(o, i) {
       let c = o[i];
@@ -68565,18 +68565,18 @@ var Ud = J((Ns, Ld) => {
         return c;
       }
     }
-    function dg(o) {
+    function fg(o) {
       let i = { [Symbol.iterator]: () => o.iterator }, c = (async function* () {
         return yield* i;
       })(), m = c.next;
       return { iterator: c, nextMethod: m, done: false };
     }
-    let aa = (qe = (tr = Symbol.asyncIterator) !== null && tr !== void 0 ? tr : (Ke = Symbol.for) === null || Ke === void 0 ? void 0 : Ke.call(Symbol, "Symbol.asyncIterator")) !== null && qe !== void 0 ? qe : "@@asyncIterator";
-    function vl(o, i = "sync", c) {
+    let ia = (qe = (tr = Symbol.asyncIterator) !== null && tr !== void 0 ? tr : (Ke = Symbol.for) === null || Ke === void 0 ? void 0 : Ke.call(Symbol, "Symbol.asyncIterator")) !== null && qe !== void 0 ? qe : "@@asyncIterator";
+    function Sl(o, i = "sync", c) {
       if (c === void 0) if (i === "async") {
-        if (c = Lo(o, aa), c === void 0) {
-          let N = Lo(o, Symbol.iterator), q = vl(o, "sync", N);
-          return dg(q);
+        if (c = Lo(o, ia), c === void 0) {
+          let I = Lo(o, Symbol.iterator), q = Sl(o, "sync", I);
+          return fg(q);
         }
       } else c = Lo(o, Symbol.iterator);
       if (c === void 0) throw new TypeError("The object is not iterable");
@@ -68585,64 +68585,64 @@ var Ud = J((Ns, Ld) => {
       let w = m.next;
       return { iterator: m, nextMethod: w, done: false };
     }
-    function hg(o) {
+    function dg(o) {
       let i = R(o.nextMethod, o.iterator, []);
       if (!t(i)) throw new TypeError("The iterator.next() method must return an object");
       return i;
     }
-    function pg(o) {
+    function hg(o) {
       return !!o.done;
     }
-    function mg(o) {
+    function pg(o) {
       return o.value;
     }
-    function gg(o) {
+    function mg(o) {
       return !(typeof o != "number" || ut(o) || o < 0);
     }
-    function Tl(o) {
-      let i = Sl(o.buffer, o.byteOffset, o.byteOffset + o.byteLength);
+    function vl(o) {
+      let i = Dl(o.buffer, o.byteOffset, o.byteOffset + o.byteLength);
       return new Uint8Array(i);
     }
-    function ua(o) {
+    function aa(o) {
       let i = o._queue.shift();
       return o._queueTotalSize -= i.size, o._queueTotalSize < 0 && (o._queueTotalSize = 0), i.value;
     }
-    function ca(o, i, c) {
-      if (!gg(c) || c === 1 / 0) throw new RangeError("Size must be a finite, non-NaN, non-negative number.");
+    function ua(o, i, c) {
+      if (!mg(c) || c === 1 / 0) throw new RangeError("Size must be a finite, non-NaN, non-negative number.");
       o._queue.push({ value: i, size: c }), o._queueTotalSize += c;
     }
-    function yg(o) {
+    function gg(o) {
       return o._queue.peek().value;
     }
     function br(o) {
       o._queue = new L(), o._queueTotalSize = 0;
     }
-    function Rl(o) {
+    function Tl(o) {
       return o === DataView;
     }
-    function _g(o) {
-      return Rl(o.constructor);
+    function yg(o) {
+      return Tl(o.constructor);
     }
-    function bg(o) {
-      return Rl(o) ? 1 : o.BYTES_PER_ELEMENT;
+    function _g(o) {
+      return Tl(o) ? 1 : o.BYTES_PER_ELEMENT;
     }
     class Ur {
       constructor() {
         throw new TypeError("Illegal constructor");
       }
       get view() {
-        if (!la(this)) throw ma("view");
+        if (!ca(this)) throw pa("view");
         return this._view;
       }
       respond(i) {
-        if (!la(this)) throw ma("respond");
-        if (Ie(i, 1, "respond"), i = T(i, "First parameter"), this._associatedReadableByteStreamController === void 0) throw new TypeError("This BYOB request has been invalidated");
+        if (!ca(this)) throw pa("respond");
+        if (Ne(i, 1, "respond"), i = T(i, "First parameter"), this._associatedReadableByteStreamController === void 0) throw new TypeError("This BYOB request has been invalidated");
         if (_r(this._view.buffer)) throw new TypeError("The BYOB request's buffer has been detached and so cannot be used as a response");
         $o(this._associatedReadableByteStreamController, i);
       }
       respondWithNewView(i) {
-        if (!la(this)) throw ma("respondWithNewView");
-        if (Ie(i, 1, "respondWithNewView"), !ArrayBuffer.isView(i)) throw new TypeError("You can only respond with array buffer views");
+        if (!ca(this)) throw pa("respondWithNewView");
+        if (Ne(i, 1, "respondWithNewView"), !ArrayBuffer.isView(i)) throw new TypeError("You can only respond with array buffer views");
         if (this._associatedReadableByteStreamController === void 0) throw new TypeError("This BYOB request has been invalidated");
         if (_r(i.buffer)) throw new TypeError("The given view's buffer has been detached and so cannot be used as a response");
         Ho(this._associatedReadableByteStreamController, i);
@@ -68655,11 +68655,11 @@ var Ud = J((Ns, Ld) => {
       }
       get byobRequest() {
         if (!qr(this)) throw Xn("byobRequest");
-        return pa(this);
+        return ha(this);
       }
       get desiredSize() {
         if (!qr(this)) throw Xn("desiredSize");
-        return Ll(this);
+        return jl(this);
       }
       close() {
         if (!qr(this)) throw Xn("close");
@@ -68670,7 +68670,7 @@ var Ud = J((Ns, Ld) => {
       }
       enqueue(i) {
         if (!qr(this)) throw Xn("enqueue");
-        if (Ie(i, 1, "enqueue"), !ArrayBuffer.isView(i)) throw new TypeError("chunk must be an array buffer view");
+        if (Ne(i, 1, "enqueue"), !ArrayBuffer.isView(i)) throw new TypeError("chunk must be an array buffer view");
         if (i.byteLength === 0) throw new TypeError("chunk must have non-zero byteLength");
         if (i.buffer.byteLength === 0) throw new TypeError("chunk's buffer must have non-zero byteLength");
         if (this._closeRequested) throw new TypeError("stream is closed or draining");
@@ -68683,14 +68683,14 @@ var Ud = J((Ns, Ld) => {
         bt(this, i);
       }
       [K](i) {
-        kl(this), br(this);
+        Rl(this), br(this);
         let c = this._cancelAlgorithm(i);
         return qo(this), c;
       }
       [W](i) {
         let c = this._controlledReadableByteStream;
         if (this._queueTotalSize > 0) {
-          jl(this, i);
+          Nl(this, i);
           return;
         }
         let m = this._autoAllocateChunkSize;
@@ -68702,8 +68702,8 @@ var Ud = J((Ns, Ld) => {
             i._errorSteps(q);
             return;
           }
-          let N = { buffer: w, bufferByteLength: m, byteOffset: 0, byteLength: m, bytesFilled: 0, minimumFill: 1, elementSize: 1, viewConstructor: Uint8Array, readerType: "default" };
-          this._pendingPullIntos.push(N);
+          let I = { buffer: w, bufferByteLength: m, byteOffset: 0, byteLength: m, bytesFilled: 0, minimumFill: 1, elementSize: 1, viewConstructor: Uint8Array, readerType: "default" };
+          this._pendingPullIntos.push(I);
         }
         D(c, i), Mr(this);
       }
@@ -68718,11 +68718,11 @@ var Ud = J((Ns, Ld) => {
     function qr(o) {
       return !t(o) || !Object.prototype.hasOwnProperty.call(o, "_controlledReadableByteStream") ? false : o instanceof nr;
     }
-    function la(o) {
+    function ca(o) {
       return !t(o) || !Object.prototype.hasOwnProperty.call(o, "_associatedReadableByteStreamController") ? false : o instanceof Ur;
     }
     function Mr(o) {
-      if (!Dg(o)) return;
+      if (!wg(o)) return;
       if (o._pulling) {
         o._pullAgain = true;
         return;
@@ -68731,90 +68731,90 @@ var Ud = J((Ns, Ld) => {
       let c = o._pullAlgorithm();
       E(c, () => (o._pulling = false, o._pullAgain && (o._pullAgain = false, Mr(o)), null), (m) => (bt(o, m), null));
     }
-    function kl(o) {
-      da(o), o._pendingPullIntos = new L();
+    function Rl(o) {
+      fa(o), o._pendingPullIntos = new L();
     }
-    function fa(o, i) {
+    function la(o, i) {
       let c = false;
       o._state === "closed" && (c = true);
-      let m = Fl(i);
-      i.readerType === "default" ? k(o, m, c) : Fg(o, m, c);
+      let m = kl(i);
+      i.readerType === "default" ? k(o, m, c) : kg(o, m, c);
     }
-    function Fl(o) {
+    function kl(o) {
       let i = o.bytesFilled, c = o.elementSize;
       return new o.viewConstructor(o.buffer, o.byteOffset, i / c);
     }
     function Uo(o, i, c, m) {
       o._queue.push({ buffer: i, byteOffset: c, byteLength: m }), o._queueTotalSize += m;
     }
-    function Ol(o, i, c, m) {
+    function Fl(o, i, c, m) {
       let w;
       try {
-        w = Sl(i, c, c + m);
-      } catch (N) {
-        throw bt(o, N), N;
+        w = Dl(i, c, c + m);
+      } catch (I) {
+        throw bt(o, I), I;
       }
       Uo(o, w, 0, m);
     }
-    function Pl(o, i) {
-      i.bytesFilled > 0 && Ol(o, i.buffer, i.byteOffset, i.bytesFilled), cn(o);
+    function Ol(o, i) {
+      i.bytesFilled > 0 && Fl(o, i.buffer, i.byteOffset, i.bytesFilled), cn(o);
     }
-    function xl(o, i) {
-      let c = Math.min(o._queueTotalSize, i.byteLength - i.bytesFilled), m = i.bytesFilled + c, w = c, N = false, q = m % i.elementSize, V = m - q;
-      V >= i.minimumFill && (w = V - i.bytesFilled, N = true);
+    function Pl(o, i) {
+      let c = Math.min(o._queueTotalSize, i.byteLength - i.bytesFilled), m = i.bytesFilled + c, w = c, I = false, q = m % i.elementSize, V = m - q;
+      V >= i.minimumFill && (w = V - i.bytesFilled, I = true);
       let ae = o._queue;
       for (; w > 0; ) {
         let te = ae.peek(), ce = Math.min(w, te.byteLength), ge = i.byteOffset + i.bytesFilled;
-        Dl(i.buffer, ge, te.buffer, te.byteOffset, ce), te.byteLength === ce ? ae.shift() : (te.byteOffset += ce, te.byteLength -= ce), o._queueTotalSize -= ce, Bl(o, ce, i), w -= ce;
+        wl(i.buffer, ge, te.buffer, te.byteOffset, ce), te.byteLength === ce ? ae.shift() : (te.byteOffset += ce, te.byteLength -= ce), o._queueTotalSize -= ce, xl(o, ce, i), w -= ce;
       }
-      return N;
+      return I;
     }
-    function Bl(o, i, c) {
+    function xl(o, i, c) {
       c.bytesFilled += i;
     }
-    function Nl(o) {
+    function Bl(o) {
       o._queueTotalSize === 0 && o._closeRequested ? (qo(o), no(o._controlledReadableByteStream)) : Mr(o);
     }
-    function da(o) {
+    function fa(o) {
       o._byobRequest !== null && (o._byobRequest._associatedReadableByteStreamController = void 0, o._byobRequest._view = null, o._byobRequest = null);
     }
-    function ha(o) {
+    function da(o) {
       for (; o._pendingPullIntos.length > 0; ) {
         if (o._queueTotalSize === 0) return;
         let i = o._pendingPullIntos.peek();
-        xl(o, i) && (cn(o), fa(o._controlledReadableByteStream, i));
+        Pl(o, i) && (cn(o), la(o._controlledReadableByteStream, i));
       }
     }
-    function Cg(o) {
+    function bg(o) {
       let i = o._controlledReadableByteStream._reader;
       for (; i._readRequests.length > 0; ) {
         if (o._queueTotalSize === 0) return;
         let c = i._readRequests.shift();
-        jl(o, c);
+        Nl(o, c);
       }
     }
-    function Eg(o, i, c, m) {
-      let w = o._controlledReadableByteStream, N = i.constructor, q = bg(N), { byteOffset: V, byteLength: ae } = i, te = c * q, ce;
+    function Cg(o, i, c, m) {
+      let w = o._controlledReadableByteStream, I = i.constructor, q = _g(I), { byteOffset: V, byteLength: ae } = i, te = c * q, ce;
       try {
         ce = rr(i.buffer);
       } catch (Te) {
         m._errorSteps(Te);
         return;
       }
-      let ge = { buffer: ce, bufferByteLength: ce.byteLength, byteOffset: V, byteLength: ae, bytesFilled: 0, minimumFill: te, elementSize: q, viewConstructor: N, readerType: "byob" };
+      let ge = { buffer: ce, bufferByteLength: ce.byteLength, byteOffset: V, byteLength: ae, bytesFilled: 0, minimumFill: te, elementSize: q, viewConstructor: I, readerType: "byob" };
       if (o._pendingPullIntos.length > 0) {
-        o._pendingPullIntos.push(ge), Ml(w, m);
+        o._pendingPullIntos.push(ge), ql(w, m);
         return;
       }
       if (w._state === "closed") {
-        let Te = new N(ge.buffer, ge.byteOffset, 0);
+        let Te = new I(ge.buffer, ge.byteOffset, 0);
         m._closeSteps(Te);
         return;
       }
       if (o._queueTotalSize > 0) {
-        if (xl(o, ge)) {
-          let Te = Fl(ge);
-          Nl(o), m._chunkSteps(Te);
+        if (Pl(o, ge)) {
+          let Te = kl(ge);
+          Bl(o), m._chunkSteps(Te);
           return;
         }
         if (o._closeRequested) {
@@ -68823,19 +68823,19 @@ var Ud = J((Ns, Ld) => {
           return;
         }
       }
-      o._pendingPullIntos.push(ge), Ml(w, m), Mr(o);
+      o._pendingPullIntos.push(ge), ql(w, m), Mr(o);
     }
-    function Ag(o, i) {
+    function Eg(o, i) {
       i.readerType === "none" && cn(o);
       let c = o._controlledReadableByteStream;
-      if (ga(c)) for (; $l(c) > 0; ) {
+      if (ma(c)) for (; Ml(c) > 0; ) {
         let m = cn(o);
-        fa(c, m);
+        la(c, m);
       }
     }
-    function wg(o, i, c) {
-      if (Bl(o, i, c), c.readerType === "none") {
-        Pl(o, c), ha(o);
+    function Ag(o, i, c) {
+      if (xl(o, i, c), c.readerType === "none") {
+        Ol(o, c), da(o);
         return;
       }
       if (c.bytesFilled < c.minimumFill) return;
@@ -68843,20 +68843,20 @@ var Ud = J((Ns, Ld) => {
       let m = c.bytesFilled % c.elementSize;
       if (m > 0) {
         let w = c.byteOffset + c.bytesFilled;
-        Ol(o, c.buffer, w - m, m);
+        Fl(o, c.buffer, w - m, m);
       }
-      c.bytesFilled -= m, fa(o._controlledReadableByteStream, c), ha(o);
+      c.bytesFilled -= m, la(o._controlledReadableByteStream, c), da(o);
     }
     function Il(o, i) {
       let c = o._pendingPullIntos.peek();
-      da(o), o._controlledReadableByteStream._state === "closed" ? Ag(o, c) : wg(o, i, c), Mr(o);
+      fa(o), o._controlledReadableByteStream._state === "closed" ? Eg(o, c) : Ag(o, i, c), Mr(o);
     }
     function cn(o) {
       return o._pendingPullIntos.shift();
     }
-    function Dg(o) {
+    function wg(o) {
       let i = o._controlledReadableByteStream;
-      return i._state !== "readable" || o._closeRequested || !o._started ? false : !!(O(i) && B(i) > 0 || ga(i) && $l(i) > 0 || Ll(o) > 0);
+      return i._state !== "readable" || o._closeRequested || !o._started ? false : !!(O(i) && B(i) > 0 || ma(i) && Ml(i) > 0 || jl(o) > 0);
     }
     function qo(o) {
       o._pullAlgorithm = void 0, o._cancelAlgorithm = void 0;
@@ -68881,41 +68881,41 @@ var Ud = J((Ns, Ld) => {
     function Mo(o, i) {
       let c = o._controlledReadableByteStream;
       if (o._closeRequested || c._state !== "readable") return;
-      let { buffer: m, byteOffset: w, byteLength: N } = i;
+      let { buffer: m, byteOffset: w, byteLength: I } = i;
       if (_r(m)) throw new TypeError("chunk's buffer is detached and so cannot be enqueued");
       let q = rr(m);
       if (o._pendingPullIntos.length > 0) {
         let V = o._pendingPullIntos.peek();
         if (_r(V.buffer)) throw new TypeError("The BYOB request's buffer has been detached and so cannot be filled with an enqueued chunk");
-        da(o), V.buffer = rr(V.buffer), V.readerType === "none" && Pl(o, V);
+        fa(o), V.buffer = rr(V.buffer), V.readerType === "none" && Ol(o, V);
       }
-      if (O(c)) if (Cg(o), B(c) === 0) Uo(o, q, w, N);
+      if (O(c)) if (bg(o), B(c) === 0) Uo(o, q, w, I);
       else {
         o._pendingPullIntos.length > 0 && cn(o);
-        let V = new Uint8Array(q, w, N);
+        let V = new Uint8Array(q, w, I);
         k(c, V, false);
       }
-      else ga(c) ? (Uo(o, q, w, N), ha(o)) : Uo(o, q, w, N);
+      else ma(c) ? (Uo(o, q, w, I), da(o)) : Uo(o, q, w, I);
       Mr(o);
     }
     function bt(o, i) {
       let c = o._controlledReadableByteStream;
-      c._state === "readable" && (kl(o), br(o), qo(o), hf(c, i));
+      c._state === "readable" && (Rl(o), br(o), qo(o), df(c, i));
     }
-    function jl(o, i) {
+    function Nl(o, i) {
       let c = o._queue.shift();
-      o._queueTotalSize -= c.byteLength, Nl(o);
+      o._queueTotalSize -= c.byteLength, Bl(o);
       let m = new Uint8Array(c.buffer, c.byteOffset, c.byteLength);
       i._chunkSteps(m);
     }
-    function pa(o) {
+    function ha(o) {
       if (o._byobRequest === null && o._pendingPullIntos.length > 0) {
         let i = o._pendingPullIntos.peek(), c = new Uint8Array(i.buffer, i.byteOffset + i.bytesFilled, i.byteLength - i.bytesFilled), m = Object.create(Ur.prototype);
-        vg(m, o, c), o._byobRequest = m;
+        Sg(m, o, c), o._byobRequest = m;
       }
       return o._byobRequest;
     }
-    function Ll(o) {
+    function jl(o) {
       let i = o._controlledReadableByteStream._state;
       return i === "errored" ? null : i === "closed" ? 0 : o._strategyHWM - o._queueTotalSize;
     }
@@ -68940,63 +68940,63 @@ var Ud = J((Ns, Ld) => {
       let w = i.byteLength;
       c.buffer = rr(i.buffer), Il(o, w);
     }
-    function Ul(o, i, c, m, w, N, q) {
-      i._controlledReadableByteStream = o, i._pullAgain = false, i._pulling = false, i._byobRequest = null, i._queue = i._queueTotalSize = void 0, br(i), i._closeRequested = false, i._started = false, i._strategyHWM = N, i._pullAlgorithm = m, i._cancelAlgorithm = w, i._autoAllocateChunkSize = q, i._pendingPullIntos = new L(), o._readableStreamController = i;
+    function Ll(o, i, c, m, w, I, q) {
+      i._controlledReadableByteStream = o, i._pullAgain = false, i._pulling = false, i._byobRequest = null, i._queue = i._queueTotalSize = void 0, br(i), i._closeRequested = false, i._started = false, i._strategyHWM = I, i._pullAlgorithm = m, i._cancelAlgorithm = w, i._autoAllocateChunkSize = q, i._pendingPullIntos = new L(), o._readableStreamController = i;
       let V = c();
       E(h(V), () => (i._started = true, Mr(i), null), (ae) => (bt(i, ae), null));
     }
-    function Sg(o, i, c) {
-      let m = Object.create(nr.prototype), w, N, q;
+    function Dg(o, i, c) {
+      let m = Object.create(nr.prototype), w, I, q;
       i.start !== void 0 ? w = () => i.start(m) : w = () => {
-      }, i.pull !== void 0 ? N = () => i.pull(m) : N = () => h(void 0), i.cancel !== void 0 ? q = (ae) => i.cancel(ae) : q = () => h(void 0);
+      }, i.pull !== void 0 ? I = () => i.pull(m) : I = () => h(void 0), i.cancel !== void 0 ? q = (ae) => i.cancel(ae) : q = () => h(void 0);
       let V = i.autoAllocateChunkSize;
       if (V === 0) throw new TypeError("autoAllocateChunkSize must be greater than 0");
-      Ul(o, m, w, N, q, c, V);
+      Ll(o, m, w, I, q, c, V);
     }
-    function vg(o, i, c) {
+    function Sg(o, i, c) {
       o._associatedReadableByteStreamController = i, o._view = c;
     }
-    function ma(o) {
+    function pa(o) {
       return new TypeError(`ReadableStreamBYOBRequest.prototype.${o} can only be used on a ReadableStreamBYOBRequest`);
     }
     function Xn(o) {
       return new TypeError(`ReadableByteStreamController.prototype.${o} can only be used on a ReadableByteStreamController`);
     }
-    function Tg(o, i) {
+    function vg(o, i) {
       pe(o, i);
       let c = o?.mode;
-      return { mode: c === void 0 ? void 0 : Rg(c, `${i} has member 'mode' that`) };
+      return { mode: c === void 0 ? void 0 : Tg(c, `${i} has member 'mode' that`) };
     }
-    function Rg(o, i) {
+    function Tg(o, i) {
       if (o = `${o}`, o !== "byob") throw new TypeError(`${i} '${o}' is not a valid enumeration value for ReadableStreamReaderMode`);
       return o;
     }
-    function kg(o, i) {
+    function Rg(o, i) {
       var c;
       pe(o, i);
       let m = (c = o?.min) !== null && c !== void 0 ? c : 1;
       return { min: T(m, `${i} has member 'min' that`) };
     }
-    function ql(o) {
+    function Ul(o) {
       return new Cr(o);
     }
-    function Ml(o, i) {
+    function ql(o, i) {
       o._reader._readIntoRequests.push(i);
     }
-    function Fg(o, i, c) {
+    function kg(o, i, c) {
       let w = o._reader._readIntoRequests.shift();
       c ? w._closeSteps(i) : w._chunkSteps(i);
     }
-    function $l(o) {
+    function Ml(o) {
       return o._reader._readIntoRequests.length;
     }
-    function ga(o) {
+    function ma(o) {
       let i = o._reader;
       return !(i === void 0 || !$r(i));
     }
     class Cr {
       constructor(i) {
-        if (Ie(i, 1, "ReadableStreamBYOBReader"), F(i, "First parameter"), wr(i)) throw new TypeError("This stream has already been locked for exclusive reading by another reader");
+        if (Ne(i, 1, "ReadableStreamBYOBReader"), F(i, "First parameter"), wr(i)) throw new TypeError("This stream has already been locked for exclusive reading by another reader");
         if (!qr(i._readableStreamController)) throw new TypeError("Cannot construct a ReadableStreamBYOBReader for a stream not constructed with a byte source");
         he(this, i), this._readIntoRequests = new L();
       }
@@ -69014,40 +69014,40 @@ var Ud = J((Ns, Ld) => {
         if (_r(i.buffer)) return d(new TypeError("view's buffer has been detached"));
         let m;
         try {
-          m = kg(c, "options");
+          m = Rg(c, "options");
         } catch (te) {
           return d(te);
         }
         let w = m.min;
         if (w === 0) return d(new TypeError("options.min must be greater than 0"));
-        if (_g(i)) {
+        if (yg(i)) {
           if (w > i.byteLength) return d(new RangeError("options.min must be less than or equal to view's byteLength"));
         } else if (w > i.length) return d(new RangeError("options.min must be less than or equal to view's length"));
         if (this._ownerReadableStream === void 0) return d(re("read from"));
-        let N, q, V = f((te, ce) => {
-          N = te, q = ce;
+        let I, q, V = f((te, ce) => {
+          I = te, q = ce;
         });
-        return Hl(this, i, w, { _chunkSteps: (te) => N({ value: te, done: false }), _closeSteps: (te) => N({ value: te, done: true }), _errorSteps: (te) => q(te) }), V;
+        return $l(this, i, w, { _chunkSteps: (te) => I({ value: te, done: false }), _closeSteps: (te) => I({ value: te, done: true }), _errorSteps: (te) => q(te) }), V;
       }
       releaseLock() {
         if (!$r(this)) throw Go("releaseLock");
-        this._ownerReadableStream !== void 0 && Og(this);
+        this._ownerReadableStream !== void 0 && Fg(this);
       }
     }
     Object.defineProperties(Cr.prototype, { cancel: { enumerable: true }, read: { enumerable: true }, releaseLock: { enumerable: true }, closed: { enumerable: true } }), s(Cr.prototype.cancel, "cancel"), s(Cr.prototype.read, "read"), s(Cr.prototype.releaseLock, "releaseLock"), typeof Symbol.toStringTag == "symbol" && Object.defineProperty(Cr.prototype, Symbol.toStringTag, { value: "ReadableStreamBYOBReader", configurable: true });
     function $r(o) {
       return !t(o) || !Object.prototype.hasOwnProperty.call(o, "_readIntoRequests") ? false : o instanceof Cr;
     }
-    function Hl(o, i, c, m) {
+    function $l(o, i, c, m) {
       let w = o._ownerReadableStream;
-      w._disturbed = true, w._state === "errored" ? m._errorSteps(w._storedError) : Eg(w._readableStreamController, i, c, m);
+      w._disturbed = true, w._state === "errored" ? m._errorSteps(w._storedError) : Cg(w._readableStreamController, i, c, m);
     }
-    function Og(o) {
+    function Fg(o) {
       ye(o);
       let i = new TypeError("Reader was released");
-      Gl(o, i);
+      Hl(o, i);
     }
-    function Gl(o, i) {
+    function Hl(o, i) {
       let c = o._readIntoRequests;
       o._readIntoRequests = new L(), c.forEach((m) => {
         m._errorSteps(i);
@@ -69066,35 +69066,35 @@ var Ud = J((Ns, Ld) => {
       let { size: i } = o;
       return i || (() => 1);
     }
-    function Jo(o, i) {
+    function zo(o, i) {
       pe(o, i);
       let c = o?.highWaterMark, m = o?.size;
-      return { highWaterMark: c === void 0 ? void 0 : y(c), size: m === void 0 ? void 0 : Pg(m, `${i} has member 'size' that`) };
+      return { highWaterMark: c === void 0 ? void 0 : y(c), size: m === void 0 ? void 0 : Og(m, `${i} has member 'size' that`) };
     }
-    function Pg(o, i) {
+    function Og(o, i) {
       return Ee(o, i), (c) => y(o(c));
     }
-    function xg(o, i) {
+    function Pg(o, i) {
       pe(o, i);
-      let c = o?.abort, m = o?.close, w = o?.start, N = o?.type, q = o?.write;
-      return { abort: c === void 0 ? void 0 : Bg(c, o, `${i} has member 'abort' that`), close: m === void 0 ? void 0 : Ng(m, o, `${i} has member 'close' that`), start: w === void 0 ? void 0 : Ig(w, o, `${i} has member 'start' that`), write: q === void 0 ? void 0 : jg(q, o, `${i} has member 'write' that`), type: N };
+      let c = o?.abort, m = o?.close, w = o?.start, I = o?.type, q = o?.write;
+      return { abort: c === void 0 ? void 0 : xg(c, o, `${i} has member 'abort' that`), close: m === void 0 ? void 0 : Bg(m, o, `${i} has member 'close' that`), start: w === void 0 ? void 0 : Ig(w, o, `${i} has member 'start' that`), write: q === void 0 ? void 0 : Ng(q, o, `${i} has member 'write' that`), type: I };
     }
-    function Bg(o, i, c) {
+    function xg(o, i, c) {
       return Ee(o, c), (m) => S(o, i, [m]);
     }
-    function Ng(o, i, c) {
+    function Bg(o, i, c) {
       return Ee(o, c), () => S(o, i, []);
     }
     function Ig(o, i, c) {
       return Ee(o, c), (m) => R(o, i, [m]);
     }
-    function jg(o, i, c) {
+    function Ng(o, i, c) {
       return Ee(o, c), (m, w) => S(o, i, [m, w]);
     }
-    function Wl(o, i) {
+    function Gl(o, i) {
       if (!ln(o)) throw new TypeError(`${i} is not a WritableStream.`);
     }
-    function Lg(o) {
+    function jg(o) {
       if (typeof o != "object" || o === null) return false;
       try {
         return typeof o.aborted == "boolean";
@@ -69102,42 +69102,42 @@ var Ud = J((Ns, Ld) => {
         return false;
       }
     }
-    let Ug = typeof AbortController == "function";
-    function qg() {
-      if (Ug) return new AbortController();
+    let Lg = typeof AbortController == "function";
+    function Ug() {
+      if (Lg) return new AbortController();
     }
     class Er {
       constructor(i = {}, c = {}) {
         i === void 0 ? i = null : xe(i, "First parameter");
-        let m = Jo(c, "Second parameter"), w = xg(i, "First parameter");
+        let m = zo(c, "Second parameter"), w = Pg(i, "First parameter");
         if (zl(this), w.type !== void 0) throw new RangeError("Invalid type is specified");
         let q = Wo(m), V = Qn(m, 1);
-        ey(this, w, V, q);
+        Zg(this, w, V, q);
       }
       get locked() {
         if (!ln(this)) throw Xo("locked");
         return fn(this);
       }
       abort(i = void 0) {
-        return ln(this) ? fn(this) ? d(new TypeError("Cannot abort a stream that already has a writer")) : zo(this, i) : d(Xo("abort"));
+        return ln(this) ? fn(this) ? d(new TypeError("Cannot abort a stream that already has a writer")) : Jo(this, i) : d(Xo("abort"));
       }
       close() {
-        return ln(this) ? fn(this) ? d(new TypeError("Cannot close a stream that already has a writer")) : Ht(this) ? d(new TypeError("Cannot close an already-closing stream")) : Vl(this) : d(Xo("close"));
+        return ln(this) ? fn(this) ? d(new TypeError("Cannot close a stream that already has a writer")) : Ht(this) ? d(new TypeError("Cannot close an already-closing stream")) : Jl(this) : d(Xo("close"));
       }
       getWriter() {
         if (!ln(this)) throw Xo("getWriter");
-        return Jl(this);
+        return Wl(this);
       }
     }
     Object.defineProperties(Er.prototype, { abort: { enumerable: true }, close: { enumerable: true }, getWriter: { enumerable: true }, locked: { enumerable: true } }), s(Er.prototype.abort, "abort"), s(Er.prototype.close, "close"), s(Er.prototype.getWriter, "getWriter"), typeof Symbol.toStringTag == "symbol" && Object.defineProperty(Er.prototype, Symbol.toStringTag, { value: "WritableStream", configurable: true });
-    function Jl(o) {
+    function Wl(o) {
       return new or(o);
     }
-    function Mg(o, i, c, m, w = 1, N = () => 1) {
+    function qg(o, i, c, m, w = 1, I = () => 1) {
       let q = Object.create(Er.prototype);
       zl(q);
       let V = Object.create(dn.prototype);
-      return ef(q, V, o, i, c, m, w, N), q;
+      return Zl(q, V, o, i, c, m, w, I), q;
     }
     function zl(o) {
       o._state = "writable", o._storedError = void 0, o._writer = void 0, o._writableStreamController = void 0, o._writeRequests = new L(), o._inFlightWriteRequest = void 0, o._closeRequest = void 0, o._inFlightCloseRequest = void 0, o._pendingAbortRequest = void 0, o._backpressure = false;
@@ -69148,7 +69148,7 @@ var Ud = J((Ns, Ld) => {
     function fn(o) {
       return o._writer !== void 0;
     }
-    function zo(o, i) {
+    function Jo(o, i) {
       var c;
       if (o._state === "closed" || o._state === "errored") return h(void 0);
       o._writableStreamController._abortReason = i, (c = o._writableStreamController._abortController) === null || c === void 0 || c.abort(i);
@@ -69157,40 +69157,40 @@ var Ud = J((Ns, Ld) => {
       if (o._pendingAbortRequest !== void 0) return o._pendingAbortRequest._promise;
       let w = false;
       m === "erroring" && (w = true, i = void 0);
-      let N = f((q, V) => {
+      let I = f((q, V) => {
         o._pendingAbortRequest = { _promise: void 0, _resolve: q, _reject: V, _reason: i, _wasAlreadyErroring: w };
       });
-      return o._pendingAbortRequest._promise = N, w || _a(o, i), N;
+      return o._pendingAbortRequest._promise = I, w || ya(o, i), I;
     }
-    function Vl(o) {
+    function Jl(o) {
       let i = o._state;
       if (i === "closed" || i === "errored") return d(new TypeError(`The stream (in ${i} state) is not in the writable state and cannot be closed`));
-      let c = f((w, N) => {
-        let q = { _resolve: w, _reject: N };
+      let c = f((w, I) => {
+        let q = { _resolve: w, _reject: I };
         o._closeRequest = q;
       }), m = o._writer;
-      return m !== void 0 && o._backpressure && i === "writable" && va(m), ty(o._writableStreamController), c;
+      return m !== void 0 && o._backpressure && i === "writable" && Sa(m), ey(o._writableStreamController), c;
     }
-    function $g(o) {
+    function Mg(o) {
       return f((c, m) => {
         let w = { _resolve: c, _reject: m };
         o._writeRequests.push(w);
       });
     }
-    function ya(o, i) {
+    function ga(o, i) {
       if (o._state === "writable") {
-        _a(o, i);
+        ya(o, i);
         return;
       }
-      ba(o);
+      _a(o);
     }
-    function _a(o, i) {
+    function ya(o, i) {
       let c = o._writableStreamController;
       o._state = "erroring", o._storedError = i;
       let m = o._writer;
-      m !== void 0 && Yl(m, i), !zg(o) && c._started && ba(o);
+      m !== void 0 && Kl(m, i), !zg(o) && c._started && _a(o);
     }
-    function ba(o) {
+    function _a(o) {
       o._state = "errored", o._writableStreamController[H]();
       let i = o._storedError;
       if (o._writeRequests.forEach((w) => {
@@ -69207,19 +69207,19 @@ var Ud = J((Ns, Ld) => {
       let m = o._writableStreamController[U](c._reason);
       E(m, () => (c._resolve(), Vo(o), null), (w) => (c._reject(w), Vo(o), null));
     }
-    function Hg(o) {
+    function $g(o) {
       o._inFlightWriteRequest._resolve(void 0), o._inFlightWriteRequest = void 0;
     }
-    function Gg(o, i) {
-      o._inFlightWriteRequest._reject(i), o._inFlightWriteRequest = void 0, ya(o, i);
+    function Hg(o, i) {
+      o._inFlightWriteRequest._reject(i), o._inFlightWriteRequest = void 0, ga(o, i);
     }
-    function Wg(o) {
+    function Gg(o) {
       o._inFlightCloseRequest._resolve(void 0), o._inFlightCloseRequest = void 0, o._state === "erroring" && (o._storedError = void 0, o._pendingAbortRequest !== void 0 && (o._pendingAbortRequest._resolve(), o._pendingAbortRequest = void 0)), o._state = "closed";
       let c = o._writer;
-      c !== void 0 && of(c);
+      c !== void 0 && nf(c);
     }
-    function Jg(o, i) {
-      o._inFlightCloseRequest._reject(i), o._inFlightCloseRequest = void 0, o._pendingAbortRequest !== void 0 && (o._pendingAbortRequest._reject(i), o._pendingAbortRequest = void 0), ya(o, i);
+    function Wg(o, i) {
+      o._inFlightCloseRequest._reject(i), o._inFlightCloseRequest = void 0, o._pendingAbortRequest !== void 0 && (o._pendingAbortRequest._reject(i), o._pendingAbortRequest = void 0), ga(o, i);
     }
     function Ht(o) {
       return !(o._closeRequest === void 0 && o._inFlightCloseRequest === void 0);
@@ -69227,32 +69227,32 @@ var Ud = J((Ns, Ld) => {
     function zg(o) {
       return !(o._inFlightWriteRequest === void 0 && o._inFlightCloseRequest === void 0);
     }
-    function Vg(o) {
+    function Jg(o) {
       o._inFlightCloseRequest = o._closeRequest, o._closeRequest = void 0;
     }
-    function Kg(o) {
+    function Vg(o) {
       o._inFlightWriteRequest = o._writeRequests.shift();
     }
     function Vo(o) {
       o._closeRequest !== void 0 && (o._closeRequest._reject(o._storedError), o._closeRequest = void 0);
       let i = o._writer;
-      i !== void 0 && Da(i, o._storedError);
+      i !== void 0 && wa(i, o._storedError);
     }
-    function Ca(o, i) {
+    function ba(o, i) {
       let c = o._writer;
-      c !== void 0 && i !== o._backpressure && (i ? uy(c) : va(c)), o._backpressure = i;
+      c !== void 0 && i !== o._backpressure && (i ? ay(c) : Sa(c)), o._backpressure = i;
     }
     class or {
       constructor(i) {
-        if (Ie(i, 1, "WritableStreamDefaultWriter"), Wl(i, "First parameter"), fn(i)) throw new TypeError("This stream has already been locked for exclusive writing by another writer");
+        if (Ne(i, 1, "WritableStreamDefaultWriter"), Gl(i, "First parameter"), fn(i)) throw new TypeError("This stream has already been locked for exclusive writing by another writer");
         this._ownerWritableStream = i, i._writer = this;
         let c = i._state;
-        if (c === "writable") !Ht(i) && i._backpressure ? Zo(this) : sf(this), Qo(this);
-        else if (c === "erroring") Sa(this, i._storedError), Qo(this);
-        else if (c === "closed") sf(this), iy(this);
+        if (c === "writable") !Ht(i) && i._backpressure ? Zo(this) : of(this), Qo(this);
+        else if (c === "erroring") Da(this, i._storedError), Qo(this);
+        else if (c === "closed") of(this), sy(this);
         else {
           let m = i._storedError;
-          Sa(this, m), nf(this, m);
+          Da(this, m), rf(this, m);
         }
       }
       get closed() {
@@ -69261,84 +69261,84 @@ var Ud = J((Ns, Ld) => {
       get desiredSize() {
         if (!Hr(this)) throw Gr("desiredSize");
         if (this._ownerWritableStream === void 0) throw eo("desiredSize");
-        return Zg(this);
+        return Qg(this);
       }
       get ready() {
         return Hr(this) ? this._readyPromise : d(Gr("ready"));
       }
       abort(i = void 0) {
-        return Hr(this) ? this._ownerWritableStream === void 0 ? d(eo("abort")) : Yg(this, i) : d(Gr("abort"));
+        return Hr(this) ? this._ownerWritableStream === void 0 ? d(eo("abort")) : Kg(this, i) : d(Gr("abort"));
       }
       close() {
         if (!Hr(this)) return d(Gr("close"));
         let i = this._ownerWritableStream;
-        return i === void 0 ? d(eo("close")) : Ht(i) ? d(new TypeError("Cannot close an already-closing stream")) : Kl(this);
+        return i === void 0 ? d(eo("close")) : Ht(i) ? d(new TypeError("Cannot close an already-closing stream")) : Vl(this);
       }
       releaseLock() {
         if (!Hr(this)) throw Gr("releaseLock");
-        this._ownerWritableStream !== void 0 && Xl(this);
+        this._ownerWritableStream !== void 0 && Yl(this);
       }
       write(i = void 0) {
-        return Hr(this) ? this._ownerWritableStream === void 0 ? d(eo("write to")) : Ql(this, i) : d(Gr("write"));
+        return Hr(this) ? this._ownerWritableStream === void 0 ? d(eo("write to")) : Xl(this, i) : d(Gr("write"));
       }
     }
     Object.defineProperties(or.prototype, { abort: { enumerable: true }, close: { enumerable: true }, releaseLock: { enumerable: true }, write: { enumerable: true }, closed: { enumerable: true }, desiredSize: { enumerable: true }, ready: { enumerable: true } }), s(or.prototype.abort, "abort"), s(or.prototype.close, "close"), s(or.prototype.releaseLock, "releaseLock"), s(or.prototype.write, "write"), typeof Symbol.toStringTag == "symbol" && Object.defineProperty(or.prototype, Symbol.toStringTag, { value: "WritableStreamDefaultWriter", configurable: true });
     function Hr(o) {
       return !t(o) || !Object.prototype.hasOwnProperty.call(o, "_ownerWritableStream") ? false : o instanceof or;
     }
-    function Yg(o, i) {
+    function Kg(o, i) {
       let c = o._ownerWritableStream;
-      return zo(c, i);
+      return Jo(c, i);
     }
-    function Kl(o) {
+    function Vl(o) {
       let i = o._ownerWritableStream;
-      return Vl(i);
+      return Jl(i);
     }
-    function Xg(o) {
+    function Yg(o) {
       let i = o._ownerWritableStream, c = i._state;
-      return Ht(i) || c === "closed" ? h(void 0) : c === "errored" ? d(i._storedError) : Kl(o);
+      return Ht(i) || c === "closed" ? h(void 0) : c === "errored" ? d(i._storedError) : Vl(o);
     }
-    function Qg(o, i) {
-      o._closedPromiseState === "pending" ? Da(o, i) : ay(o, i);
+    function Xg(o, i) {
+      o._closedPromiseState === "pending" ? wa(o, i) : iy(o, i);
     }
-    function Yl(o, i) {
-      o._readyPromiseState === "pending" ? af(o, i) : cy(o, i);
+    function Kl(o, i) {
+      o._readyPromiseState === "pending" ? sf(o, i) : uy(o, i);
     }
-    function Zg(o) {
+    function Qg(o) {
       let i = o._ownerWritableStream, c = i._state;
-      return c === "errored" || c === "erroring" ? null : c === "closed" ? 0 : tf(i._writableStreamController);
+      return c === "errored" || c === "erroring" ? null : c === "closed" ? 0 : ef(i._writableStreamController);
     }
-    function Xl(o) {
+    function Yl(o) {
       let i = o._ownerWritableStream, c = new TypeError("Writer was released and can no longer be used to monitor the stream's closedness");
-      Yl(o, c), Qg(o, c), i._writer = void 0, o._ownerWritableStream = void 0;
+      Kl(o, c), Xg(o, c), i._writer = void 0, o._ownerWritableStream = void 0;
     }
-    function Ql(o, i) {
-      let c = o._ownerWritableStream, m = c._writableStreamController, w = ry(m, i);
+    function Xl(o, i) {
+      let c = o._ownerWritableStream, m = c._writableStreamController, w = ty(m, i);
       if (c !== o._ownerWritableStream) return d(eo("write to"));
-      let N = c._state;
-      if (N === "errored") return d(c._storedError);
-      if (Ht(c) || N === "closed") return d(new TypeError("The stream is closing or closed and cannot be written to"));
-      if (N === "erroring") return d(c._storedError);
-      let q = $g(c);
-      return ny(m, i, w), q;
+      let I = c._state;
+      if (I === "errored") return d(c._storedError);
+      if (Ht(c) || I === "closed") return d(new TypeError("The stream is closing or closed and cannot be written to"));
+      if (I === "erroring") return d(c._storedError);
+      let q = Mg(c);
+      return ry(m, i, w), q;
     }
-    let Zl = {};
+    let Ql = {};
     class dn {
       constructor() {
         throw new TypeError("Illegal constructor");
       }
       get abortReason() {
-        if (!Ea(this)) throw wa("abortReason");
+        if (!Ca(this)) throw Aa("abortReason");
         return this._abortReason;
       }
       get signal() {
-        if (!Ea(this)) throw wa("signal");
+        if (!Ca(this)) throw Aa("signal");
         if (this._abortController === void 0) throw new TypeError("WritableStreamDefaultController.prototype.signal is not supported");
         return this._abortController.signal;
       }
       error(i = void 0) {
-        if (!Ea(this)) throw wa("error");
-        this._controlledWritableStream._state === "writable" && rf(this, i);
+        if (!Ca(this)) throw Aa("error");
+        this._controlledWritableStream._state === "writable" && tf(this, i);
       }
       [U](i) {
         let c = this._abortAlgorithm(i);
@@ -69349,48 +69349,48 @@ var Ud = J((Ns, Ld) => {
       }
     }
     Object.defineProperties(dn.prototype, { abortReason: { enumerable: true }, signal: { enumerable: true }, error: { enumerable: true } }), typeof Symbol.toStringTag == "symbol" && Object.defineProperty(dn.prototype, Symbol.toStringTag, { value: "WritableStreamDefaultController", configurable: true });
-    function Ea(o) {
+    function Ca(o) {
       return !t(o) || !Object.prototype.hasOwnProperty.call(o, "_controlledWritableStream") ? false : o instanceof dn;
     }
-    function ef(o, i, c, m, w, N, q, V) {
-      i._controlledWritableStream = o, o._writableStreamController = i, i._queue = void 0, i._queueTotalSize = void 0, br(i), i._abortReason = void 0, i._abortController = qg(), i._started = false, i._strategySizeAlgorithm = V, i._strategyHWM = q, i._writeAlgorithm = m, i._closeAlgorithm = w, i._abortAlgorithm = N;
-      let ae = Aa(i);
-      Ca(o, ae);
+    function Zl(o, i, c, m, w, I, q, V) {
+      i._controlledWritableStream = o, o._writableStreamController = i, i._queue = void 0, i._queueTotalSize = void 0, br(i), i._abortReason = void 0, i._abortController = Ug(), i._started = false, i._strategySizeAlgorithm = V, i._strategyHWM = q, i._writeAlgorithm = m, i._closeAlgorithm = w, i._abortAlgorithm = I;
+      let ae = Ea(i);
+      ba(o, ae);
       let te = c(), ce = h(te);
-      E(ce, () => (i._started = true, Yo(i), null), (ge) => (i._started = true, ya(o, ge), null));
+      E(ce, () => (i._started = true, Yo(i), null), (ge) => (i._started = true, ga(o, ge), null));
     }
-    function ey(o, i, c, m) {
-      let w = Object.create(dn.prototype), N, q, V, ae;
-      i.start !== void 0 ? N = () => i.start(w) : N = () => {
-      }, i.write !== void 0 ? q = (te) => i.write(te, w) : q = () => h(void 0), i.close !== void 0 ? V = () => i.close() : V = () => h(void 0), i.abort !== void 0 ? ae = (te) => i.abort(te) : ae = () => h(void 0), ef(o, w, N, q, V, ae, c, m);
+    function Zg(o, i, c, m) {
+      let w = Object.create(dn.prototype), I, q, V, ae;
+      i.start !== void 0 ? I = () => i.start(w) : I = () => {
+      }, i.write !== void 0 ? q = (te) => i.write(te, w) : q = () => h(void 0), i.close !== void 0 ? V = () => i.close() : V = () => h(void 0), i.abort !== void 0 ? ae = (te) => i.abort(te) : ae = () => h(void 0), Zl(o, w, I, q, V, ae, c, m);
     }
     function Ko(o) {
       o._writeAlgorithm = void 0, o._closeAlgorithm = void 0, o._abortAlgorithm = void 0, o._strategySizeAlgorithm = void 0;
     }
-    function ty(o) {
-      ca(o, Zl, 0), Yo(o);
+    function ey(o) {
+      ua(o, Ql, 0), Yo(o);
     }
-    function ry(o, i) {
+    function ty(o, i) {
       try {
         return o._strategySizeAlgorithm(i);
       } catch (c) {
         return Zn(o, c), 1;
       }
     }
-    function tf(o) {
+    function ef(o) {
       return o._strategyHWM - o._queueTotalSize;
     }
-    function ny(o, i, c) {
+    function ry(o, i, c) {
       try {
-        ca(o, i, c);
+        ua(o, i, c);
       } catch (w) {
         Zn(o, w);
         return;
       }
       let m = o._controlledWritableStream;
       if (!Ht(m) && m._state === "writable") {
-        let w = Aa(o);
-        Ca(m, w);
+        let w = Ea(o);
+        ba(m, w);
       }
       Yo(o);
     }
@@ -69398,47 +69398,47 @@ var Ud = J((Ns, Ld) => {
       let i = o._controlledWritableStream;
       if (!o._started || i._inFlightWriteRequest !== void 0) return;
       if (i._state === "erroring") {
-        ba(i);
+        _a(i);
         return;
       }
       if (o._queue.length === 0) return;
-      let m = yg(o);
-      m === Zl ? oy(o) : sy(o, m);
+      let m = gg(o);
+      m === Ql ? ny(o) : oy(o, m);
     }
     function Zn(o, i) {
-      o._controlledWritableStream._state === "writable" && rf(o, i);
+      o._controlledWritableStream._state === "writable" && tf(o, i);
     }
-    function oy(o) {
+    function ny(o) {
       let i = o._controlledWritableStream;
-      Vg(i), ua(o);
+      Jg(i), aa(o);
       let c = o._closeAlgorithm();
-      Ko(o), E(c, () => (Wg(i), null), (m) => (Jg(i, m), null));
+      Ko(o), E(c, () => (Gg(i), null), (m) => (Wg(i, m), null));
     }
-    function sy(o, i) {
+    function oy(o, i) {
       let c = o._controlledWritableStream;
-      Kg(c);
+      Vg(c);
       let m = o._writeAlgorithm(i);
       E(m, () => {
-        Hg(c);
+        $g(c);
         let w = c._state;
-        if (ua(o), !Ht(c) && w === "writable") {
-          let N = Aa(o);
-          Ca(c, N);
+        if (aa(o), !Ht(c) && w === "writable") {
+          let I = Ea(o);
+          ba(c, I);
         }
         return Yo(o), null;
-      }, (w) => (c._state === "writable" && Ko(o), Gg(c, w), null));
+      }, (w) => (c._state === "writable" && Ko(o), Hg(c, w), null));
     }
-    function Aa(o) {
-      return tf(o) <= 0;
+    function Ea(o) {
+      return ef(o) <= 0;
     }
-    function rf(o, i) {
+    function tf(o, i) {
       let c = o._controlledWritableStream;
-      Ko(o), _a(c, i);
+      Ko(o), ya(c, i);
     }
     function Xo(o) {
       return new TypeError(`WritableStream.prototype.${o} can only be used on a WritableStream`);
     }
-    function wa(o) {
+    function Aa(o) {
       return new TypeError(`WritableStreamDefaultController.prototype.${o} can only be used on a WritableStreamDefaultController`);
     }
     function Gr(o) {
@@ -69452,19 +69452,19 @@ var Ud = J((Ns, Ld) => {
         o._closedPromise_resolve = i, o._closedPromise_reject = c, o._closedPromiseState = "pending";
       });
     }
-    function nf(o, i) {
-      Qo(o), Da(o, i);
+    function rf(o, i) {
+      Qo(o), wa(o, i);
     }
-    function iy(o) {
-      Qo(o), of(o);
+    function sy(o) {
+      Qo(o), nf(o);
     }
-    function Da(o, i) {
+    function wa(o, i) {
       o._closedPromise_reject !== void 0 && (g(o._closedPromise), o._closedPromise_reject(i), o._closedPromise_resolve = void 0, o._closedPromise_reject = void 0, o._closedPromiseState = "rejected");
     }
-    function ay(o, i) {
-      nf(o, i);
+    function iy(o, i) {
+      rf(o, i);
     }
-    function of(o) {
+    function nf(o) {
       o._closedPromise_resolve !== void 0 && (o._closedPromise_resolve(void 0), o._closedPromise_resolve = void 0, o._closedPromise_reject = void 0, o._closedPromiseState = "resolved");
     }
     function Zo(o) {
@@ -69472,31 +69472,31 @@ var Ud = J((Ns, Ld) => {
         o._readyPromise_resolve = i, o._readyPromise_reject = c;
       }), o._readyPromiseState = "pending";
     }
-    function Sa(o, i) {
-      Zo(o), af(o, i);
+    function Da(o, i) {
+      Zo(o), sf(o, i);
     }
-    function sf(o) {
-      Zo(o), va(o);
+    function of(o) {
+      Zo(o), Sa(o);
     }
-    function af(o, i) {
+    function sf(o, i) {
       o._readyPromise_reject !== void 0 && (g(o._readyPromise), o._readyPromise_reject(i), o._readyPromise_resolve = void 0, o._readyPromise_reject = void 0, o._readyPromiseState = "rejected");
     }
-    function uy(o) {
+    function ay(o) {
       Zo(o);
     }
-    function cy(o, i) {
-      Sa(o, i);
+    function uy(o, i) {
+      Da(o, i);
     }
-    function va(o) {
+    function Sa(o) {
       o._readyPromise_resolve !== void 0 && (o._readyPromise_resolve(void 0), o._readyPromise_resolve = void 0, o._readyPromise_reject = void 0, o._readyPromiseState = "fulfilled");
     }
-    function ly() {
+    function cy() {
       if (typeof globalThis < "u") return globalThis;
       if (typeof self < "u") return self;
       if (typeof global < "u") return global;
     }
-    let Ta = ly();
-    function fy(o) {
+    let va = cy();
+    function ly(o) {
       if (!(typeof o == "function" || typeof o == "object") || o.name !== "DOMException") return false;
       try {
         return new o(), true;
@@ -69504,32 +69504,32 @@ var Ud = J((Ns, Ld) => {
         return false;
       }
     }
-    function dy() {
-      let o = Ta?.DOMException;
-      return fy(o) ? o : void 0;
+    function fy() {
+      let o = va?.DOMException;
+      return ly(o) ? o : void 0;
     }
-    function hy() {
+    function dy() {
       let o = function(c, m) {
         this.message = c || "", this.name = m || "Error", Error.captureStackTrace && Error.captureStackTrace(this, this.constructor);
       };
       return s(o, "DOMException"), o.prototype = Object.create(Error.prototype), Object.defineProperty(o.prototype, "constructor", { value: o, writable: true, configurable: true }), o;
     }
-    let py = dy() || hy();
-    function uf(o, i, c, m, w, N) {
-      let q = j(o), V = Jl(i);
+    let hy = fy() || dy();
+    function af(o, i, c, m, w, I) {
+      let q = j(o), V = Wl(i);
       o._disturbed = true;
       let ae = false, te = h(void 0);
       return f((ce, ge) => {
         let Te;
-        if (N !== void 0) {
+        if (I !== void 0) {
           if (Te = () => {
-            let ne = N.reason !== void 0 ? N.reason : new py("Aborted", "AbortError"), _e = [];
-            m || _e.push(() => i._state === "writable" ? zo(i, ne) : h(void 0)), w || _e.push(() => o._state === "readable" ? Ot(o, ne) : h(void 0)), rt(() => Promise.all(_e.map((Re) => Re())), true, ne);
-          }, N.aborted) {
+            let ne = I.reason !== void 0 ? I.reason : new hy("Aborted", "AbortError"), _e = [];
+            m || _e.push(() => i._state === "writable" ? Jo(i, ne) : h(void 0)), w || _e.push(() => o._state === "readable" ? Ot(o, ne) : h(void 0)), rt(() => Promise.all(_e.map((Re) => Re())), true, ne);
+          }, I.aborted) {
             Te();
             return;
           }
-          N.addEventListener("abort", Te);
+          I.addEventListener("abort", Te);
         }
         function Pt() {
           return f((ne, _e) => {
@@ -69542,11 +69542,11 @@ var Ud = J((Ns, Ld) => {
         function gn() {
           return ae ? h(true) : _(V._readyPromise, () => f((ne, _e) => {
             Q(q, { _chunkSteps: (Re) => {
-              te = _(Ql(V, Re), void 0, e), ne(false);
+              te = _(Xl(V, Re), void 0, e), ne(false);
             }, _closeSteps: () => ne(true), _errorSteps: _e });
           }));
         }
-        if (ir(o, q._closedPromise, (ne) => (m ? Ct(true, ne) : rt(() => zo(i, ne), true, ne), null)), ir(i, V._closedPromise, (ne) => (w ? Ct(true, ne) : rt(() => Ot(o, ne), true, ne), null)), Qe(o, q._closedPromise, () => (c ? Ct() : rt(() => Xg(V)), null)), Ht(i) || i._state === "closed") {
+        if (ir(o, q._closedPromise, (ne) => (m ? Ct(true, ne) : rt(() => Jo(i, ne), true, ne), null)), ir(i, V._closedPromise, (ne) => (w ? Ct(true, ne) : rt(() => Ot(o, ne), true, ne), null)), Qe(o, q._closedPromise, () => (c ? Ct() : rt(() => Yg(V)), null)), Ht(i) || i._state === "closed") {
           let ne = new TypeError("the destination writable stream closed before all data could be piped to it");
           w ? Ct(true, ne) : rt(() => Ot(o, ne), true, ne);
         }
@@ -69572,7 +69572,7 @@ var Ud = J((Ns, Ld) => {
           ae || (ae = true, i._state === "writable" && !Ht(i) ? P(Sr(), () => ar(ne, _e)) : ar(ne, _e));
         }
         function ar(ne, _e) {
-          return Xl(V), ye(q), N !== void 0 && N.removeEventListener("abort", Te), ne ? ge(_e) : ce(void 0), null;
+          return Yl(V), ye(q), I !== void 0 && I.removeEventListener("abort", Te), ne ? ge(_e) : ce(void 0), null;
         }
       });
     }
@@ -69582,7 +69582,7 @@ var Ud = J((Ns, Ld) => {
       }
       get desiredSize() {
         if (!es(this)) throw rs("desiredSize");
-        return Ra(this);
+        return Ta(this);
       }
       close() {
         if (!es(this)) throw rs("close");
@@ -69606,7 +69606,7 @@ var Ud = J((Ns, Ld) => {
       [W](i) {
         let c = this._controlledReadableStream;
         if (this._queue.length > 0) {
-          let m = ua(this);
+          let m = aa(this);
           this._closeRequested && this._queue.length === 0 ? (ts(this), no(c)) : to(this), i._chunkSteps(m);
         } else D(c, i), to(this);
       }
@@ -69618,7 +69618,7 @@ var Ud = J((Ns, Ld) => {
       return !t(o) || !Object.prototype.hasOwnProperty.call(o, "_controlledReadableStream") ? false : o instanceof sr;
     }
     function to(o) {
-      if (!cf(o)) return;
+      if (!uf(o)) return;
       if (o._pulling) {
         o._pullAgain = true;
         return;
@@ -69627,9 +69627,9 @@ var Ud = J((Ns, Ld) => {
       let c = o._pullAlgorithm();
       E(c, () => (o._pulling = false, o._pullAgain && (o._pullAgain = false, to(o)), null), (m) => (Ft(o, m), null));
     }
-    function cf(o) {
+    function uf(o) {
       let i = o._controlledReadableStream;
-      return !pn(o) || !o._started ? false : !!(wr(i) && B(i) > 0 || Ra(o) > 0);
+      return !pn(o) || !o._started ? false : !!(wr(i) && B(i) > 0 || Ta(o) > 0);
     }
     function ts(o) {
       o._pullAlgorithm = void 0, o._cancelAlgorithm = void 0, o._strategySizeAlgorithm = void 0;
@@ -69651,7 +69651,7 @@ var Ud = J((Ns, Ld) => {
           throw Ft(o, w), w;
         }
         try {
-          ca(o, i, m);
+          ua(o, i, m);
         } catch (w) {
           throw Ft(o, w), w;
         }
@@ -69660,37 +69660,37 @@ var Ud = J((Ns, Ld) => {
     }
     function Ft(o, i) {
       let c = o._controlledReadableStream;
-      c._state === "readable" && (br(o), ts(o), hf(c, i));
+      c._state === "readable" && (br(o), ts(o), df(c, i));
     }
-    function Ra(o) {
+    function Ta(o) {
       let i = o._controlledReadableStream._state;
       return i === "errored" ? null : i === "closed" ? 0 : o._strategyHWM - o._queueTotalSize;
     }
-    function my(o) {
-      return !cf(o);
+    function py(o) {
+      return !uf(o);
     }
     function pn(o) {
       let i = o._controlledReadableStream._state;
       return !o._closeRequested && i === "readable";
     }
-    function lf(o, i, c, m, w, N, q) {
-      i._controlledReadableStream = o, i._queue = void 0, i._queueTotalSize = void 0, br(i), i._started = false, i._closeRequested = false, i._pullAgain = false, i._pulling = false, i._strategySizeAlgorithm = q, i._strategyHWM = N, i._pullAlgorithm = m, i._cancelAlgorithm = w, o._readableStreamController = i;
+    function cf(o, i, c, m, w, I, q) {
+      i._controlledReadableStream = o, i._queue = void 0, i._queueTotalSize = void 0, br(i), i._started = false, i._closeRequested = false, i._pullAgain = false, i._pulling = false, i._strategySizeAlgorithm = q, i._strategyHWM = I, i._pullAlgorithm = m, i._cancelAlgorithm = w, o._readableStreamController = i;
       let V = c();
       E(h(V), () => (i._started = true, to(i), null), (ae) => (Ft(i, ae), null));
     }
-    function gy(o, i, c, m) {
-      let w = Object.create(sr.prototype), N, q, V;
-      i.start !== void 0 ? N = () => i.start(w) : N = () => {
-      }, i.pull !== void 0 ? q = () => i.pull(w) : q = () => h(void 0), i.cancel !== void 0 ? V = (ae) => i.cancel(ae) : V = () => h(void 0), lf(o, w, N, q, V, c, m);
+    function my(o, i, c, m) {
+      let w = Object.create(sr.prototype), I, q, V;
+      i.start !== void 0 ? I = () => i.start(w) : I = () => {
+      }, i.pull !== void 0 ? q = () => i.pull(w) : q = () => h(void 0), i.cancel !== void 0 ? V = (ae) => i.cancel(ae) : V = () => h(void 0), cf(o, w, I, q, V, c, m);
     }
     function rs(o) {
       return new TypeError(`ReadableStreamDefaultController.prototype.${o} can only be used on a ReadableStreamDefaultController`);
     }
-    function yy(o, i) {
-      return qr(o._readableStreamController) ? by(o) : _y(o);
+    function gy(o, i) {
+      return qr(o._readableStreamController) ? _y(o) : yy(o);
     }
-    function _y(o, i) {
-      let c = j(o), m = false, w = false, N = false, q = false, V, ae, te, ce, ge, Te = f((Qe) => {
+    function yy(o, i) {
+      let c = j(o), m = false, w = false, I = false, q = false, V, ae, te, ce, ge, Te = f((Qe) => {
         ge = Qe;
       });
       function Pt() {
@@ -69698,23 +69698,23 @@ var Ud = J((Ns, Ld) => {
           b(() => {
             w = false;
             let Ct = rt, ar = rt;
-            N || hn(te._readableStreamController, Ct), q || hn(ce._readableStreamController, ar), m = false, w && Pt();
+            I || hn(te._readableStreamController, Ct), q || hn(ce._readableStreamController, ar), m = false, w && Pt();
           });
         }, _closeSteps: () => {
-          m = false, N || Wr(te._readableStreamController), q || Wr(ce._readableStreamController), (!N || !q) && ge(void 0);
+          m = false, I || Wr(te._readableStreamController), q || Wr(ce._readableStreamController), (!I || !q) && ge(void 0);
         }, _errorSteps: () => {
           m = false;
         } }), h(void 0));
       }
       function gn(Qe) {
-        if (N = true, V = Qe, q) {
+        if (I = true, V = Qe, q) {
           let rt = Se([V, ae]), Ct = Ot(o, rt);
           ge(Ct);
         }
         return Te;
       }
       function Sr(Qe) {
-        if (q = true, ae = Qe, N) {
+        if (q = true, ae = Qe, I) {
           let rt = Se([V, ae]), Ct = Ot(o, rt);
           ge(Ct);
         }
@@ -69722,57 +69722,57 @@ var Ud = J((Ns, Ld) => {
       }
       function ir() {
       }
-      return te = ro(ir, Pt, gn), ce = ro(ir, Pt, Sr), v(c._closedPromise, (Qe) => (Ft(te._readableStreamController, Qe), Ft(ce._readableStreamController, Qe), (!N || !q) && ge(void 0), null)), [te, ce];
+      return te = ro(ir, Pt, gn), ce = ro(ir, Pt, Sr), v(c._closedPromise, (Qe) => (Ft(te._readableStreamController, Qe), Ft(ce._readableStreamController, Qe), (!I || !q) && ge(void 0), null)), [te, ce];
     }
-    function by(o) {
-      let i = j(o), c = false, m = false, w = false, N = false, q = false, V, ae, te, ce, ge, Te = f((ne) => {
+    function _y(o) {
+      let i = j(o), c = false, m = false, w = false, I = false, q = false, V, ae, te, ce, ge, Te = f((ne) => {
         ge = ne;
       });
       function Pt(ne) {
-        v(ne._closedPromise, (_e) => (ne !== i || (bt(te._readableStreamController, _e), bt(ce._readableStreamController, _e), (!N || !q) && ge(void 0)), null));
+        v(ne._closedPromise, (_e) => (ne !== i || (bt(te._readableStreamController, _e), bt(ce._readableStreamController, _e), (!I || !q) && ge(void 0)), null));
       }
       function gn() {
         $r(i) && (ye(i), i = j(o), Pt(i)), Q(i, { _chunkSteps: (_e) => {
           b(() => {
             m = false, w = false;
             let Re = _e, ct = _e;
-            if (!N && !q) try {
-              ct = Tl(_e);
+            if (!I && !q) try {
+              ct = vl(_e);
             } catch (yn) {
               bt(te._readableStreamController, yn), bt(ce._readableStreamController, yn), ge(Ot(o, yn));
               return;
             }
-            N || Mo(te._readableStreamController, Re), q || Mo(ce._readableStreamController, ct), c = false, m ? ir() : w && Qe();
+            I || Mo(te._readableStreamController, Re), q || Mo(ce._readableStreamController, ct), c = false, m ? ir() : w && Qe();
           });
         }, _closeSteps: () => {
-          c = false, N || Yn(te._readableStreamController), q || Yn(ce._readableStreamController), te._readableStreamController._pendingPullIntos.length > 0 && $o(te._readableStreamController, 0), ce._readableStreamController._pendingPullIntos.length > 0 && $o(ce._readableStreamController, 0), (!N || !q) && ge(void 0);
+          c = false, I || Yn(te._readableStreamController), q || Yn(ce._readableStreamController), te._readableStreamController._pendingPullIntos.length > 0 && $o(te._readableStreamController, 0), ce._readableStreamController._pendingPullIntos.length > 0 && $o(ce._readableStreamController, 0), (!I || !q) && ge(void 0);
         }, _errorSteps: () => {
           c = false;
         } });
       }
       function Sr(ne, _e) {
-        Y(i) && (ye(i), i = ql(o), Pt(i));
+        Y(i) && (ye(i), i = Ul(o), Pt(i));
         let Re = _e ? ce : te, ct = _e ? te : ce;
-        Hl(i, ne, 1, { _chunkSteps: (_n) => {
+        $l(i, ne, 1, { _chunkSteps: (_n) => {
           b(() => {
             m = false, w = false;
-            let bn = _e ? q : N;
-            if (_e ? N : q) bn || Ho(Re._readableStreamController, _n);
+            let bn = _e ? q : I;
+            if (_e ? I : q) bn || Ho(Re._readableStreamController, _n);
             else {
-              let vf;
+              let Sf;
               try {
-                vf = Tl(_n);
-              } catch (xa) {
-                bt(Re._readableStreamController, xa), bt(ct._readableStreamController, xa), ge(Ot(o, xa));
+                Sf = vl(_n);
+              } catch (Pa) {
+                bt(Re._readableStreamController, Pa), bt(ct._readableStreamController, Pa), ge(Ot(o, Pa));
                 return;
               }
-              bn || Ho(Re._readableStreamController, _n), Mo(ct._readableStreamController, vf);
+              bn || Ho(Re._readableStreamController, _n), Mo(ct._readableStreamController, Sf);
             }
             c = false, m ? ir() : w && Qe();
           });
         }, _closeSteps: (_n) => {
           c = false;
-          let bn = _e ? q : N, ls = _e ? N : q;
+          let bn = _e ? q : I, ls = _e ? I : q;
           bn || Yn(Re._readableStreamController), ls || Yn(ct._readableStreamController), _n !== void 0 && (bn || Ho(Re._readableStreamController, _n), !ls && ct._readableStreamController._pendingPullIntos.length > 0 && $o(ct._readableStreamController, 0)), (!bn || !ls) && ge(void 0);
         }, _errorSteps: () => {
           c = false;
@@ -69781,24 +69781,24 @@ var Ud = J((Ns, Ld) => {
       function ir() {
         if (c) return m = true, h(void 0);
         c = true;
-        let ne = pa(te._readableStreamController);
+        let ne = ha(te._readableStreamController);
         return ne === null ? gn() : Sr(ne._view, false), h(void 0);
       }
       function Qe() {
         if (c) return w = true, h(void 0);
         c = true;
-        let ne = pa(ce._readableStreamController);
+        let ne = ha(ce._readableStreamController);
         return ne === null ? gn() : Sr(ne._view, true), h(void 0);
       }
       function rt(ne) {
-        if (N = true, V = ne, q) {
+        if (I = true, V = ne, q) {
           let _e = Se([V, ae]), Re = Ot(o, _e);
           ge(Re);
         }
         return Te;
       }
       function Ct(ne) {
-        if (q = true, ae = ne, N) {
+        if (q = true, ae = ne, I) {
           let _e = Se([V, ae]), Re = Ot(o, _e);
           ge(Re);
         }
@@ -69806,34 +69806,34 @@ var Ud = J((Ns, Ld) => {
       }
       function ar() {
       }
-      return te = df(ar, ir, rt), ce = df(ar, Qe, Ct), Pt(i), [te, ce];
+      return te = ff(ar, ir, rt), ce = ff(ar, Qe, Ct), Pt(i), [te, ce];
     }
-    function Cy(o) {
+    function by(o) {
       return t(o) && typeof o.getReader < "u";
     }
-    function Ey(o) {
-      return Cy(o) ? wy(o.getReader()) : Ay(o);
+    function Cy(o) {
+      return by(o) ? Ay(o.getReader()) : Ey(o);
     }
-    function Ay(o) {
-      let i, c = vl(o, "async"), m = e;
+    function Ey(o) {
+      let i, c = Sl(o, "async"), m = e;
       function w() {
         let q;
         try {
-          q = hg(c);
+          q = dg(c);
         } catch (ae) {
           return d(ae);
         }
         let V = h(q);
         return A(V, (ae) => {
           if (!t(ae)) throw new TypeError("The promise returned by the iterator.next() method must fulfill with an object");
-          if (pg(ae)) Wr(i._readableStreamController);
+          if (hg(ae)) Wr(i._readableStreamController);
           else {
-            let ce = mg(ae);
+            let ce = pg(ae);
             hn(i._readableStreamController, ce);
           }
         });
       }
-      function N(q) {
+      function I(q) {
         let V = c.iterator, ae;
         try {
           ae = Lo(V, "return");
@@ -69852,18 +69852,18 @@ var Ud = J((Ns, Ld) => {
           if (!t(ge)) throw new TypeError("The promise returned by the iterator.return() method must fulfill with an object");
         });
       }
-      return i = ro(m, w, N, 0), i;
+      return i = ro(m, w, I, 0), i;
     }
-    function wy(o) {
+    function Ay(o) {
       let i, c = e;
       function m() {
-        let N;
+        let I;
         try {
-          N = o.read();
+          I = o.read();
         } catch (q) {
           return d(q);
         }
-        return A(N, (q) => {
+        return A(I, (q) => {
           if (!t(q)) throw new TypeError("The promise returned by the reader.read() method must fulfill with an object");
           if (q.done) Wr(i._readableStreamController);
           else {
@@ -69872,127 +69872,127 @@ var Ud = J((Ns, Ld) => {
           }
         });
       }
-      function w(N) {
+      function w(I) {
         try {
-          return h(o.cancel(N));
+          return h(o.cancel(I));
         } catch (q) {
           return d(q);
         }
       }
       return i = ro(c, m, w, 0), i;
     }
-    function Dy(o, i) {
+    function wy(o, i) {
       pe(o, i);
-      let c = o, m = c?.autoAllocateChunkSize, w = c?.cancel, N = c?.pull, q = c?.start, V = c?.type;
-      return { autoAllocateChunkSize: m === void 0 ? void 0 : T(m, `${i} has member 'autoAllocateChunkSize' that`), cancel: w === void 0 ? void 0 : Sy(w, c, `${i} has member 'cancel' that`), pull: N === void 0 ? void 0 : vy(N, c, `${i} has member 'pull' that`), start: q === void 0 ? void 0 : Ty(q, c, `${i} has member 'start' that`), type: V === void 0 ? void 0 : Ry(V, `${i} has member 'type' that`) };
+      let c = o, m = c?.autoAllocateChunkSize, w = c?.cancel, I = c?.pull, q = c?.start, V = c?.type;
+      return { autoAllocateChunkSize: m === void 0 ? void 0 : T(m, `${i} has member 'autoAllocateChunkSize' that`), cancel: w === void 0 ? void 0 : Dy(w, c, `${i} has member 'cancel' that`), pull: I === void 0 ? void 0 : Sy(I, c, `${i} has member 'pull' that`), start: q === void 0 ? void 0 : vy(q, c, `${i} has member 'start' that`), type: V === void 0 ? void 0 : Ty(V, `${i} has member 'type' that`) };
+    }
+    function Dy(o, i, c) {
+      return Ee(o, c), (m) => S(o, i, [m]);
     }
     function Sy(o, i, c) {
       return Ee(o, c), (m) => S(o, i, [m]);
     }
     function vy(o, i, c) {
-      return Ee(o, c), (m) => S(o, i, [m]);
-    }
-    function Ty(o, i, c) {
       return Ee(o, c), (m) => R(o, i, [m]);
     }
-    function Ry(o, i) {
+    function Ty(o, i) {
       if (o = `${o}`, o !== "bytes") throw new TypeError(`${i} '${o}' is not a valid enumeration value for ReadableStreamType`);
       return o;
     }
-    function ky(o, i) {
+    function Ry(o, i) {
       return pe(o, i), { preventCancel: !!o?.preventCancel };
     }
-    function ff(o, i) {
+    function lf(o, i) {
       pe(o, i);
-      let c = o?.preventAbort, m = o?.preventCancel, w = o?.preventClose, N = o?.signal;
-      return N !== void 0 && Fy(N, `${i} has member 'signal' that`), { preventAbort: !!c, preventCancel: !!m, preventClose: !!w, signal: N };
+      let c = o?.preventAbort, m = o?.preventCancel, w = o?.preventClose, I = o?.signal;
+      return I !== void 0 && ky(I, `${i} has member 'signal' that`), { preventAbort: !!c, preventCancel: !!m, preventClose: !!w, signal: I };
+    }
+    function ky(o, i) {
+      if (!jg(o)) throw new TypeError(`${i} is not an AbortSignal.`);
     }
     function Fy(o, i) {
-      if (!Lg(o)) throw new TypeError(`${i} is not an AbortSignal.`);
-    }
-    function Oy(o, i) {
       pe(o, i);
       let c = o?.readable;
       p(c, "readable", "ReadableWritablePair"), F(c, `${i} has member 'readable' that`);
       let m = o?.writable;
-      return p(m, "writable", "ReadableWritablePair"), Wl(m, `${i} has member 'writable' that`), { readable: c, writable: m };
+      return p(m, "writable", "ReadableWritablePair"), Gl(m, `${i} has member 'writable' that`), { readable: c, writable: m };
     }
     class Ye {
       constructor(i = {}, c = {}) {
         i === void 0 ? i = null : xe(i, "First parameter");
-        let m = Jo(c, "Second parameter"), w = Dy(i, "First parameter");
-        if (ka(this), w.type === "bytes") {
+        let m = zo(c, "Second parameter"), w = wy(i, "First parameter");
+        if (Ra(this), w.type === "bytes") {
           if (m.size !== void 0) throw new RangeError("The strategy for a byte stream cannot have a size function");
-          let N = Qn(m, 0);
-          Sg(this, w, N);
+          let I = Qn(m, 0);
+          Dg(this, w, I);
         } else {
-          let N = Wo(m), q = Qn(m, 1);
-          gy(this, w, q, N);
+          let I = Wo(m), q = Qn(m, 1);
+          my(this, w, q, I);
         }
       }
       get locked() {
-        if (!Ar(this)) throw Jr("locked");
+        if (!Ar(this)) throw zr("locked");
         return wr(this);
       }
       cancel(i = void 0) {
-        return Ar(this) ? wr(this) ? d(new TypeError("Cannot cancel a stream that already has a reader")) : Ot(this, i) : d(Jr("cancel"));
+        return Ar(this) ? wr(this) ? d(new TypeError("Cannot cancel a stream that already has a reader")) : Ot(this, i) : d(zr("cancel"));
       }
       getReader(i = void 0) {
-        if (!Ar(this)) throw Jr("getReader");
-        return Tg(i, "First parameter").mode === void 0 ? j(this) : ql(this);
+        if (!Ar(this)) throw zr("getReader");
+        return vg(i, "First parameter").mode === void 0 ? j(this) : Ul(this);
       }
       pipeThrough(i, c = {}) {
-        if (!Ar(this)) throw Jr("pipeThrough");
-        Ie(i, 1, "pipeThrough");
-        let m = Oy(i, "First parameter"), w = ff(c, "Second parameter");
+        if (!Ar(this)) throw zr("pipeThrough");
+        Ne(i, 1, "pipeThrough");
+        let m = Fy(i, "First parameter"), w = lf(c, "Second parameter");
         if (wr(this)) throw new TypeError("ReadableStream.prototype.pipeThrough cannot be used on a locked ReadableStream");
         if (fn(m.writable)) throw new TypeError("ReadableStream.prototype.pipeThrough cannot be used on a locked WritableStream");
-        let N = uf(this, m.writable, w.preventClose, w.preventAbort, w.preventCancel, w.signal);
-        return g(N), m.readable;
+        let I = af(this, m.writable, w.preventClose, w.preventAbort, w.preventCancel, w.signal);
+        return g(I), m.readable;
       }
       pipeTo(i, c = {}) {
-        if (!Ar(this)) return d(Jr("pipeTo"));
+        if (!Ar(this)) return d(zr("pipeTo"));
         if (i === void 0) return d("Parameter 1 is required in 'pipeTo'.");
         if (!ln(i)) return d(new TypeError("ReadableStream.prototype.pipeTo's first argument must be a WritableStream"));
         let m;
         try {
-          m = ff(c, "Second parameter");
+          m = lf(c, "Second parameter");
         } catch (w) {
           return d(w);
         }
-        return wr(this) ? d(new TypeError("ReadableStream.prototype.pipeTo cannot be used on a locked ReadableStream")) : fn(i) ? d(new TypeError("ReadableStream.prototype.pipeTo cannot be used on a locked WritableStream")) : uf(this, i, m.preventClose, m.preventAbort, m.preventCancel, m.signal);
+        return wr(this) ? d(new TypeError("ReadableStream.prototype.pipeTo cannot be used on a locked ReadableStream")) : fn(i) ? d(new TypeError("ReadableStream.prototype.pipeTo cannot be used on a locked WritableStream")) : af(this, i, m.preventClose, m.preventAbort, m.preventCancel, m.signal);
       }
       tee() {
-        if (!Ar(this)) throw Jr("tee");
-        let i = yy(this);
+        if (!Ar(this)) throw zr("tee");
+        let i = gy(this);
         return Se(i);
       }
       values(i = void 0) {
-        if (!Ar(this)) throw Jr("values");
-        let c = ky(i, "First parameter");
+        if (!Ar(this)) throw zr("values");
+        let c = Ry(i, "First parameter");
         return sn(this, c.preventCancel);
       }
-      [aa](i) {
+      [ia](i) {
         return this.values(i);
       }
       static from(i) {
-        return Ey(i);
+        return Cy(i);
       }
     }
-    Object.defineProperties(Ye, { from: { enumerable: true } }), Object.defineProperties(Ye.prototype, { cancel: { enumerable: true }, getReader: { enumerable: true }, pipeThrough: { enumerable: true }, pipeTo: { enumerable: true }, tee: { enumerable: true }, values: { enumerable: true }, locked: { enumerable: true } }), s(Ye.from, "from"), s(Ye.prototype.cancel, "cancel"), s(Ye.prototype.getReader, "getReader"), s(Ye.prototype.pipeThrough, "pipeThrough"), s(Ye.prototype.pipeTo, "pipeTo"), s(Ye.prototype.tee, "tee"), s(Ye.prototype.values, "values"), typeof Symbol.toStringTag == "symbol" && Object.defineProperty(Ye.prototype, Symbol.toStringTag, { value: "ReadableStream", configurable: true }), Object.defineProperty(Ye.prototype, aa, { value: Ye.prototype.values, writable: true, configurable: true });
+    Object.defineProperties(Ye, { from: { enumerable: true } }), Object.defineProperties(Ye.prototype, { cancel: { enumerable: true }, getReader: { enumerable: true }, pipeThrough: { enumerable: true }, pipeTo: { enumerable: true }, tee: { enumerable: true }, values: { enumerable: true }, locked: { enumerable: true } }), s(Ye.from, "from"), s(Ye.prototype.cancel, "cancel"), s(Ye.prototype.getReader, "getReader"), s(Ye.prototype.pipeThrough, "pipeThrough"), s(Ye.prototype.pipeTo, "pipeTo"), s(Ye.prototype.tee, "tee"), s(Ye.prototype.values, "values"), typeof Symbol.toStringTag == "symbol" && Object.defineProperty(Ye.prototype, Symbol.toStringTag, { value: "ReadableStream", configurable: true }), Object.defineProperty(Ye.prototype, ia, { value: Ye.prototype.values, writable: true, configurable: true });
     function ro(o, i, c, m = 1, w = () => 1) {
-      let N = Object.create(Ye.prototype);
-      ka(N);
+      let I = Object.create(Ye.prototype);
+      Ra(I);
       let q = Object.create(sr.prototype);
-      return lf(N, q, o, i, c, m, w), N;
+      return cf(I, q, o, i, c, m, w), I;
     }
-    function df(o, i, c) {
+    function ff(o, i, c) {
       let m = Object.create(Ye.prototype);
-      ka(m);
+      Ra(m);
       let w = Object.create(nr.prototype);
-      return Ul(m, w, o, i, c, 0, void 0), m;
+      return Ll(m, w, o, i, c, 0, void 0), m;
     }
-    function ka(o) {
+    function Ra(o) {
       o._state = "readable", o._reader = void 0, o._storedError = void 0, o._disturbed = false;
     }
     function Ar(o) {
@@ -70008,8 +70008,8 @@ var Ud = J((Ns, Ld) => {
       let c = o._reader;
       if (c !== void 0 && $r(c)) {
         let w = c._readIntoRequests;
-        c._readIntoRequests = new L(), w.forEach((N) => {
-          N._closeSteps(void 0);
+        c._readIntoRequests = new L(), w.forEach((I) => {
+          I._closeSteps(void 0);
         });
       }
       let m = o._readableStreamController[K](i);
@@ -70025,75 +70025,75 @@ var Ud = J((Ns, Ld) => {
         });
       }
     }
-    function hf(o, i) {
+    function df(o, i) {
       o._state = "errored", o._storedError = i;
       let c = o._reader;
-      c !== void 0 && (z(c, i), Y(c) ? Fe(c, i) : Gl(c, i));
+      c !== void 0 && (J(c, i), Y(c) ? Fe(c, i) : Hl(c, i));
     }
-    function Jr(o) {
+    function zr(o) {
       return new TypeError(`ReadableStream.prototype.${o} can only be used on a ReadableStream`);
     }
-    function pf(o, i) {
+    function hf(o, i) {
       pe(o, i);
       let c = o?.highWaterMark;
       return p(c, "highWaterMark", "QueuingStrategyInit"), { highWaterMark: y(c) };
     }
-    let mf = (o) => o.byteLength;
-    s(mf, "size");
+    let pf = (o) => o.byteLength;
+    s(pf, "size");
     class ns {
       constructor(i) {
-        Ie(i, 1, "ByteLengthQueuingStrategy"), i = pf(i, "First parameter"), this._byteLengthQueuingStrategyHighWaterMark = i.highWaterMark;
+        Ne(i, 1, "ByteLengthQueuingStrategy"), i = hf(i, "First parameter"), this._byteLengthQueuingStrategyHighWaterMark = i.highWaterMark;
       }
       get highWaterMark() {
-        if (!yf(this)) throw gf("highWaterMark");
+        if (!gf(this)) throw mf("highWaterMark");
         return this._byteLengthQueuingStrategyHighWaterMark;
       }
       get size() {
-        if (!yf(this)) throw gf("size");
-        return mf;
+        if (!gf(this)) throw mf("size");
+        return pf;
       }
     }
     Object.defineProperties(ns.prototype, { highWaterMark: { enumerable: true }, size: { enumerable: true } }), typeof Symbol.toStringTag == "symbol" && Object.defineProperty(ns.prototype, Symbol.toStringTag, { value: "ByteLengthQueuingStrategy", configurable: true });
-    function gf(o) {
+    function mf(o) {
       return new TypeError(`ByteLengthQueuingStrategy.prototype.${o} can only be used on a ByteLengthQueuingStrategy`);
     }
-    function yf(o) {
+    function gf(o) {
       return !t(o) || !Object.prototype.hasOwnProperty.call(o, "_byteLengthQueuingStrategyHighWaterMark") ? false : o instanceof ns;
     }
-    let _f = () => 1;
-    s(_f, "size");
+    let yf = () => 1;
+    s(yf, "size");
     class os2 {
       constructor(i) {
-        Ie(i, 1, "CountQueuingStrategy"), i = pf(i, "First parameter"), this._countQueuingStrategyHighWaterMark = i.highWaterMark;
+        Ne(i, 1, "CountQueuingStrategy"), i = hf(i, "First parameter"), this._countQueuingStrategyHighWaterMark = i.highWaterMark;
       }
       get highWaterMark() {
-        if (!Cf(this)) throw bf("highWaterMark");
+        if (!bf(this)) throw _f("highWaterMark");
         return this._countQueuingStrategyHighWaterMark;
       }
       get size() {
-        if (!Cf(this)) throw bf("size");
-        return _f;
+        if (!bf(this)) throw _f("size");
+        return yf;
       }
     }
     Object.defineProperties(os2.prototype, { highWaterMark: { enumerable: true }, size: { enumerable: true } }), typeof Symbol.toStringTag == "symbol" && Object.defineProperty(os2.prototype, Symbol.toStringTag, { value: "CountQueuingStrategy", configurable: true });
-    function bf(o) {
+    function _f(o) {
       return new TypeError(`CountQueuingStrategy.prototype.${o} can only be used on a CountQueuingStrategy`);
     }
-    function Cf(o) {
+    function bf(o) {
       return !t(o) || !Object.prototype.hasOwnProperty.call(o, "_countQueuingStrategyHighWaterMark") ? false : o instanceof os2;
     }
-    function Py(o, i) {
+    function Oy(o, i) {
       pe(o, i);
-      let c = o?.cancel, m = o?.flush, w = o?.readableType, N = o?.start, q = o?.transform, V = o?.writableType;
-      return { cancel: c === void 0 ? void 0 : Iy(c, o, `${i} has member 'cancel' that`), flush: m === void 0 ? void 0 : xy(m, o, `${i} has member 'flush' that`), readableType: w, start: N === void 0 ? void 0 : By(N, o, `${i} has member 'start' that`), transform: q === void 0 ? void 0 : Ny(q, o, `${i} has member 'transform' that`), writableType: V };
+      let c = o?.cancel, m = o?.flush, w = o?.readableType, I = o?.start, q = o?.transform, V = o?.writableType;
+      return { cancel: c === void 0 ? void 0 : Iy(c, o, `${i} has member 'cancel' that`), flush: m === void 0 ? void 0 : Py(m, o, `${i} has member 'flush' that`), readableType: w, start: I === void 0 ? void 0 : xy(I, o, `${i} has member 'start' that`), transform: q === void 0 ? void 0 : By(q, o, `${i} has member 'transform' that`), writableType: V };
     }
-    function xy(o, i, c) {
+    function Py(o, i, c) {
       return Ee(o, c), (m) => S(o, i, [m]);
     }
-    function By(o, i, c) {
+    function xy(o, i, c) {
       return Ee(o, c), (m) => R(o, i, [m]);
     }
-    function Ny(o, i, c) {
+    function By(o, i, c) {
       return Ee(o, c), (m, w) => S(o, i, [m, w]);
     }
     function Iy(o, i, c) {
@@ -70102,56 +70102,56 @@ var Ud = J((Ns, Ld) => {
     class ss {
       constructor(i = {}, c = {}, m = {}) {
         i === void 0 && (i = null);
-        let w = Jo(c, "Second parameter"), N = Jo(m, "Third parameter"), q = Py(i, "First parameter");
+        let w = zo(c, "Second parameter"), I = zo(m, "Third parameter"), q = Oy(i, "First parameter");
         if (q.readableType !== void 0) throw new RangeError("Invalid readableType specified");
         if (q.writableType !== void 0) throw new RangeError("Invalid writableType specified");
-        let V = Qn(N, 0), ae = Wo(N), te = Qn(w, 1), ce = Wo(w), ge, Te = f((Pt) => {
+        let V = Qn(I, 0), ae = Wo(I), te = Qn(w, 1), ce = Wo(w), ge, Te = f((Pt) => {
           ge = Pt;
         });
-        jy(this, Te, te, ce, V, ae), Uy(this, q), q.start !== void 0 ? ge(q.start(this._transformStreamController)) : ge(void 0);
+        Ny(this, Te, te, ce, V, ae), Ly(this, q), q.start !== void 0 ? ge(q.start(this._transformStreamController)) : ge(void 0);
       }
       get readable() {
-        if (!Ef(this)) throw Sf("readable");
+        if (!Cf(this)) throw Df("readable");
         return this._readable;
       }
       get writable() {
-        if (!Ef(this)) throw Sf("writable");
+        if (!Cf(this)) throw Df("writable");
         return this._writable;
       }
     }
     Object.defineProperties(ss.prototype, { readable: { enumerable: true }, writable: { enumerable: true } }), typeof Symbol.toStringTag == "symbol" && Object.defineProperty(ss.prototype, Symbol.toStringTag, { value: "TransformStream", configurable: true });
-    function jy(o, i, c, m, w, N) {
+    function Ny(o, i, c, m, w, I) {
       function q() {
         return i;
       }
       function V(Te) {
-        return $y(o, Te);
+        return My(o, Te);
       }
       function ae(Te) {
-        return Hy(o, Te);
+        return $y(o, Te);
       }
       function te() {
+        return Hy(o);
+      }
+      o._writable = qg(q, V, te, ae, c, m);
+      function ce() {
         return Gy(o);
       }
-      o._writable = Mg(q, V, te, ae, c, m);
-      function ce() {
-        return Wy(o);
-      }
       function ge(Te) {
-        return Jy(o, Te);
+        return Wy(o, Te);
       }
-      o._readable = ro(q, ce, ge, w, N), o._backpressure = void 0, o._backpressureChangePromise = void 0, o._backpressureChangePromise_resolve = void 0, is(o, true), o._transformStreamController = void 0;
+      o._readable = ro(q, ce, ge, w, I), o._backpressure = void 0, o._backpressureChangePromise = void 0, o._backpressureChangePromise_resolve = void 0, is(o, true), o._transformStreamController = void 0;
     }
-    function Ef(o) {
+    function Cf(o) {
       return !t(o) || !Object.prototype.hasOwnProperty.call(o, "_transformStreamController") ? false : o instanceof ss;
     }
-    function Af(o, i) {
-      Ft(o._readable._readableStreamController, i), Fa(o, i);
+    function Ef(o, i) {
+      Ft(o._readable._readableStreamController, i), ka(o, i);
     }
-    function Fa(o, i) {
-      us(o._transformStreamController), Zn(o._writable._writableStreamController, i), Oa(o);
+    function ka(o, i) {
+      us(o._transformStreamController), Zn(o._writable._writableStreamController, i), Fa(o);
     }
-    function Oa(o) {
+    function Fa(o) {
       o._backpressure && is(o, false);
     }
     function is(o, i) {
@@ -70166,127 +70166,127 @@ var Ud = J((Ns, Ld) => {
       get desiredSize() {
         if (!as(this)) throw cs("desiredSize");
         let i = this._controlledTransformStream._readable._readableStreamController;
-        return Ra(i);
+        return Ta(i);
       }
       enqueue(i = void 0) {
         if (!as(this)) throw cs("enqueue");
-        wf(this, i);
+        Af(this, i);
       }
       error(i = void 0) {
         if (!as(this)) throw cs("error");
-        qy(this, i);
+        Uy(this, i);
       }
       terminate() {
         if (!as(this)) throw cs("terminate");
-        My(this);
+        qy(this);
       }
     }
     Object.defineProperties(Dr.prototype, { enqueue: { enumerable: true }, error: { enumerable: true }, terminate: { enumerable: true }, desiredSize: { enumerable: true } }), s(Dr.prototype.enqueue, "enqueue"), s(Dr.prototype.error, "error"), s(Dr.prototype.terminate, "terminate"), typeof Symbol.toStringTag == "symbol" && Object.defineProperty(Dr.prototype, Symbol.toStringTag, { value: "TransformStreamDefaultController", configurable: true });
     function as(o) {
       return !t(o) || !Object.prototype.hasOwnProperty.call(o, "_controlledTransformStream") ? false : o instanceof Dr;
     }
-    function Ly(o, i, c, m, w) {
+    function jy(o, i, c, m, w) {
       i._controlledTransformStream = o, o._transformStreamController = i, i._transformAlgorithm = c, i._flushAlgorithm = m, i._cancelAlgorithm = w, i._finishPromise = void 0, i._finishPromise_resolve = void 0, i._finishPromise_reject = void 0;
     }
-    function Uy(o, i) {
-      let c = Object.create(Dr.prototype), m, w, N;
+    function Ly(o, i) {
+      let c = Object.create(Dr.prototype), m, w, I;
       i.transform !== void 0 ? m = (q) => i.transform(q, c) : m = (q) => {
         try {
-          return wf(c, q), h(void 0);
+          return Af(c, q), h(void 0);
         } catch (V) {
           return d(V);
         }
-      }, i.flush !== void 0 ? w = () => i.flush(c) : w = () => h(void 0), i.cancel !== void 0 ? N = (q) => i.cancel(q) : N = () => h(void 0), Ly(o, c, m, w, N);
+      }, i.flush !== void 0 ? w = () => i.flush(c) : w = () => h(void 0), i.cancel !== void 0 ? I = (q) => i.cancel(q) : I = () => h(void 0), jy(o, c, m, w, I);
     }
     function us(o) {
       o._transformAlgorithm = void 0, o._flushAlgorithm = void 0, o._cancelAlgorithm = void 0;
     }
-    function wf(o, i) {
+    function Af(o, i) {
       let c = o._controlledTransformStream, m = c._readable._readableStreamController;
       if (!pn(m)) throw new TypeError("Readable side is not in a state that permits enqueue");
       try {
         hn(m, i);
-      } catch (N) {
-        throw Fa(c, N), c._readable._storedError;
+      } catch (I) {
+        throw ka(c, I), c._readable._storedError;
       }
-      my(m) !== c._backpressure && is(c, true);
+      py(m) !== c._backpressure && is(c, true);
     }
-    function qy(o, i) {
-      Af(o._controlledTransformStream, i);
+    function Uy(o, i) {
+      Ef(o._controlledTransformStream, i);
     }
-    function Df(o, i) {
+    function wf(o, i) {
       let c = o._transformAlgorithm(i);
       return A(c, void 0, (m) => {
-        throw Af(o._controlledTransformStream, m), m;
+        throw Ef(o._controlledTransformStream, m), m;
       });
     }
-    function My(o) {
+    function qy(o) {
       let i = o._controlledTransformStream, c = i._readable._readableStreamController;
       Wr(c);
       let m = new TypeError("TransformStream terminated");
-      Fa(i, m);
+      ka(i, m);
     }
-    function $y(o, i) {
+    function My(o, i) {
       let c = o._transformStreamController;
       if (o._backpressure) {
         let m = o._backpressureChangePromise;
         return A(m, () => {
           let w = o._writable;
           if (w._state === "erroring") throw w._storedError;
-          return Df(c, i);
+          return wf(c, i);
         });
       }
-      return Df(c, i);
+      return wf(c, i);
     }
-    function Hy(o, i) {
+    function $y(o, i) {
       let c = o._transformStreamController;
       if (c._finishPromise !== void 0) return c._finishPromise;
       let m = o._readable;
-      c._finishPromise = f((N, q) => {
-        c._finishPromise_resolve = N, c._finishPromise_reject = q;
+      c._finishPromise = f((I, q) => {
+        c._finishPromise_resolve = I, c._finishPromise_reject = q;
       });
       let w = c._cancelAlgorithm(i);
-      return us(c), E(w, () => (m._state === "errored" ? mn(c, m._storedError) : (Ft(m._readableStreamController, i), Pa(c)), null), (N) => (Ft(m._readableStreamController, N), mn(c, N), null)), c._finishPromise;
+      return us(c), E(w, () => (m._state === "errored" ? mn(c, m._storedError) : (Ft(m._readableStreamController, i), Oa(c)), null), (I) => (Ft(m._readableStreamController, I), mn(c, I), null)), c._finishPromise;
     }
-    function Gy(o) {
+    function Hy(o) {
       let i = o._transformStreamController;
       if (i._finishPromise !== void 0) return i._finishPromise;
       let c = o._readable;
-      i._finishPromise = f((w, N) => {
-        i._finishPromise_resolve = w, i._finishPromise_reject = N;
+      i._finishPromise = f((w, I) => {
+        i._finishPromise_resolve = w, i._finishPromise_reject = I;
       });
       let m = i._flushAlgorithm();
-      return us(i), E(m, () => (c._state === "errored" ? mn(i, c._storedError) : (Wr(c._readableStreamController), Pa(i)), null), (w) => (Ft(c._readableStreamController, w), mn(i, w), null)), i._finishPromise;
+      return us(i), E(m, () => (c._state === "errored" ? mn(i, c._storedError) : (Wr(c._readableStreamController), Oa(i)), null), (w) => (Ft(c._readableStreamController, w), mn(i, w), null)), i._finishPromise;
     }
-    function Wy(o) {
+    function Gy(o) {
       return is(o, false), o._backpressureChangePromise;
     }
-    function Jy(o, i) {
+    function Wy(o, i) {
       let c = o._transformStreamController;
       if (c._finishPromise !== void 0) return c._finishPromise;
       let m = o._writable;
-      c._finishPromise = f((N, q) => {
-        c._finishPromise_resolve = N, c._finishPromise_reject = q;
+      c._finishPromise = f((I, q) => {
+        c._finishPromise_resolve = I, c._finishPromise_reject = q;
       });
       let w = c._cancelAlgorithm(i);
-      return us(c), E(w, () => (m._state === "errored" ? mn(c, m._storedError) : (Zn(m._writableStreamController, i), Oa(o), Pa(c)), null), (N) => (Zn(m._writableStreamController, N), Oa(o), mn(c, N), null)), c._finishPromise;
+      return us(c), E(w, () => (m._state === "errored" ? mn(c, m._storedError) : (Zn(m._writableStreamController, i), Fa(o), Oa(c)), null), (I) => (Zn(m._writableStreamController, I), Fa(o), mn(c, I), null)), c._finishPromise;
     }
     function cs(o) {
       return new TypeError(`TransformStreamDefaultController.prototype.${o} can only be used on a TransformStreamDefaultController`);
     }
-    function Pa(o) {
+    function Oa(o) {
       o._finishPromise_resolve !== void 0 && (o._finishPromise_resolve(), o._finishPromise_resolve = void 0, o._finishPromise_reject = void 0);
     }
     function mn(o, i) {
       o._finishPromise_reject !== void 0 && (g(o._finishPromise), o._finishPromise_reject(i), o._finishPromise_resolve = void 0, o._finishPromise_reject = void 0);
     }
-    function Sf(o) {
+    function Df(o) {
       return new TypeError(`TransformStream.prototype.${o} can only be used on a TransformStream`);
     }
     r.ByteLengthQueuingStrategy = ns, r.CountQueuingStrategy = os2, r.ReadableByteStreamController = nr, r.ReadableStream = Ye, r.ReadableStreamBYOBReader = Cr, r.ReadableStreamBYOBRequest = Ur, r.ReadableStreamDefaultController = sr, r.ReadableStreamDefaultReader = M, r.TransformStream = ss, r.TransformStreamDefaultController = Dr, r.WritableStream = Er, r.WritableStreamDefaultController = dn, r.WritableStreamDefaultWriter = or;
   }));
 });
-var qd = J(() => {
+var Ud = z(() => {
   if (!globalThis.ReadableStream) try {
     let r = X("node:process"), { emitWarning: e } = r;
     try {
@@ -70296,7 +70296,7 @@ var qd = J(() => {
       throw r.emitWarning = e, t;
     }
   } catch {
-    Object.assign(globalThis, Ud());
+    Object.assign(globalThis, Ld());
   }
   try {
     let { Blob: r } = X("buffer");
@@ -70310,32 +70310,32 @@ var qd = J(() => {
   } catch {
   }
 });
-async function* su(r, e = true) {
+async function* ou(r, e = true) {
   for (let t of r) if ("stream" in t) yield* t.stream();
   else if (ArrayBuffer.isView(t)) if (e) {
     let n = t.byteOffset, s = t.byteOffset + t.byteLength;
     for (; n !== s; ) {
-      let a = Math.min(s - n, Md), u = t.buffer.slice(n, n + a);
+      let a = Math.min(s - n, qd), u = t.buffer.slice(n, n + a);
       n += u.byteLength, yield new Uint8Array(u);
     }
   } else yield t;
   else {
     let n = 0, s = t;
     for (; n !== s.size; ) {
-      let u = await s.slice(n, Math.min(s.size, n + Md)).arrayBuffer();
+      let u = await s.slice(n, Math.min(s.size, n + qd)).arrayBuffer();
       n += u.byteLength, yield new Uint8Array(u);
     }
   }
 }
-var hD;
+var dD;
+var qd;
 var Md;
-var $d;
-var C_;
+var b_;
 var Bt;
 var uo = Me(() => {
-  hD = zr(qd(), 1);
-  Md = 65536;
-  $d = class iu {
+  dD = Jr(Ud(), 1);
+  qd = 65536;
+  Md = class su {
     #e = [];
     #t = "";
     #r = 0;
@@ -70348,7 +70348,7 @@ var uo = Me(() => {
       let n = new TextEncoder();
       for (let a of e) {
         let u;
-        ArrayBuffer.isView(a) ? u = new Uint8Array(a.buffer.slice(a.byteOffset, a.byteOffset + a.byteLength)) : a instanceof ArrayBuffer ? u = new Uint8Array(a.slice(0)) : a instanceof iu ? u = a : u = n.encode(`${a}`), this.#r += ArrayBuffer.isView(u) ? u.byteLength : u.size, this.#e.push(u);
+        ArrayBuffer.isView(a) ? u = new Uint8Array(a.buffer.slice(a.byteOffset, a.byteOffset + a.byteLength)) : a instanceof ArrayBuffer ? u = new Uint8Array(a.slice(0)) : a instanceof su ? u = a : u = n.encode(`${a}`), this.#r += ArrayBuffer.isView(u) ? u.byteLength : u.size, this.#e.push(u);
       }
       this.#n = `${t.endings === void 0 ? "transparent" : t.endings}`;
       let s = t.type === void 0 ? "" : String(t.type);
@@ -70362,16 +70362,16 @@ var uo = Me(() => {
     }
     async text() {
       let e = new TextDecoder(), t = "";
-      for await (let n of su(this.#e, false)) t += e.decode(n, { stream: true });
+      for await (let n of ou(this.#e, false)) t += e.decode(n, { stream: true });
       return t += e.decode(), t;
     }
     async arrayBuffer() {
       let e = new Uint8Array(this.size), t = 0;
-      for await (let n of su(this.#e, false)) e.set(n, t), t += n.length;
+      for await (let n of ou(this.#e, false)) e.set(n, t), t += n.length;
       return e.buffer;
     }
     stream() {
-      let e = su(this.#e, true);
+      let e = ou(this.#e, true);
       return new globalThis.ReadableStream({ type: "bytes", async pull(t) {
         let n = await e.next();
         n.done ? t.close() : t.enqueue(n.value);
@@ -70390,7 +70390,7 @@ var uo = Me(() => {
           ArrayBuffer.isView(E) ? (v = E.subarray(a, Math.min(P, u)), d += v.byteLength) : (v = E.slice(a, Math.min(P, u)), d += v.size), u -= P, h.push(v), a = 0;
         }
       }
-      let _ = new iu([], { type: String(n).toLowerCase() });
+      let _ = new su([], { type: String(n).toLowerCase() });
       return _.#r = l, _.#e = h, _;
     }
     get [Symbol.toStringTag]() {
@@ -70400,15 +70400,15 @@ var uo = Me(() => {
       return e && typeof e == "object" && typeof e.constructor == "function" && (typeof e.stream == "function" || typeof e.arrayBuffer == "function") && /^(Blob|File)$/.test(e[Symbol.toStringTag]);
     }
   };
-  Object.defineProperties($d.prototype, { size: { enumerable: true }, type: { enumerable: true }, slice: { enumerable: true } });
-  C_ = $d, Bt = C_;
+  Object.defineProperties(Md.prototype, { size: { enumerable: true }, type: { enumerable: true }, slice: { enumerable: true } });
+  b_ = Md, Bt = b_;
 });
+var C_;
 var E_;
-var A_;
 var kr;
-var au = Me(() => {
+var iu = Me(() => {
   uo();
-  E_ = class extends Bt {
+  C_ = class extends Bt {
     #e = 0;
     #t = "";
     constructor(e, t, n = {}) {
@@ -70429,34 +70429,34 @@ var au = Me(() => {
     static [Symbol.hasInstance](e) {
       return !!e && e instanceof Bt && /^(File)$/.test(e[Symbol.toStringTag]);
     }
-  }, A_ = E_, kr = A_;
+  }, E_ = C_, kr = E_;
 });
-function Wd(r, e = Bt) {
-  var t = `${Hd()}${Hd()}`.replace(/\./g, "").slice(-28).padStart(32, "-"), n = [], s = `--${t}\r
+function Gd(r, e = Bt) {
+  var t = `${$d()}${$d()}`.replace(/\./g, "").slice(-28).padStart(32, "-"), n = [], s = `--${t}\r
 Content-Disposition: form-data; name="`;
-  return r.forEach((a, u) => typeof a == "string" ? n.push(s + uu(u) + `"\r
+  return r.forEach((a, u) => typeof a == "string" ? n.push(s + au(u) + `"\r
 \r
 ${a.replace(/\r(?!\n)|(?<!\r)\n/g, `\r
 `)}\r
-`) : n.push(s + uu(u) + `"; filename="${uu(a.name, 1)}"\r
+`) : n.push(s + au(u) + `"; filename="${au(a.name, 1)}"\r
 Content-Type: ${a.type || "application/octet-stream"}\r
 \r
 `, a, `\r
 `)), n.push(`--${t}--`), new e(n, { type: "multipart/form-data; boundary=" + t });
 }
 var co;
+var A_;
 var w_;
+var $d;
 var D_;
 var Hd;
-var S_;
-var Gd;
-var uu;
+var au;
 var Xr;
 var Fr;
 var Is = Me(() => {
   uo();
-  au();
-  ({ toStringTag: co, iterator: w_, hasInstance: D_ } = Symbol), Hd = Math.random, S_ = "append,set,get,getAll,delete,keys,values,entries,forEach,constructor".split(","), Gd = (r, e, t) => (r += "", /^(Blob|File)$/.test(e && e[co]) ? [(t = t !== void 0 ? t + "" : e[co] == "File" ? e.name : "blob", r), e.name !== t || e[co] == "blob" ? new kr([e], t, e) : e] : [r, e + ""]), uu = (r, e) => (e ? r : r.replace(/\r?\n|\r/g, `\r
+  iu();
+  ({ toStringTag: co, iterator: A_, hasInstance: w_ } = Symbol), $d = Math.random, D_ = "append,set,get,getAll,delete,keys,values,entries,forEach,constructor".split(","), Hd = (r, e, t) => (r += "", /^(Blob|File)$/.test(e && e[co]) ? [(t = t !== void 0 ? t + "" : e[co] == "File" ? e.name : "blob", r), e.name !== t || e[co] == "blob" ? new kr([e], t, e) : e] : [r, e + ""]), au = (r, e) => (e ? r : r.replace(/\r?\n|\r/g, `\r
 `)).replace(/\n/g, "%0A").replace(/\r/g, "%0D").replace(/"/g, "%22"), Xr = (r, e, t) => {
     if (e.length < t) throw new TypeError(`Failed to execute '${r}' on 'FormData': ${t} arguments required, but only ${e.length} present.`);
   }, Fr = class {
@@ -70467,14 +70467,14 @@ var Is = Me(() => {
     get [co]() {
       return "FormData";
     }
-    [w_]() {
+    [A_]() {
       return this.entries();
     }
-    static [D_](e) {
-      return e && typeof e == "object" && e[co] === "FormData" && !S_.some((t) => typeof e[t] != "function");
+    static [w_](e) {
+      return e && typeof e == "object" && e[co] === "FormData" && !D_.some((t) => typeof e[t] != "function");
     }
     append(...e) {
-      Xr("append", arguments, 2), this.#e.push(Gd(...e));
+      Xr("append", arguments, 2), this.#e.push(Hd(...e));
     }
     delete(e) {
       Xr("delete", arguments, 1), e += "", this.#e = this.#e.filter(([t]) => t !== e);
@@ -70497,7 +70497,7 @@ var Is = Me(() => {
     set(...e) {
       Xr("set", arguments, 2);
       var t = [], n = true;
-      e = Gd(...e), this.#e.forEach((s) => {
+      e = Hd(...e), this.#e.forEach((s) => {
         s[0] === e[0] ? n && (n = !t.push(e)) : t.push(s);
       }), n && t.push(e), this.#e = t;
     }
@@ -70513,7 +70513,7 @@ var Is = Me(() => {
   };
 });
 var fr;
-var js = Me(() => {
+var Ns = Me(() => {
   fr = class extends Error {
     constructor(e, t) {
       super(e), Error.captureStackTrace(this, this.constructor), this.type = t;
@@ -70527,52 +70527,52 @@ var js = Me(() => {
   };
 });
 var et;
-var cu = Me(() => {
-  js();
+var uu = Me(() => {
+  Ns();
   et = class extends fr {
     constructor(e, t, n) {
       super(e, t), n && (this.code = this.errno = n.code, this.erroredSysCall = n.syscall);
     }
   };
 });
-var Ls;
-var lu;
+var js;
+var cu;
 var lo;
-var Jd;
+var Wd;
 var zd;
-var Vd;
-var Us = Me(() => {
-  Ls = Symbol.toStringTag, lu = (r) => typeof r == "object" && typeof r.append == "function" && typeof r.delete == "function" && typeof r.get == "function" && typeof r.getAll == "function" && typeof r.has == "function" && typeof r.set == "function" && typeof r.sort == "function" && r[Ls] === "URLSearchParams", lo = (r) => r && typeof r == "object" && typeof r.arrayBuffer == "function" && typeof r.type == "string" && typeof r.stream == "function" && typeof r.constructor == "function" && /^(Blob|File)$/.test(r[Ls]), Jd = (r) => typeof r == "object" && (r[Ls] === "AbortSignal" || r[Ls] === "EventTarget"), zd = (r, e) => {
+var Jd;
+var Ls = Me(() => {
+  js = Symbol.toStringTag, cu = (r) => typeof r == "object" && typeof r.append == "function" && typeof r.delete == "function" && typeof r.get == "function" && typeof r.getAll == "function" && typeof r.has == "function" && typeof r.set == "function" && typeof r.sort == "function" && r[js] === "URLSearchParams", lo = (r) => r && typeof r == "object" && typeof r.arrayBuffer == "function" && typeof r.type == "string" && typeof r.stream == "function" && typeof r.constructor == "function" && /^(Blob|File)$/.test(r[js]), Wd = (r) => typeof r == "object" && (r[js] === "AbortSignal" || r[js] === "EventTarget"), zd = (r, e) => {
     let t = new URL(e).hostname, n = new URL(r).hostname;
     return t === n || t.endsWith(`.${n}`);
-  }, Vd = (r, e) => {
+  }, Jd = (r, e) => {
     let t = new URL(e).protocol, n = new URL(r).protocol;
     return t === n;
   };
 });
-var Yd = J((vD, Kd) => {
+var Kd = z((SD, Vd) => {
   if (!globalThis.DOMException) try {
     let { MessageChannel: r } = X("worker_threads"), e = new r().port1, t = new ArrayBuffer();
     e.postMessage(t, [t, t]);
   } catch (r) {
     r.constructor.name === "DOMException" && (globalThis.DOMException = r.constructor);
   }
-  Kd.exports = globalThis.DOMException;
+  Vd.exports = globalThis.DOMException;
 });
+var Xd;
+var lu;
 var Qd;
-var fu;
 var Zd;
 var eh;
 var th;
 var rh;
 var nh;
-var oh;
-var qs;
-var du = Me(() => {
-  Qd = zr(Yd(), 1);
-  au();
+var Us;
+var fu = Me(() => {
+  Xd = Jr(Kd(), 1);
+  iu();
   uo();
-  ({ stat: fu } = import_node_fs.promises), Zd = (r, e) => nh((0, import_node_fs.statSync)(r), r, e), eh = (r, e) => fu(r).then((t) => nh(t, r, e)), th = (r, e) => fu(r).then((t) => oh(t, r, e)), rh = (r, e) => oh((0, import_node_fs.statSync)(r), r, e), nh = (r, e, t = "") => new Bt([new qs({ path: e, size: r.size, lastModified: r.mtimeMs, start: 0 })], { type: t }), oh = (r, e, t = "") => new kr([new qs({ path: e, size: r.size, lastModified: r.mtimeMs, start: 0 })], (0, import_node_path4.basename)(e), { type: t, lastModified: r.mtimeMs }), qs = class r {
+  ({ stat: lu } = import_node_fs.promises), Qd = (r, e) => rh((0, import_node_fs.statSync)(r), r, e), Zd = (r, e) => lu(r).then((t) => rh(t, r, e)), eh = (r, e) => lu(r).then((t) => nh(t, r, e)), th = (r, e) => nh((0, import_node_fs.statSync)(r), r, e), rh = (r, e, t = "") => new Bt([new Us({ path: e, size: r.size, lastModified: r.mtimeMs, start: 0 })], { type: t }), nh = (r, e, t = "") => new kr([new Us({ path: e, size: r.size, lastModified: r.mtimeMs, start: 0 })], (0, import_node_path4.basename)(e), { type: t, lastModified: r.mtimeMs }), Us = class r {
     #e;
     #t;
     constructor(e) {
@@ -70582,8 +70582,8 @@ var du = Me(() => {
       return new r({ path: this.#e, lastModified: this.lastModified, size: t - e, start: this.#t + e });
     }
     async *stream() {
-      let { mtimeMs: e } = await fu(this.#e);
-      if (e > this.lastModified) throw new Qd.default("The requested file could not be read, typically due to permission problems that have occurred after a reference to a file was acquired.", "NotReadableError");
+      let { mtimeMs: e } = await lu(this.#e);
+      if (e > this.lastModified) throw new Xd.default("The requested file could not be read, typically due to permission problems that have occurred after a reference to a file was acquired.", "NotReadableError");
       yield* (0, import_node_fs.createReadStream)(this.#e, { start: this.#t, end: this.#t + this.size - 1 });
     }
     get [Symbol.toStringTag]() {
@@ -70591,19 +70591,19 @@ var du = Me(() => {
     }
   };
 });
-var ih = {};
-Tf(ih, { toFormData: () => N_ });
-function B_(r) {
+var sh = {};
+vf(sh, { toFormData: () => B_ });
+function x_(r) {
   let e = r.match(/\bfilename=("(.*?)"|([^()<>@,;:\\"/[\]?={}\s\t]+))($|;\s)/i);
   if (!e) return;
   let t = e[2] || e[3] || "", n = t.slice(t.lastIndexOf("\\") + 1);
   return n = n.replace(/%22/g, '"'), n = n.replace(/&#(\d{4});/g, (s, a) => String.fromCharCode(a)), n;
 }
-async function N_(r, e) {
+async function B_(r, e) {
   if (!/multipart/i.test(e)) throw new TypeError("Failed to fetch");
   let t = e.match(/boundary=(?:"([^"]+)"|([^;]+))/i);
   if (!t) throw new TypeError("no or bad content-type header, no multipart boundary");
-  let n = new hu(t[1] || t[2]), s, a, u, l, f, h, d = [], _ = new Fr(), E = (b) => {
+  let n = new du(t[1] || t[2]), s, a, u, l, f, h, d = [], _ = new Fr(), E = (b) => {
     u += g.decode(b, { stream: true });
   }, P = (b) => {
     d.push(b);
@@ -70622,7 +70622,7 @@ async function N_(r, e) {
   }, n.onHeaderEnd = function() {
     if (a += g.decode(), s = s.toLowerCase(), s === "content-disposition") {
       let b = a.match(/\bname=("([^"]*)"|([^()<>@,;:\\"/[\]?={}\s\t]+))/i);
-      b && (l = b[2] || b[3] || ""), h = B_(a), h && (n.onPartData = P, n.onPartEnd = v);
+      b && (l = b[2] || b[3] || ""), h = x_(a), h && (n.onPartData = P, n.onPartEnd = v);
     } else s === "content-type" && (f = a);
     a = "", s = "";
   };
@@ -70631,23 +70631,23 @@ async function N_(r, e) {
 }
 var Wt;
 var ke;
-var sh;
+var oh;
 var Or;
+var qs;
 var Ms;
-var $s;
-var k_;
+var R_;
 var fo;
+var k_;
 var F_;
 var O_;
 var P_;
-var x_;
 var Qr;
-var hu;
-var ah = Me(() => {
-  du();
+var du;
+var ih = Me(() => {
+  fu();
   Is();
-  Wt = 0, ke = { START_BOUNDARY: Wt++, HEADER_FIELD_START: Wt++, HEADER_FIELD: Wt++, HEADER_VALUE_START: Wt++, HEADER_VALUE: Wt++, HEADER_VALUE_ALMOST_DONE: Wt++, HEADERS_ALMOST_DONE: Wt++, PART_DATA_START: Wt++, PART_DATA: Wt++, END: Wt++ }, sh = 1, Or = { PART_BOUNDARY: sh, LAST_BOUNDARY: sh *= 2 }, Ms = 10, $s = 13, k_ = 32, fo = 45, F_ = 58, O_ = 97, P_ = 122, x_ = (r) => r | 32, Qr = () => {
-  }, hu = class {
+  Wt = 0, ke = { START_BOUNDARY: Wt++, HEADER_FIELD_START: Wt++, HEADER_FIELD: Wt++, HEADER_VALUE_START: Wt++, HEADER_VALUE: Wt++, HEADER_VALUE_ALMOST_DONE: Wt++, HEADERS_ALMOST_DONE: Wt++, PART_DATA_START: Wt++, PART_DATA: Wt++, END: Wt++ }, oh = 1, Or = { PART_BOUNDARY: oh, LAST_BOUNDARY: oh *= 2 }, qs = 10, Ms = 13, R_ = 32, fo = 45, k_ = 58, F_ = 97, O_ = 122, P_ = (r) => r | 32, Qr = () => {
+  }, du = class {
     constructor(e) {
       this.index = 0, this.flags = 0, this.onHeaderEnd = Qr, this.onHeaderField = Qr, this.onHeadersEnd = Qr, this.onHeaderValue = Qr, this.onPartBegin = Qr, this.onPartData = Qr, this.onPartEnd = Qr, this.boundaryChars = {}, e = `\r
 --` + e;
@@ -70656,26 +70656,26 @@ var ah = Me(() => {
       this.boundary = t, this.lookbehind = new Uint8Array(this.boundary.length + 8), this.state = ke.START_BOUNDARY;
     }
     write(e) {
-      let t = 0, n = e.length, s = this.index, { lookbehind: a, boundary: u, boundaryChars: l, index: f, state: h, flags: d } = this, _ = this.boundary.length, E = _ - 1, P = e.length, v, A, g = (I) => {
-        this[I + "Mark"] = t;
-      }, b = (I) => {
-        delete this[I + "Mark"];
-      }, R = (I, L, U, H) => {
-        (L === void 0 || L !== U) && this[I](H && H.subarray(L, U));
-      }, S = (I, L) => {
-        let U = I + "Mark";
-        U in this && (L ? (R(I, this[U], t, e), delete this[U]) : (R(I, this[U], e.length, e), this[U] = 0));
+      let t = 0, n = e.length, s = this.index, { lookbehind: a, boundary: u, boundaryChars: l, index: f, state: h, flags: d } = this, _ = this.boundary.length, E = _ - 1, P = e.length, v, A, g = (N) => {
+        this[N + "Mark"] = t;
+      }, b = (N) => {
+        delete this[N + "Mark"];
+      }, R = (N, L, U, H) => {
+        (L === void 0 || L !== U) && this[N](H && H.subarray(L, U));
+      }, S = (N, L) => {
+        let U = N + "Mark";
+        U in this && (L ? (R(N, this[U], t, e), delete this[U]) : (R(N, this[U], e.length, e), this[U] = 0));
       };
       for (t = 0; t < n; t++) switch (v = e[t], h) {
         case ke.START_BOUNDARY:
           if (f === u.length - 2) {
             if (v === fo) d |= Or.LAST_BOUNDARY;
-            else if (v !== $s) return;
+            else if (v !== Ms) return;
             f++;
             break;
           } else if (f - 1 === u.length - 2) {
             if (d & Or.LAST_BOUNDARY && v === fo) h = ke.END, d = 0;
-            else if (!(d & Or.LAST_BOUNDARY) && v === Ms) f = 0, R("onPartBegin"), h = ke.HEADER_FIELD_START;
+            else if (!(d & Or.LAST_BOUNDARY) && v === qs) f = 0, R("onPartBegin"), h = ke.HEADER_FIELD_START;
             else return;
             break;
           }
@@ -70684,30 +70684,30 @@ var ah = Me(() => {
         case ke.HEADER_FIELD_START:
           h = ke.HEADER_FIELD, g("onHeaderField"), f = 0;
         case ke.HEADER_FIELD:
-          if (v === $s) {
+          if (v === Ms) {
             b("onHeaderField"), h = ke.HEADERS_ALMOST_DONE;
             break;
           }
           if (f++, v === fo) break;
-          if (v === F_) {
+          if (v === k_) {
             if (f === 1) return;
             S("onHeaderField", true), h = ke.HEADER_VALUE_START;
             break;
           }
-          if (A = x_(v), A < O_ || A > P_) return;
+          if (A = P_(v), A < F_ || A > O_) return;
           break;
         case ke.HEADER_VALUE_START:
-          if (v === k_) break;
+          if (v === R_) break;
           g("onHeaderValue"), h = ke.HEADER_VALUE;
         case ke.HEADER_VALUE:
-          v === $s && (S("onHeaderValue", true), R("onHeaderEnd"), h = ke.HEADER_VALUE_ALMOST_DONE);
+          v === Ms && (S("onHeaderValue", true), R("onHeaderEnd"), h = ke.HEADER_VALUE_ALMOST_DONE);
           break;
         case ke.HEADER_VALUE_ALMOST_DONE:
-          if (v !== Ms) return;
+          if (v !== qs) return;
           h = ke.HEADER_FIELD_START;
           break;
         case ke.HEADERS_ALMOST_DONE:
-          if (v !== Ms) return;
+          if (v !== qs) return;
           R("onHeadersEnd"), h = ke.PART_DATA_START;
           break;
         case ke.PART_DATA_START:
@@ -70718,17 +70718,17 @@ var ah = Me(() => {
             t -= E, v = e[t];
           }
           if (f < u.length) u[f] === v ? (f === 0 && S("onPartData", true), f++) : f = 0;
-          else if (f === u.length) f++, v === $s ? d |= Or.PART_BOUNDARY : v === fo ? d |= Or.LAST_BOUNDARY : f = 0;
+          else if (f === u.length) f++, v === Ms ? d |= Or.PART_BOUNDARY : v === fo ? d |= Or.LAST_BOUNDARY : f = 0;
           else if (f - 1 === u.length) if (d & Or.PART_BOUNDARY) {
-            if (f = 0, v === Ms) {
+            if (f = 0, v === qs) {
               d &= ~Or.PART_BOUNDARY, R("onPartEnd"), R("onPartBegin"), h = ke.HEADER_FIELD_START;
               break;
             }
           } else d & Or.LAST_BOUNDARY && v === fo ? (R("onPartEnd"), h = ke.END, d = 0) : f = 0;
           if (f > 0) a[f - 1] = v;
           else if (s > 0) {
-            let I = new Uint8Array(a.buffer, a.byteOffset, a.byteLength);
-            R("onPartData", 0, s, I), s = 0, g("onPartData"), t--;
+            let N = new Uint8Array(a.buffer, a.byteOffset, a.byteLength);
+            R("onPartData", 0, s, N), s = 0, g("onPartData"), t--;
           }
           break;
         case ke.END:
@@ -70744,7 +70744,7 @@ var ah = Me(() => {
     }
   };
 });
-async function pu(r) {
+async function hu(r) {
   if (r[it].disturbed) throw new TypeError(`body used already for: ${r.url}`);
   if (r[it].disturbed = true, r[it].error) throw r[it].error;
   let { body: e } = r;
@@ -70769,24 +70769,24 @@ async function pu(r) {
   }
   else throw new et(`Premature close of server response while trying to fetch ${r.url}`);
 }
-var j_;
+var N_;
 var it;
-var Jt;
+var zt;
 var Sn;
-var L_;
-var Hs;
+var j_;
+var $s;
+var ch;
 var lh;
-var fh;
-var Gs = Me(() => {
+var Hs = Me(() => {
   uo();
   Is();
-  cu();
-  js();
-  Us();
-  j_ = (0, import_node_util.promisify)(import_node_stream.default.pipeline), it = Symbol("Body internals"), Jt = class {
+  uu();
+  Ns();
+  Ls();
+  N_ = (0, import_node_util.promisify)(import_node_stream.default.pipeline), it = Symbol("Body internals"), zt = class {
     constructor(e, { size: t = 0 } = {}) {
       let n = null;
-      e === null ? e = null : lu(e) ? e = import_node_buffer.Buffer.from(e.toString()) : lo(e) || import_node_buffer.Buffer.isBuffer(e) || (import_node_util.types.isAnyArrayBuffer(e) ? e = import_node_buffer.Buffer.from(e) : ArrayBuffer.isView(e) ? e = import_node_buffer.Buffer.from(e.buffer, e.byteOffset, e.byteLength) : e instanceof import_node_stream.default || (e instanceof Fr ? (e = Wd(e), n = e.type.split("=")[1]) : e = import_node_buffer.Buffer.from(String(e))));
+      e === null ? e = null : cu(e) ? e = import_node_buffer.Buffer.from(e.toString()) : lo(e) || import_node_buffer.Buffer.isBuffer(e) || (import_node_util.types.isAnyArrayBuffer(e) ? e = import_node_buffer.Buffer.from(e) : ArrayBuffer.isView(e) ? e = import_node_buffer.Buffer.from(e.buffer, e.byteOffset, e.byteLength) : e instanceof import_node_stream.default || (e instanceof Fr ? (e = Gd(e), n = e.type.split("=")[1]) : e = import_node_buffer.Buffer.from(String(e))));
       let s = e;
       import_node_buffer.Buffer.isBuffer(e) ? s = import_node_stream.default.Readable.from(e) : lo(e) && (s = import_node_stream.default.Readable.from(e.stream())), this[it] = { body: e, stream: s, boundary: n, disturbed: false, error: null }, this.size = t, e instanceof import_node_stream.default && e.on("error", (a) => {
         let u = a instanceof fr ? a : new et(`Invalid response body while trying to fetch ${this.url}: ${a.message}`, "system", a);
@@ -70800,7 +70800,7 @@ var Gs = Me(() => {
       return this[it].disturbed;
     }
     async arrayBuffer() {
-      let { buffer: e, byteOffset: t, byteLength: n } = await pu(this);
+      let { buffer: e, byteOffset: t, byteLength: n } = await hu(this);
       return e.slice(t, t + n);
     }
     async formData() {
@@ -70810,7 +70810,7 @@ var Gs = Me(() => {
         for (let [a, u] of s) n.append(a, u);
         return n;
       }
-      let { toFormData: t } = await Promise.resolve().then(() => (ah(), ih));
+      let { toFormData: t } = await Promise.resolve().then(() => (ih(), sh));
       return t(this.body, e);
     }
     async blob() {
@@ -70822,46 +70822,46 @@ var Gs = Me(() => {
       return JSON.parse(e);
     }
     async text() {
-      let e = await pu(this);
+      let e = await hu(this);
       return new TextDecoder().decode(e);
     }
     buffer() {
-      return pu(this);
+      return hu(this);
     }
   };
-  Jt.prototype.buffer = (0, import_node_util.deprecate)(Jt.prototype.buffer, "Please use 'response.arrayBuffer()' instead of 'response.buffer()'", "node-fetch#buffer");
-  Object.defineProperties(Jt.prototype, { body: { enumerable: true }, bodyUsed: { enumerable: true }, arrayBuffer: { enumerable: true }, blob: { enumerable: true }, json: { enumerable: true }, text: { enumerable: true }, data: { get: (0, import_node_util.deprecate)(() => {
+  zt.prototype.buffer = (0, import_node_util.deprecate)(zt.prototype.buffer, "Please use 'response.arrayBuffer()' instead of 'response.buffer()'", "node-fetch#buffer");
+  Object.defineProperties(zt.prototype, { body: { enumerable: true }, bodyUsed: { enumerable: true }, arrayBuffer: { enumerable: true }, blob: { enumerable: true }, json: { enumerable: true }, text: { enumerable: true }, data: { get: (0, import_node_util.deprecate)(() => {
   }, "data doesn't exist, use json(), text(), arrayBuffer(), or body instead", "https://github.com/node-fetch/node-fetch/issues/1000 (response)") } });
   Sn = (r, e) => {
     let t, n, { body: s } = r[it];
     if (r.bodyUsed) throw new Error("cannot clone body after it is used");
     return s instanceof import_node_stream.default && typeof s.getBoundary != "function" && (t = new import_node_stream.PassThrough({ highWaterMark: e }), n = new import_node_stream.PassThrough({ highWaterMark: e }), s.pipe(t), s.pipe(n), r[it].stream = t, s = n), s;
-  }, L_ = (0, import_node_util.deprecate)((r) => r.getBoundary(), "form-data doesn't follow the spec and requires special treatment. Use alternative package", "https://github.com/node-fetch/node-fetch/issues/1167"), Hs = (r, e) => r === null ? null : typeof r == "string" ? "text/plain;charset=UTF-8" : lu(r) ? "application/x-www-form-urlencoded;charset=UTF-8" : lo(r) ? r.type || null : import_node_buffer.Buffer.isBuffer(r) || import_node_util.types.isAnyArrayBuffer(r) || ArrayBuffer.isView(r) ? null : r instanceof Fr ? `multipart/form-data; boundary=${e[it].boundary}` : r && typeof r.getBoundary == "function" ? `multipart/form-data;boundary=${L_(r)}` : r instanceof import_node_stream.default ? null : "text/plain;charset=UTF-8", lh = (r) => {
+  }, j_ = (0, import_node_util.deprecate)((r) => r.getBoundary(), "form-data doesn't follow the spec and requires special treatment. Use alternative package", "https://github.com/node-fetch/node-fetch/issues/1167"), $s = (r, e) => r === null ? null : typeof r == "string" ? "text/plain;charset=UTF-8" : cu(r) ? "application/x-www-form-urlencoded;charset=UTF-8" : lo(r) ? r.type || null : import_node_buffer.Buffer.isBuffer(r) || import_node_util.types.isAnyArrayBuffer(r) || ArrayBuffer.isView(r) ? null : r instanceof Fr ? `multipart/form-data; boundary=${e[it].boundary}` : r && typeof r.getBoundary == "function" ? `multipart/form-data;boundary=${j_(r)}` : r instanceof import_node_stream.default ? null : "text/plain;charset=UTF-8", ch = (r) => {
     let { body: e } = r[it];
     return e === null ? 0 : lo(e) ? e.size : import_node_buffer.Buffer.isBuffer(e) ? e.length : e && typeof e.getLengthSync == "function" && e.hasKnownLength && e.hasKnownLength() ? e.getLengthSync() : null;
-  }, fh = async (r, { body: e }) => {
-    e === null ? r.end() : await j_(e, r);
+  }, lh = async (r, { body: e }) => {
+    e === null ? r.end() : await N_(e, r);
   };
 });
-function hh(r = []) {
+function dh(r = []) {
   return new at(r.reduce((e, t, n, s) => (n % 2 === 0 && e.push(s.slice(n, n + 2)), e), []).filter(([e, t]) => {
     try {
-      return Ws(e), gu(e, String(t)), true;
+      return Gs(e), mu(e, String(t)), true;
     } catch {
       return false;
     }
   }));
 }
-var Ws;
-var gu;
+var Gs;
+var mu;
 var at;
 var zs = Me(() => {
-  Ws = typeof import_node_http.default.validateHeaderName == "function" ? import_node_http.default.validateHeaderName : (r) => {
+  Gs = typeof import_node_http.default.validateHeaderName == "function" ? import_node_http.default.validateHeaderName : (r) => {
     if (!/^[\^`\-\w!#$%&'*+.|~]+$/.test(r)) {
       let e = new TypeError(`Header name must be a valid HTTP token [${r}]`);
       throw Object.defineProperty(e, "code", { value: "ERR_INVALID_HTTP_TOKEN" }), e;
     }
-  }, gu = typeof import_node_http.default.validateHeaderValue == "function" ? import_node_http.default.validateHeaderValue : (r, e) => {
+  }, mu = typeof import_node_http.default.validateHeaderValue == "function" ? import_node_http.default.validateHeaderValue : (r, e) => {
     if (/[^\t\u0020-\u007E\u0080-\u00FF]/.test(e)) {
       let t = new TypeError(`Invalid character in header content ["${r}"]`);
       throw Object.defineProperty(t, "code", { value: "ERR_INVALID_CHAR" }), t;
@@ -70886,15 +70886,15 @@ var zs = Me(() => {
           });
         }
       } else throw new TypeError("Failed to construct 'Headers': The provided value is not of type '(sequence<sequence<ByteString>> or record<ByteString, ByteString>)");
-      return t = t.length > 0 ? t.map(([n, s]) => (Ws(n), gu(n, String(s)), [String(n).toLowerCase(), String(s)])) : void 0, super(t), new Proxy(this, { get(n, s, a) {
+      return t = t.length > 0 ? t.map(([n, s]) => (Gs(n), mu(n, String(s)), [String(n).toLowerCase(), String(s)])) : void 0, super(t), new Proxy(this, { get(n, s, a) {
         switch (s) {
           case "append":
           case "set":
-            return (u, l) => (Ws(u), gu(u, String(l)), URLSearchParams.prototype[s].call(n, String(u).toLowerCase(), String(l)));
+            return (u, l) => (Gs(u), mu(u, String(l)), URLSearchParams.prototype[s].call(n, String(u).toLowerCase(), String(l)));
           case "delete":
           case "has":
           case "getAll":
-            return (u) => (Ws(u), URLSearchParams.prototype[s].call(n, String(u).toLowerCase()));
+            return (u) => (Gs(u), URLSearchParams.prototype[s].call(n, String(u).toLowerCase()));
           case "keys":
             return () => (n.sort(), new Set(URLSearchParams.prototype.keys.call(n)).keys());
           default:
@@ -70938,50 +70938,50 @@ var zs = Me(() => {
   };
   Object.defineProperties(at.prototype, ["get", "entries", "forEach", "values"].reduce((r, e) => (r[e] = { enumerable: true }, r), {}));
 });
-var U_;
+var L_;
 var ho;
-var yu = Me(() => {
-  U_ = /* @__PURE__ */ new Set([301, 302, 303, 307, 308]), ho = (r) => U_.has(r);
+var gu = Me(() => {
+  L_ = /* @__PURE__ */ new Set([301, 302, 303, 307, 308]), ho = (r) => L_.has(r);
 });
-var Nt;
+var It;
 var ft;
-var ph = Me(() => {
+var hh = Me(() => {
   zs();
-  Gs();
-  yu();
-  Nt = Symbol("Response internals"), ft = class r extends Jt {
+  Hs();
+  gu();
+  It = Symbol("Response internals"), ft = class r extends zt {
     constructor(e = null, t = {}) {
       super(e, t);
       let n = t.status != null ? t.status : 200, s = new at(t.headers);
       if (e !== null && !s.has("Content-Type")) {
-        let a = Hs(e, this);
+        let a = $s(e, this);
         a && s.append("Content-Type", a);
       }
-      this[Nt] = { type: "default", url: t.url, status: n, statusText: t.statusText || "", headers: s, counter: t.counter, highWaterMark: t.highWaterMark };
+      this[It] = { type: "default", url: t.url, status: n, statusText: t.statusText || "", headers: s, counter: t.counter, highWaterMark: t.highWaterMark };
     }
     get type() {
-      return this[Nt].type;
+      return this[It].type;
     }
     get url() {
-      return this[Nt].url || "";
+      return this[It].url || "";
     }
     get status() {
-      return this[Nt].status;
+      return this[It].status;
     }
     get ok() {
-      return this[Nt].status >= 200 && this[Nt].status < 300;
+      return this[It].status >= 200 && this[It].status < 300;
     }
     get redirected() {
-      return this[Nt].counter > 0;
+      return this[It].counter > 0;
     }
     get statusText() {
-      return this[Nt].statusText;
+      return this[It].statusText;
     }
     get headers() {
-      return this[Nt].headers;
+      return this[It].headers;
     }
     get highWaterMark() {
-      return this[Nt].highWaterMark;
+      return this[It].highWaterMark;
     }
     clone() {
       return new r(Sn(this, this.highWaterMark), { type: this.type, url: this.url, status: this.status, statusText: this.statusText, headers: this.headers, ok: this.ok, redirected: this.redirected, size: this.size, highWaterMark: this.highWaterMark });
@@ -70992,7 +70992,7 @@ var ph = Me(() => {
     }
     static error() {
       let e = new r(null, { status: 0, statusText: "" });
-      return e[Nt].type = "error", e;
+      return e[It].type = "error", e;
     }
     static json(e = void 0, t = {}) {
       let n = JSON.stringify(e);
@@ -71006,34 +71006,34 @@ var ph = Me(() => {
   };
   Object.defineProperties(ft.prototype, { type: { enumerable: true }, url: { enumerable: true }, status: { enumerable: true }, ok: { enumerable: true }, redirected: { enumerable: true }, statusText: { enumerable: true }, headers: { enumerable: true }, clone: { enumerable: true } });
 });
-var mh;
-var gh = Me(() => {
-  mh = (r) => {
+var ph;
+var mh = Me(() => {
+  ph = (r) => {
     if (r.search) return r.search;
     let e = r.href.length - 1, t = r.hash || (r.href[e] === "#" ? "#" : "");
     return r.href[e - t.length] === "?" ? "?" : "";
   };
 });
-function yh(r, e = false) {
+function gh(r, e = false) {
   return r == null || (r = new URL(r), /^(about|blob|data):$/.test(r.protocol)) ? "no-referrer" : (r.username = "", r.password = "", r.hash = "", e && (r.pathname = "", r.search = ""), r);
 }
-function Ch(r) {
-  if (!_h.has(r)) throw new TypeError(`Invalid referrerPolicy: ${r}`);
+function bh(r) {
+  if (!yh.has(r)) throw new TypeError(`Invalid referrerPolicy: ${r}`);
   return r;
 }
-function M_(r) {
+function q_(r) {
   if (/^(http|ws)s:$/.test(r.protocol)) return true;
   let e = r.host.replace(/(^\[)|(]$)/g, ""), t = (0, import_node_net.isIP)(e);
   return t === 4 && /^127\./.test(e) || t === 6 && /^(((0+:){7})|(::(0+:){0,6}))0*1$/.test(e) ? true : r.host === "localhost" || r.host.endsWith(".localhost") ? false : r.protocol === "file:";
 }
 function vn(r) {
-  return /^about:(blank|srcdoc)$/.test(r) || r.protocol === "data:" || /^(blob|filesystem):$/.test(r.protocol) ? true : M_(r);
+  return /^about:(blank|srcdoc)$/.test(r) || r.protocol === "data:" || /^(blob|filesystem):$/.test(r.protocol) ? true : q_(r);
 }
-function Eh(r, { referrerURLCallback: e, referrerOriginCallback: t } = {}) {
+function Ch(r, { referrerURLCallback: e, referrerOriginCallback: t } = {}) {
   if (r.referrer === "no-referrer" || r.referrerPolicy === "") return null;
   let n = r.referrerPolicy;
   if (r.referrer === "about:client") return "no-referrer";
-  let s = r.referrer, a = yh(s), u = yh(s, true);
+  let s = r.referrer, a = gh(s), u = gh(s, true);
   a.toString().length > 4096 && (a = u), e && (a = e(a)), t && (u = t(u));
   let l = new URL(r.url);
   switch (n) {
@@ -71057,76 +71057,76 @@ function Eh(r, { referrerURLCallback: e, referrerOriginCallback: t } = {}) {
       throw new TypeError(`Invalid referrerPolicy: ${n}`);
   }
 }
-function Ah(r) {
+function Eh(r) {
   let e = (r.get("referrer-policy") || "").split(/[,\s]+/), t = "";
-  for (let n of e) n && _h.has(n) && (t = n);
+  for (let n of e) n && yh.has(n) && (t = n);
   return t;
 }
+var yh;
 var _h;
-var bh;
-var _u = Me(() => {
-  _h = /* @__PURE__ */ new Set(["", "no-referrer", "no-referrer-when-downgrade", "same-origin", "origin", "strict-origin", "origin-when-cross-origin", "strict-origin-when-cross-origin", "unsafe-url"]), bh = "strict-origin-when-cross-origin";
+var yu = Me(() => {
+  yh = /* @__PURE__ */ new Set(["", "no-referrer", "no-referrer-when-downgrade", "same-origin", "origin", "strict-origin", "origin-when-cross-origin", "strict-origin-when-cross-origin", "unsafe-url"]), _h = "strict-origin-when-cross-origin";
 });
-var Je;
+var ze;
 var po;
-var G_;
+var H_;
 var xr;
-var wh;
-var Dh = Me(() => {
+var Ah;
+var wh = Me(() => {
   zs();
-  Gs();
-  Us();
-  gh();
-  _u();
-  Je = Symbol("Request internals"), po = (r) => typeof r == "object" && typeof r[Je] == "object", G_ = (0, import_node_util3.deprecate)(() => {
-  }, ".data is not a valid RequestInit property, use .body instead", "https://github.com/node-fetch/node-fetch/issues/1000 (request)"), xr = class r extends Jt {
+  Hs();
+  Ls();
+  mh();
+  yu();
+  ze = Symbol("Request internals"), po = (r) => typeof r == "object" && typeof r[ze] == "object", H_ = (0, import_node_util3.deprecate)(() => {
+  }, ".data is not a valid RequestInit property, use .body instead", "https://github.com/node-fetch/node-fetch/issues/1000 (request)"), xr = class r extends zt {
     constructor(e, t = {}) {
       let n;
       if (po(e) ? n = new URL(e.url) : (n = new URL(e), e = {}), n.username !== "" || n.password !== "") throw new TypeError(`${n} is an url with embedded credentials.`);
       let s = t.method || e.method || "GET";
-      if (/^(delete|get|head|options|post|put)$/i.test(s) && (s = s.toUpperCase()), !po(t) && "data" in t && G_(), (t.body != null || po(e) && e.body !== null) && (s === "GET" || s === "HEAD")) throw new TypeError("Request with GET/HEAD method cannot have body");
+      if (/^(delete|get|head|options|post|put)$/i.test(s) && (s = s.toUpperCase()), !po(t) && "data" in t && H_(), (t.body != null || po(e) && e.body !== null) && (s === "GET" || s === "HEAD")) throw new TypeError("Request with GET/HEAD method cannot have body");
       let a = t.body ? t.body : po(e) && e.body !== null ? Sn(e) : null;
       super(a, { size: t.size || e.size || 0 });
       let u = new at(t.headers || e.headers || {});
       if (a !== null && !u.has("Content-Type")) {
-        let h = Hs(a, this);
+        let h = $s(a, this);
         h && u.set("Content-Type", h);
       }
       let l = po(e) ? e.signal : null;
-      if ("signal" in t && (l = t.signal), l != null && !Jd(l)) throw new TypeError("Expected signal to be an instanceof AbortSignal or EventTarget");
+      if ("signal" in t && (l = t.signal), l != null && !Wd(l)) throw new TypeError("Expected signal to be an instanceof AbortSignal or EventTarget");
       let f = t.referrer == null ? e.referrer : t.referrer;
       if (f === "") f = "no-referrer";
       else if (f) {
         let h = new URL(f);
         f = /^about:(\/\/)?client$/.test(h) ? "client" : h;
       } else f = void 0;
-      this[Je] = { method: s, redirect: t.redirect || e.redirect || "follow", headers: u, parsedURL: n, signal: l, referrer: f }, this.follow = t.follow === void 0 ? e.follow === void 0 ? 20 : e.follow : t.follow, this.compress = t.compress === void 0 ? e.compress === void 0 ? true : e.compress : t.compress, this.counter = t.counter || e.counter || 0, this.agent = t.agent || e.agent, this.highWaterMark = t.highWaterMark || e.highWaterMark || 16384, this.insecureHTTPParser = t.insecureHTTPParser || e.insecureHTTPParser || false, this.referrerPolicy = t.referrerPolicy || e.referrerPolicy || "";
+      this[ze] = { method: s, redirect: t.redirect || e.redirect || "follow", headers: u, parsedURL: n, signal: l, referrer: f }, this.follow = t.follow === void 0 ? e.follow === void 0 ? 20 : e.follow : t.follow, this.compress = t.compress === void 0 ? e.compress === void 0 ? true : e.compress : t.compress, this.counter = t.counter || e.counter || 0, this.agent = t.agent || e.agent, this.highWaterMark = t.highWaterMark || e.highWaterMark || 16384, this.insecureHTTPParser = t.insecureHTTPParser || e.insecureHTTPParser || false, this.referrerPolicy = t.referrerPolicy || e.referrerPolicy || "";
     }
     get method() {
-      return this[Je].method;
+      return this[ze].method;
     }
     get url() {
-      return (0, import_node_url.format)(this[Je].parsedURL);
+      return (0, import_node_url.format)(this[ze].parsedURL);
     }
     get headers() {
-      return this[Je].headers;
+      return this[ze].headers;
     }
     get redirect() {
-      return this[Je].redirect;
+      return this[ze].redirect;
     }
     get signal() {
-      return this[Je].signal;
+      return this[ze].signal;
     }
     get referrer() {
-      if (this[Je].referrer === "no-referrer") return "";
-      if (this[Je].referrer === "client") return "about:client";
-      if (this[Je].referrer) return this[Je].referrer.toString();
+      if (this[ze].referrer === "no-referrer") return "";
+      if (this[ze].referrer === "client") return "about:client";
+      if (this[ze].referrer) return this[ze].referrer.toString();
     }
     get referrerPolicy() {
-      return this[Je].referrerPolicy;
+      return this[ze].referrerPolicy;
     }
     set referrerPolicy(e) {
-      this[Je].referrerPolicy = Ch(e);
+      this[ze].referrerPolicy = bh(e);
     }
     clone() {
       return new r(this);
@@ -71136,35 +71136,35 @@ var Dh = Me(() => {
     }
   };
   Object.defineProperties(xr.prototype, { method: { enumerable: true }, url: { enumerable: true }, headers: { enumerable: true }, redirect: { enumerable: true }, clone: { enumerable: true }, signal: { enumerable: true }, referrer: { enumerable: true }, referrerPolicy: { enumerable: true } });
-  wh = (r) => {
-    let { parsedURL: e } = r[Je], t = new at(r[Je].headers);
+  Ah = (r) => {
+    let { parsedURL: e } = r[ze], t = new at(r[ze].headers);
     t.has("Accept") || t.set("Accept", "*/*");
     let n = null;
     if (r.body === null && /^(post|put)$/i.test(r.method) && (n = "0"), r.body !== null) {
-      let l = lh(r);
+      let l = ch(r);
       typeof l == "number" && !Number.isNaN(l) && (n = String(l));
     }
-    n && t.set("Content-Length", n), r.referrerPolicy === "" && (r.referrerPolicy = bh), r.referrer && r.referrer !== "no-referrer" ? r[Je].referrer = Eh(r) : r[Je].referrer = "no-referrer", r[Je].referrer instanceof URL && t.set("Referer", r.referrer), t.has("User-Agent") || t.set("User-Agent", "node-fetch"), r.compress && !t.has("Accept-Encoding") && t.set("Accept-Encoding", "gzip, deflate, br");
+    n && t.set("Content-Length", n), r.referrerPolicy === "" && (r.referrerPolicy = _h), r.referrer && r.referrer !== "no-referrer" ? r[ze].referrer = Ch(r) : r[ze].referrer = "no-referrer", r[ze].referrer instanceof URL && t.set("Referer", r.referrer), t.has("User-Agent") || t.set("User-Agent", "node-fetch"), r.compress && !t.has("Accept-Encoding") && t.set("Accept-Encoding", "gzip, deflate, br");
     let { agent: s } = r;
     typeof s == "function" && (s = s(e));
-    let a = mh(e), u = { path: e.pathname + a, method: r.method, headers: t[Symbol.for("nodejs.util.inspect.custom")](), insecureHTTPParser: r.insecureHTTPParser, agent: s };
+    let a = ph(e), u = { path: e.pathname + a, method: r.method, headers: t[Symbol.for("nodejs.util.inspect.custom")](), insecureHTTPParser: r.insecureHTTPParser, agent: s };
     return { parsedURL: e, options: u };
   };
 });
 var mo;
-var Sh = Me(() => {
-  js();
+var Dh = Me(() => {
+  Ns();
   mo = class extends fr {
     constructor(e, t = "aborted") {
       super(e, t);
     }
   };
 });
-var Rh = {};
-Tf(Rh, { AbortError: () => mo, Blob: () => Bt, FetchError: () => et, File: () => kr, FormData: () => Fr, Headers: () => at, Request: () => xr, Response: () => ft, blobFrom: () => eh, blobFromSync: () => Zd, default: () => bu, fileFrom: () => th, fileFromSync: () => rh, isRedirect: () => ho });
-async function bu(r, e) {
+var Th = {};
+vf(Th, { AbortError: () => mo, Blob: () => Bt, FetchError: () => et, File: () => kr, FormData: () => Fr, Headers: () => at, Request: () => xr, Response: () => ft, blobFrom: () => Zd, blobFromSync: () => Qd, default: () => _u, fileFrom: () => eh, fileFromSync: () => th, isRedirect: () => ho });
+async function _u(r, e) {
   return new Promise((t, n) => {
-    let s = new xr(r, e), { parsedURL: a, options: u } = wh(s);
+    let s = new xr(r, e), { parsedURL: a, options: u } = Ah(s);
     if (!z_.has(a.protocol)) throw new TypeError(`node-fetch cannot load ${r}. URL scheme "${a.protocol.replace(/:$/, "")}" is not supported.`);
     if (a.protocol === "data:") {
       let v = Id(s.url), A = new ft(v, { headers: { "Content-Type": v.typeFull } });
@@ -71188,7 +71188,7 @@ async function bu(r, e) {
     };
     E.on("error", (v) => {
       n(new et(`request to ${s.url} failed, reason: ${v.message}`, "system", v)), P();
-    }), V_(E, (v) => {
+    }), J_(E, (v) => {
       h && h.body && h.body.destroy(v);
     }), process.version < "v14" && E.on("socket", (v) => {
       let A;
@@ -71202,14 +71202,14 @@ async function bu(r, e) {
       });
     }), E.on("response", (v) => {
       E.setTimeout(0);
-      let A = hh(v.rawHeaders);
+      let A = dh(v.rawHeaders);
       if (ho(v.statusCode)) {
-        let I = A.get("Location"), L = null;
+        let N = A.get("Location"), L = null;
         try {
-          L = I === null ? null : new URL(I, s.url);
+          L = N === null ? null : new URL(N, s.url);
         } catch {
           if (s.redirect !== "manual") {
-            n(new et(`uri requested responds with an invalid redirect URL: ${I}`, "invalid-redirect")), P();
+            n(new et(`uri requested responds with an invalid redirect URL: ${N}`, "invalid-redirect")), P();
             return;
           }
         }
@@ -71226,14 +71226,14 @@ async function bu(r, e) {
               return;
             }
             let U = { headers: new at(s.headers), follow: s.follow, counter: s.counter + 1, agent: s.agent, compress: s.compress, method: s.method, body: Sn(s), signal: s.signal, size: s.size, referrer: s.referrer, referrerPolicy: s.referrerPolicy };
-            if (!zd(s.url, L) || !Vd(s.url, L)) for (let K of ["authorization", "www-authenticate", "cookie", "cookie2"]) U.headers.delete(K);
+            if (!zd(s.url, L) || !Jd(s.url, L)) for (let K of ["authorization", "www-authenticate", "cookie", "cookie2"]) U.headers.delete(K);
             if (v.statusCode !== 303 && s.body && e.body instanceof import_node_stream2.default.Readable) {
               n(new et("Cannot follow redirect with body being a readable stream", "unsupported-redirect")), P();
               return;
             }
             (v.statusCode === 303 || (v.statusCode === 301 || v.statusCode === 302) && s.method === "POST") && (U.method = "GET", U.body = void 0, U.headers.delete("content-length"));
-            let H = Ah(A);
-            H && (U.referrerPolicy = H), t(bu(new xr(L, U))), P();
+            let H = Eh(A);
+            H && (U.referrerPolicy = H), t(_u(new xr(L, U))), P();
             return;
           }
           default:
@@ -71243,8 +71243,8 @@ async function bu(r, e) {
       f && v.once("end", () => {
         f.removeEventListener("abort", _);
       });
-      let g = (0, import_node_stream2.pipeline)(v, new import_node_stream2.PassThrough(), (I) => {
-        I && n(I);
+      let g = (0, import_node_stream2.pipeline)(v, new import_node_stream2.PassThrough(), (N) => {
+        N && n(N);
       });
       process.version < "v12.10" && v.on("aborted", _);
       let b = { url: s.url, status: v.statusCode, statusText: v.statusMessage, headers: A, size: s.size, counter: s.counter, highWaterMark: s.highWaterMark }, R = A.get("Content-Encoding");
@@ -71254,37 +71254,37 @@ async function bu(r, e) {
       }
       let S = { flush: import_node_zlib.default.Z_SYNC_FLUSH, finishFlush: import_node_zlib.default.Z_SYNC_FLUSH };
       if (R === "gzip" || R === "x-gzip") {
-        g = (0, import_node_stream2.pipeline)(g, import_node_zlib.default.createGunzip(S), (I) => {
-          I && n(I);
+        g = (0, import_node_stream2.pipeline)(g, import_node_zlib.default.createGunzip(S), (N) => {
+          N && n(N);
         }), h = new ft(g, b), t(h);
         return;
       }
       if (R === "deflate" || R === "x-deflate") {
-        let I = (0, import_node_stream2.pipeline)(v, new import_node_stream2.PassThrough(), (L) => {
+        let N = (0, import_node_stream2.pipeline)(v, new import_node_stream2.PassThrough(), (L) => {
           L && n(L);
         });
-        I.once("data", (L) => {
+        N.once("data", (L) => {
           (L[0] & 15) === 8 ? g = (0, import_node_stream2.pipeline)(g, import_node_zlib.default.createInflate(), (U) => {
             U && n(U);
           }) : g = (0, import_node_stream2.pipeline)(g, import_node_zlib.default.createInflateRaw(), (U) => {
             U && n(U);
           }), h = new ft(g, b), t(h);
-        }), I.once("end", () => {
+        }), N.once("end", () => {
           h || (h = new ft(g, b), t(h));
         });
         return;
       }
       if (R === "br") {
-        g = (0, import_node_stream2.pipeline)(g, import_node_zlib.default.createBrotliDecompress(), (I) => {
-          I && n(I);
+        g = (0, import_node_stream2.pipeline)(g, import_node_zlib.default.createBrotliDecompress(), (N) => {
+          N && n(N);
         }), h = new ft(g, b), t(h);
         return;
       }
       h = new ft(g, b), t(h);
-    }), fh(E, s).catch(n);
+    }), lh(E, s).catch(n);
   });
 }
-function V_(r, e) {
+function J_(r, e) {
   let t = import_node_buffer2.Buffer.from(`0\r
 \r
 `), n = false, s = false, a;
@@ -71306,34 +71306,34 @@ function V_(r, e) {
   });
 }
 var z_;
-var kh = Me(() => {
-  jd();
-  Gs();
-  ph();
+var Rh = Me(() => {
+  Nd();
+  Hs();
+  hh();
   zs();
+  wh();
+  uu();
   Dh();
-  cu();
-  Sh();
-  yu();
+  gu();
   Is();
-  Us();
-  _u();
-  du();
+  Ls();
+  yu();
+  fu();
   z_ = /* @__PURE__ */ new Set(["data:", "http:", "https:"]);
 });
-var Ph = J((Fn) => {
+var Oh = z((Fn) => {
   "use strict";
-  var K_ = Fn && Fn.__importDefault || function(r) {
+  var V_ = Fn && Fn.__importDefault || function(r) {
     return r && r.__esModule ? r : { default: r };
   }, kn;
   Object.defineProperty(Fn, "__esModule", { value: true });
   Fn.Gaxios = void 0;
-  var Y_ = K_(Ja()), X_ = X("https"), Zr = Ka(), Q_ = ld(), Fh = X("stream"), Oh = Qa(), Z_ = async () => globalThis.crypto?.randomUUID() || (await import("crypto")).randomUUID(), Ks = class {
+  var K_ = V_(Wa()), Y_ = X("https"), Zr = Va(), X_ = cd(), kh = X("stream"), Fh = Xa(), Q_ = async () => globalThis.crypto?.randomUUID() || (await import("crypto")).randomUUID(), Vs = class {
     agentCache = /* @__PURE__ */ new Map();
     defaults;
     interceptors;
     constructor(e) {
-      this.defaults = e || {}, this.interceptors = { request: new Oh.GaxiosInterceptorManager(), response: new Oh.GaxiosInterceptorManager() };
+      this.defaults = e || {}, this.interceptors = { request: new Fh.GaxiosInterceptorManager(), response: new Fh.GaxiosInterceptorManager() };
     }
     fetch(...e) {
       let t = e[0], n = e[1], s, a = new Headers();
@@ -71365,7 +71365,7 @@ var Ph = J((Fn) => {
       } catch (t) {
         let n;
         t instanceof Zr.GaxiosError ? n = t : t instanceof Error ? n = new Zr.GaxiosError(t.message, e, void 0, t) : n = new Zr.GaxiosError("Unexpected Gaxios Error", e, void 0, t);
-        let { shouldRetry: s, config: a } = await (0, Q_.getRetryConfig)(n);
+        let { shouldRetry: s, config: a } = await (0, X_.getRetryConfig)(n);
         if (s && a) return n.config.retryConfig.currentRetryAttempt = a.retryConfig.currentRetryAttempt, e.retryConfig = n.config?.retryConfig, this.#o(e), this._request(e);
         throw e.errorRedactor && e.errorRedactor(n), n;
       }
@@ -71413,7 +71413,7 @@ var Ph = J((Fn) => {
     async #n(e) {
       let t = new Headers(this.defaults.headers);
       kn.mergeHeaders(t, e.headers);
-      let n = (0, Y_.default)(true, {}, this.defaults, e);
+      let n = (0, K_.default)(true, {}, this.defaults, e);
       if (!n.url) throw new Error("URL is required.");
       if (n.baseURL && (n.url = new URL(n.url, n.baseURL)), n.url = new URL(n.url), n.params) if (n.paramsSerializer) {
         let u = n.paramsSerializer(n.params);
@@ -71426,17 +71426,17 @@ var Ph = J((Fn) => {
         n.url = u;
       }
       typeof e.maxContentLength == "number" && (n.size = e.maxContentLength), typeof e.maxRedirects == "number" && (n.follow = e.maxRedirects);
-      let s = typeof n.data == "string" || n.data instanceof ArrayBuffer || n.data instanceof Blob || globalThis.File && n.data instanceof File || n.data instanceof FormData || n.data instanceof Fh.Readable || n.data instanceof ReadableStream || n.data instanceof String || n.data instanceof URLSearchParams || ArrayBuffer.isView(n.data) || ["Blob", "File", "FormData"].includes(n.data?.constructor?.name || "");
+      let s = typeof n.data == "string" || n.data instanceof ArrayBuffer || n.data instanceof Blob || globalThis.File && n.data instanceof File || n.data instanceof FormData || n.data instanceof kh.Readable || n.data instanceof ReadableStream || n.data instanceof String || n.data instanceof URLSearchParams || ArrayBuffer.isView(n.data) || ["Blob", "File", "FormData"].includes(n.data?.constructor?.name || "");
       if (n.multipart?.length) {
-        let u = await Z_();
-        t.set("content-type", `multipart/related; boundary=${u}`), n.body = Fh.Readable.from(this.getMultipartRequest(n.multipart, u));
+        let u = await Q_();
+        t.set("content-type", `multipart/related; boundary=${u}`), n.body = kh.Readable.from(this.getMultipartRequest(n.multipart, u));
       } else s ? n.body = n.data : typeof n.data == "object" ? t.get("Content-Type") === "application/x-www-form-urlencoded" ? n.body = n.paramsSerializer ? n.paramsSerializer(n.data) : new URLSearchParams(n.data) : (t.has("content-type") || t.set("content-type", "application/json"), n.body = JSON.stringify(n.data)) : n.data && (n.body = n.data);
       n.validateStatus = n.validateStatus || this.validateStatus, n.responseType = n.responseType || "unknown", !t.has("accept") && n.responseType === "json" && t.set("accept", "application/json");
       let a = n.proxy || process?.env?.HTTPS_PROXY || process?.env?.https_proxy || process?.env?.HTTP_PROXY || process?.env?.http_proxy;
       if (!n.agent) if (a && this.#e(n.url, n.noProxy)) {
         let u = await kn.#a();
         this.agentCache.has(a) ? n.agent = this.agentCache.get(a) : (n.agent = new u(a, { cert: n.cert, key: n.key }), this.agentCache.set(a, n.agent));
-      } else n.cert && n.key && (this.agentCache.has(n.key) ? n.agent = this.agentCache.get(n.key) : (n.agent = new X_.Agent({ cert: n.cert, key: n.key }), this.agentCache.set(n.key, n.agent)));
+      } else n.cert && n.key && (this.agentCache.has(n.key) ? n.agent = this.agentCache.get(n.key) : (n.agent = new Y_.Agent({ cert: n.cert, key: n.key }), this.agentCache.set(n.key, n.agent)));
       return typeof n.errorRedactor != "function" && n.errorRedactor !== false && (n.errorRedactor = Zr.defaultErrorRedactor), n.body && !("duplex" in n) && (n.duplex = "half"), this.#o(n), Object.assign(n, { headers: t, url: n.url instanceof URL ? n.url : new URL(n.url) });
     }
     #o(e) {
@@ -71475,11 +71475,11 @@ Content-Type: ${a}\r
     static #s;
     static #i;
     static async #a() {
-      return this.#s ||= (await Promise.resolve().then(() => zr(Nd()))).HttpsProxyAgent, this.#s;
+      return this.#s ||= (await Promise.resolve().then(() => Jr(Bd()))).HttpsProxyAgent, this.#s;
     }
     static async #u() {
       let e = typeof window < "u" && !!window;
-      return this.#i ||= e ? window.fetch : (await Promise.resolve().then(() => (kh(), Rh))).default, this.#i;
+      return this.#i ||= e ? window.fetch : (await Promise.resolve().then(() => (Rh(), Th))).default, this.#i;
     }
     static mergeHeaders(e, ...t) {
       e = e instanceof Headers ? e : new Headers(e);
@@ -71489,12 +71489,12 @@ Content-Type: ${a}\r
       return e;
     }
   };
-  Fn.Gaxios = Ks;
-  kn = Ks;
+  Fn.Gaxios = Vs;
+  kn = Vs;
 });
-var Ve = J((tt) => {
+var Ve = z((tt) => {
   "use strict";
-  var eb = tt && tt.__createBinding || (Object.create ? (function(r, e, t, n) {
+  var Z_ = tt && tt.__createBinding || (Object.create ? (function(r, e, t, n) {
     n === void 0 && (n = t);
     var s = Object.getOwnPropertyDescriptor(e, t);
     (!s || ("get" in s ? !e.__esModule : s.writable || s.configurable)) && (s = { enumerable: true, get: function() {
@@ -71502,32 +71502,32 @@ var Ve = J((tt) => {
     } }), Object.defineProperty(r, n, s);
   }) : (function(r, e, t, n) {
     n === void 0 && (n = t), r[n] = e[t];
-  })), tb = tt && tt.__exportStar || function(r, e) {
-    for (var t in r) t !== "default" && !Object.prototype.hasOwnProperty.call(e, t) && eb(e, r, t);
+  })), eb = tt && tt.__exportStar || function(r, e) {
+    for (var t in r) t !== "default" && !Object.prototype.hasOwnProperty.call(e, t) && Z_(e, r, t);
   };
   Object.defineProperty(tt, "__esModule", { value: true });
   tt.instance = tt.Gaxios = tt.GaxiosError = void 0;
-  tt.request = nb;
-  var xh = Ph();
+  tt.request = rb;
+  var Ph = Oh();
   Object.defineProperty(tt, "Gaxios", { enumerable: true, get: function() {
-    return xh.Gaxios;
+    return Ph.Gaxios;
   } });
-  var rb = Ka();
+  var tb = Va();
   Object.defineProperty(tt, "GaxiosError", { enumerable: true, get: function() {
-    return rb.GaxiosError;
+    return tb.GaxiosError;
   } });
-  tb(Qa(), tt);
-  tt.instance = new xh.Gaxios();
-  async function nb(r) {
+  eb(Xa(), tt);
+  tt.instance = new Ph.Gaxios();
+  async function rb(r) {
     return tt.instance.request(r);
   }
 });
-var Cu = J((Bh, Ys) => {
+var bu = z((xh, Ks) => {
   (function(r) {
     "use strict";
     var e, t = /^-?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i, n = Math.ceil, s = Math.floor, a = "[BigNumber Error] ", u = a + "Number primitive has more than 15 significant digits: ", l = 1e14, f = 14, h = 9007199254740991, d = [1, 10, 100, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10, 1e11, 1e12, 1e13], _ = 1e7, E = 1e9;
     function P(L) {
-      var U, H, K, W = G.prototype = { constructor: G, toString: null, valueOf: null }, we = new G(1), he = 20, fe = 4, ye = -7, re = 21, de = -1e7, Z = 1e7, ue = false, z = 1, oe = 0, se = { prefix: "", groupSize: 3, secondaryGroupSize: 0, groupSeparator: ",", decimalSeparator: ".", fractionGroupSize: 0, fractionGroupSeparator: "\xA0", suffix: "" }, Ne = "0123456789abcdefghijklmnopqrstuvwxyz", Le = true;
+      var U, H, K, W = G.prototype = { constructor: G, toString: null, valueOf: null }, we = new G(1), he = 20, fe = 4, ye = -7, re = 21, de = -1e7, Z = 1e7, ue = false, J = 1, oe = 0, se = { prefix: "", groupSize: 3, secondaryGroupSize: 0, groupSeparator: ",", decimalSeparator: ".", fractionGroupSize: 0, fractionGroupSeparator: "\xA0", suffix: "" }, Ie = "0123456789abcdefghijklmnopqrstuvwxyz", Le = true;
       function G(p, y) {
         var C, x, T, F, j, D, k, B, O = this;
         if (!(O instanceof G)) return new G(p, y);
@@ -71549,12 +71549,12 @@ var Cu = J((Bh, Ys) => {
           }
           (F = B.indexOf(".")) > -1 && (B = B.replace(".", "")), (j = B.search(/e/i)) > 0 ? (F < 0 && (F = j), F += +B.slice(j + 1), B = B.substring(0, j)) : F < 0 && (F = B.length);
         } else {
-          if (b(y, 2, Ne.length, "Base"), y == 10 && Le) return O = new G(p), xe(O, he + O.e + 1, fe);
+          if (b(y, 2, Ie.length, "Base"), y == 10 && Le) return O = new G(p), xe(O, he + O.e + 1, fe);
           if (B = String(p), D = typeof p == "number") {
             if (p * 0 != 0) return K(O, B, D, y);
             if (O.s = 1 / p < 0 ? (B = B.slice(1), -1) : 1, G.DEBUG && B.replace(/^0\.0*|\./, "").length > 15) throw Error(u + p);
           } else O.s = B.charCodeAt(0) === 45 ? (B = B.slice(1), -1) : 1;
-          for (C = Ne.slice(0, y), F = j = 0, k = B.length; j < k; j++) if (C.indexOf(x = B.charAt(j)) < 0) {
+          for (C = Ie.slice(0, y), F = j = 0, k = B.length; j < k; j++) if (C.indexOf(x = B.charAt(j)) < 0) {
             if (x == ".") {
               if (j > F) {
                 F = k;
@@ -71594,12 +71594,12 @@ var Cu = J((Bh, Ys) => {
           else throw ue = !C, Error(a + "crypto unavailable");
           else ue = C;
           else throw Error(a + y + " not true or false: " + C);
-          if (p.hasOwnProperty(y = "MODULO_MODE") && (C = p[y], b(C, 0, 9, y), z = C), p.hasOwnProperty(y = "POW_PRECISION") && (C = p[y], b(C, 0, E, y), oe = C), p.hasOwnProperty(y = "FORMAT")) if (C = p[y], typeof C == "object") se = C;
+          if (p.hasOwnProperty(y = "MODULO_MODE") && (C = p[y], b(C, 0, 9, y), J = C), p.hasOwnProperty(y = "POW_PRECISION") && (C = p[y], b(C, 0, E, y), oe = C), p.hasOwnProperty(y = "FORMAT")) if (C = p[y], typeof C == "object") se = C;
           else throw Error(a + y + " not an object: " + C);
-          if (p.hasOwnProperty(y = "ALPHABET")) if (C = p[y], typeof C == "string" && !/^.?$|[+\-.\s]|(.).*\1/.test(C)) Le = C.slice(0, 10) == "0123456789", Ne = C;
+          if (p.hasOwnProperty(y = "ALPHABET")) if (C = p[y], typeof C == "string" && !/^.?$|[+\-.\s]|(.).*\1/.test(C)) Le = C.slice(0, 10) == "0123456789", Ie = C;
           else throw Error(a + y + " invalid: " + C);
         } else throw Error(a + "Object expected: " + p);
-        return { DECIMAL_PLACES: he, ROUNDING_MODE: fe, EXPONENTIAL_AT: [ye, re], RANGE: [de, Z], CRYPTO: ue, MODULO_MODE: z, POW_PRECISION: oe, FORMAT: se, ALPHABET: Ne };
+        return { DECIMAL_PLACES: he, ROUNDING_MODE: fe, EXPONENTIAL_AT: [ye, re], RANGE: [de, Z], CRYPTO: ue, MODULO_MODE: J, POW_PRECISION: oe, FORMAT: se, ALPHABET: Ie };
       }, G.isBigNumber = function(p) {
         if (!p || p._isBigNumber !== true) return false;
         if (!G.DEBUG) return true;
@@ -71660,14 +71660,14 @@ var Cu = J((Bh, Ys) => {
         }
         return function(C, x, T, F, j) {
           var D, k, B, O, M, Y, Q, Ae, Fe = C.indexOf("."), Be = he, Ce = fe;
-          for (Fe >= 0 && (O = oe, oe = 0, C = C.replace(".", ""), Ae = new G(x), Y = Ae.pow(C.length - Fe), oe = O, Ae.c = y(I(A(Y.c), Y.e, "0"), 10, T, p), Ae.e = Ae.c.length), Q = y(C, x, T, j ? (D = Ne, p) : (D = p, Ne)), B = O = Q.length; Q[--O] == 0; Q.pop()) ;
+          for (Fe >= 0 && (O = oe, oe = 0, C = C.replace(".", ""), Ae = new G(x), Y = Ae.pow(C.length - Fe), oe = O, Ae.c = y(N(A(Y.c), Y.e, "0"), 10, T, p), Ae.e = Ae.c.length), Q = y(C, x, T, j ? (D = Ie, p) : (D = p, Ie)), B = O = Q.length; Q[--O] == 0; Q.pop()) ;
           if (!Q[0]) return D.charAt(0);
-          if (Fe < 0 ? --B : (Y.c = Q, Y.e = B, Y.s = F, Y = U(Y, Ae, Be, Ce, T), Q = Y.c, M = Y.r, B = Y.e), k = B + Be + 1, Fe = Q[k], O = T / 2, M = M || k < 0 || Q[k + 1] != null, M = Ce < 4 ? (Fe != null || M) && (Ce == 0 || Ce == (Y.s < 0 ? 3 : 2)) : Fe > O || Fe == O && (Ce == 4 || M || Ce == 6 && Q[k - 1] & 1 || Ce == (Y.s < 0 ? 8 : 7)), k < 1 || !Q[0]) C = M ? I(D.charAt(1), -Be, D.charAt(0)) : D.charAt(0);
+          if (Fe < 0 ? --B : (Y.c = Q, Y.e = B, Y.s = F, Y = U(Y, Ae, Be, Ce, T), Q = Y.c, M = Y.r, B = Y.e), k = B + Be + 1, Fe = Q[k], O = T / 2, M = M || k < 0 || Q[k + 1] != null, M = Ce < 4 ? (Fe != null || M) && (Ce == 0 || Ce == (Y.s < 0 ? 3 : 2)) : Fe > O || Fe == O && (Ce == 4 || M || Ce == 6 && Q[k - 1] & 1 || Ce == (Y.s < 0 ? 8 : 7)), k < 1 || !Q[0]) C = M ? N(D.charAt(1), -Be, D.charAt(0)) : D.charAt(0);
           else {
             if (Q.length = k, M) for (--T; ++Q[--k] > T; ) Q[k] = 0, k || (++B, Q = [1].concat(Q));
             for (O = Q.length; !Q[--O]; ) ;
             for (Fe = 0, C = ""; Fe <= O; C += D.charAt(Q[Fe++])) ;
-            C = I(C, B, D.charAt(0));
+            C = N(C, B, D.charAt(0));
           }
           return C;
         };
@@ -71718,11 +71718,11 @@ var Cu = J((Bh, Ys) => {
       function pe(p, y, C, x) {
         var T, F, j, D, k;
         if (C == null ? C = fe : b(C, 0, 8), !p.c) return p.toString();
-        if (T = p.c[0], j = p.e, y == null) k = A(p.c), k = x == 1 || x == 2 && (j <= ye || j >= re) ? S(k, j) : I(k, j, "0");
+        if (T = p.c[0], j = p.e, y == null) k = A(p.c), k = x == 1 || x == 2 && (j <= ye || j >= re) ? S(k, j) : N(k, j, "0");
         else if (p = xe(new G(p), y, C), F = p.e, k = A(p.c), D = k.length, x == 1 || x == 2 && (y <= F || F <= ye)) {
           for (; D < y; k += "0", D++) ;
           k = S(k, F);
-        } else if (y -= j + (x === 2 && F > j), k = I(k, F, "0"), F + 1 > D) {
+        } else if (y -= j + (x === 2 && F > j), k = N(k, F, "0"), F + 1 > D) {
           if (--y > 0) for (k += "."; y--; k += "0") ;
         } else if (y += F - D, y > 0) for (F + 1 == D && (k += "."); y--; k += "0") ;
         return p.s < 0 && T ? "-" + k : k;
@@ -71781,9 +71781,9 @@ var Cu = J((Bh, Ys) => {
         }
         return p;
       }
-      function Ie(p) {
+      function Ne(p) {
         var y, C = p.e;
-        return C === null ? p.toString() : (y = A(p.c), y = C <= ye || C >= re ? S(y, C) : I(y, C, "0"), p.s < 0 ? "-" + y : y);
+        return C === null ? p.toString() : (y = A(p.c), y = C <= ye || C >= re ? S(y, C) : N(y, C, "0"), p.s < 0 ? "-" + y : y);
       }
       return W.absoluteValue = W.abs = function() {
         var p = new G(this);
@@ -71802,8 +71802,8 @@ var Cu = J((Bh, Ys) => {
         return U(this, new G(p, y), 0, 1);
       }, W.exponentiatedBy = W.pow = function(p, y) {
         var C, x, T, F, j, D, k, B, O, M = this;
-        if (p = new G(p), p.c && !p.isInteger()) throw Error(a + "Exponent not an integer: " + Ie(p));
-        if (y != null && (y = new G(y)), D = p.e > 14, !M.c || !M.c[0] || M.c[0] == 1 && !M.e && M.c.length == 1 || !p.c || !p.c[0]) return O = new G(Math.pow(+Ie(M), D ? p.s * (2 - R(p)) : +Ie(p))), y ? O.mod(y) : O;
+        if (p = new G(p), p.c && !p.isInteger()) throw Error(a + "Exponent not an integer: " + Ne(p));
+        if (y != null && (y = new G(y)), D = p.e > 14, !M.c || !M.c[0] || M.c[0] == 1 && !M.e && M.c.length == 1 || !p.c || !p.c[0]) return O = new G(Math.pow(+Ne(M), D ? p.s * (2 - R(p)) : +Ne(p))), y ? O.mod(y) : O;
         if (k = p.s < 0, y) {
           if (y.c ? !y.c[0] : !y.s) return new G(NaN);
           x = !k && M.isInteger() && y.isInteger(), x && (M = M.mod(y));
@@ -71811,7 +71811,7 @@ var Cu = J((Bh, Ys) => {
           if (p.e > 9 && (M.e > 0 || M.e < -1 || (M.e == 0 ? M.c[0] > 1 || D && M.c[1] >= 24e7 : M.c[0] < 8e13 || D && M.c[0] <= 9999975e7))) return F = M.s < 0 && R(p) ? -0 : 0, M.e > -1 && (F = 1 / F), new G(k ? 1 / F : F);
           oe && (F = n(oe / f + 2));
         }
-        for (D ? (C = new G(0.5), k && (p.s = 1), B = R(p)) : (T = Math.abs(+Ie(p)), B = T % 2), O = new G(we); ; ) {
+        for (D ? (C = new G(0.5), k && (p.s = 1), B = R(p)) : (T = Math.abs(+Ne(p)), B = T % 2), O = new G(we); ; ) {
           if (B) {
             if (O = O.times(M), !O.c) break;
             F ? O.c.length > F && (O.c.length = F) : x && (O = O.mod(y));
@@ -71821,7 +71821,7 @@ var Cu = J((Bh, Ys) => {
             B = T % 2;
           } else if (p = p.times(C), xe(p, p.e + 1, 1), p.e > 14) B = R(p);
           else {
-            if (T = +Ie(p), T === 0) break;
+            if (T = +Ne(p), T === 0) break;
             B = T % 2;
           }
           M = M.times(M), F ? M.c && M.c.length > F && (M.c.length = F) : x && (M = M.mod(y));
@@ -71880,7 +71880,7 @@ var Cu = J((Bh, Ys) => {
         return O[0] ? er(p, O, B) : (p.s = fe == 3 ? -1 : 1, p.c = [p.e = 0], p);
       }, W.modulo = W.mod = function(p, y) {
         var C, x, T = this;
-        return p = new G(p, y), !T.c || !p.s || p.c && !p.c[0] ? new G(NaN) : !p.c || T.c && !T.c[0] ? new G(T) : (z == 9 ? (x = p.s, p.s = 1, C = U(T, p, 0, 3), p.s = x, C.s *= x) : C = U(T, p, 0, z), p = T.minus(C.times(p)), !p.c[0] && z == 1 && (p.s = T.s), p);
+        return p = new G(p, y), !T.c || !p.s || p.c && !p.c[0] ? new G(NaN) : !p.c || T.c && !T.c[0] ? new G(T) : (J == 9 ? (x = p.s, p.s = 1, C = U(T, p, 0, 3), p.s = x, C.s *= x) : C = U(T, p, 0, J), p = T.minus(C.times(p)), !p.c[0] && J == 1 && (p.s = T.s), p);
       }, W.multipliedBy = W.times = function(p, y) {
         var C, x, T, F, j, D, k, B, O, M, Y, Q, Ae, Fe, Be, Ce = this, De = Ce.c, Ue = (p = new G(p, y)).c;
         if (!De || !Ue || !De[0] || !Ue[0]) return !Ce.s || !p.s || De && !De[0] && !Ue || Ue && !Ue[0] && !De ? p.c = p.e = p.s = null : (p.s *= Ce.s, !De || !Ue ? p.c = p.e = null : (p.c = [0], p.e = 0)), p;
@@ -71922,7 +71922,7 @@ var Cu = J((Bh, Ys) => {
       }, W.squareRoot = W.sqrt = function() {
         var p, y, C, x, T, F = this, j = F.c, D = F.s, k = F.e, B = he + 4, O = new G("0.5");
         if (D !== 1 || !j || !j[0]) return new G(!D || D < 0 && (!j || j[0]) ? NaN : j ? F : 1 / 0);
-        if (D = Math.sqrt(+Ie(F)), D == 0 || D == 1 / 0 ? (y = A(j), (y.length + k) % 2 == 0 && (y += "0"), D = Math.sqrt(+y), k = v((k + 1) / 2) - (k < 0 || k % 2), D == 1 / 0 ? y = "5e" + k : (y = D.toExponential(), y = y.slice(0, y.indexOf("e") + 1) + k), C = new G(y)) : C = new G(D + ""), C.c[0]) {
+        if (D = Math.sqrt(+Ne(F)), D == 0 || D == 1 / 0 ? (y = A(j), (y.length + k) % 2 == 0 && (y += "0"), D = Math.sqrt(+y), k = v((k + 1) / 2) - (k < 0 || k % 2), D == 1 / 0 ? y = "5e" + k : (y = D.toExponential(), y = y.slice(0, y.indexOf("e") + 1) + k), C = new G(y)) : C = new G(D + ""), C.c[0]) {
           for (k = C.e, D = k + B, D < 3 && (D = 0); ; ) if (T = C, C = O.times(T.plus(U(F, T, B, 1))), A(T.c).slice(0, D) === (y = A(C.c)).slice(0, D)) if (C.e < k && --D, y = y.slice(D - 3, D + 1), y == "9999" || !x && y == "4999") {
             if (!x && (xe(T, T.e + he + 2, 0), T.times(T).eq(F))) {
               C = T;
@@ -71954,19 +71954,19 @@ var Cu = J((Bh, Ys) => {
         return (C.prefix || "") + x + (C.suffix || "");
       }, W.toFraction = function(p) {
         var y, C, x, T, F, j, D, k, B, O, M, Y, Q = this, Ae = Q.c;
-        if (p != null && (D = new G(p), !D.isInteger() && (D.c || D.s !== 1) || D.lt(we))) throw Error(a + "Argument " + (D.isInteger() ? "out of range: " : "not an integer: ") + Ie(D));
+        if (p != null && (D = new G(p), !D.isInteger() && (D.c || D.s !== 1) || D.lt(we))) throw Error(a + "Argument " + (D.isInteger() ? "out of range: " : "not an integer: ") + Ne(D));
         if (!Ae) return new G(Q);
         for (y = new G(we), B = C = new G(we), x = k = new G(we), Y = A(Ae), F = y.e = Y.length - Q.e - 1, y.c[0] = d[(j = F % f) < 0 ? f + j : j], p = !p || D.comparedTo(y) > 0 ? F > 0 ? y : B : D, j = Z, Z = 1 / 0, D = new G(Y), k.c[0] = 0; O = U(D, y, 0, 1), T = C.plus(O.times(x)), T.comparedTo(p) != 1; ) C = x, x = T, B = k.plus(O.times(T = B)), k = T, y = D.minus(O.times(T = y)), D = T;
         return T = U(p.minus(C), x, 0, 1), k = k.plus(T.times(B)), C = C.plus(T.times(x)), k.s = B.s = Q.s, F = F * 2, M = U(B, x, F, fe).minus(Q).abs().comparedTo(U(k, C, F, fe).minus(Q).abs()) < 1 ? [B, x] : [k, C], Z = j, M;
       }, W.toNumber = function() {
-        return +Ie(this);
+        return +Ne(this);
       }, W.toPrecision = function(p, y) {
         return p != null && b(p, 1, E), pe(this, p, y, 2);
       }, W.toString = function(p) {
         var y, C = this, x = C.s, T = C.e;
-        return T === null ? x ? (y = "Infinity", x < 0 && (y = "-" + y)) : y = "NaN" : (p == null ? y = T <= ye || T >= re ? S(A(C.c), T) : I(A(C.c), T, "0") : p === 10 && Le ? (C = xe(new G(C), he + T + 1, fe), y = I(A(C.c), C.e, "0")) : (b(p, 2, Ne.length, "Base"), y = H(I(A(C.c), T, "0"), 10, p, x, true)), x < 0 && C.c[0] && (y = "-" + y)), y;
+        return T === null ? x ? (y = "Infinity", x < 0 && (y = "-" + y)) : y = "NaN" : (p == null ? y = T <= ye || T >= re ? S(A(C.c), T) : N(A(C.c), T, "0") : p === 10 && Le ? (C = xe(new G(C), he + T + 1, fe), y = N(A(C.c), C.e, "0")) : (b(p, 2, Ie.length, "Base"), y = H(N(A(C.c), T, "0"), 10, p, x, true)), x < 0 && C.c[0] && (y = "-" + y)), y;
       }, W.valueOf = W.toJSON = function() {
-        return Ie(this);
+        return Ne(this);
       }, W._isBigNumber = true, L != null && G.set(L), G;
     }
     function v(L) {
@@ -72001,7 +72001,7 @@ var Cu = J((Bh, Ys) => {
     function S(L, U) {
       return (L.length > 1 ? L.charAt(0) + "." + L.slice(1) : L) + (U < 0 ? "e" : "e+") + U;
     }
-    function I(L, U, H) {
+    function N(L, U, H) {
       var K, W;
       if (U < 0) {
         for (W = H + "."; ++U; W += H) ;
@@ -72014,11 +72014,11 @@ var Cu = J((Bh, Ys) => {
     }
     e = P(), e.default = e.BigNumber = e, typeof define == "function" && define.amd ? define(function() {
       return e;
-    }) : typeof Ys < "u" && Ys.exports ? Ys.exports = e : (r || (r = typeof self < "u" && self ? self : window), r.BigNumber = e);
-  })(Bh);
+    }) : typeof Ks < "u" && Ks.exports ? Ks.exports = e : (r || (r = typeof self < "u" && self ? self : window), r.BigNumber = e);
+  })(xh);
 });
-var Lh = J((kS, jh) => {
-  var Nh = Cu(), Ih = jh.exports;
+var jh = z((RS, Nh) => {
+  var Bh = bu(), Ih = Nh.exports;
   (function() {
     "use strict";
     function r(h) {
@@ -72032,7 +72032,7 @@ var Lh = J((kS, jh) => {
       }) + '"' : '"' + h + '"';
     }
     function f(h, d) {
-      var _, E, P, v, A = n, g, b = d[h], R = b != null && (b instanceof Nh || Nh.isBigNumber(b));
+      var _, E, P, v, A = n, g, b = d[h], R = b != null && (b instanceof Bh || Bh.isBigNumber(b));
       switch (b && typeof b == "object" && typeof b.toJSON == "function" && (b = b.toJSON(h)), typeof u == "function" && (b = u.call(d, h, b)), typeof b) {
         case "string":
           return R ? b : l(b);
@@ -72053,8 +72053,8 @@ var Lh = J((kS, jh) => {
           }
           if (u && typeof u == "object") for (v = u.length, _ = 0; _ < v; _ += 1) typeof u[_] == "string" && (E = u[_], P = f(E, b), P && g.push(l(E) + (n ? ": " : ":") + P));
           else Object.keys(b).forEach(function(S) {
-            var I = f(S, b);
-            I && g.push(l(S) + (n ? ": " : ":") + I);
+            var N = f(S, b);
+            N && g.push(l(S) + (n ? ": " : ":") + N);
           });
           return P = g.length === 0 ? "{}" : n ? `{
 ` + n + g.join(`,
@@ -72071,8 +72071,8 @@ var Lh = J((kS, jh) => {
     });
   })();
 });
-var qh = J((FS, Uh) => {
-  var Xs = null, ob = /(?:_|\\u005[Ff])(?:_|\\u005[Ff])(?:p|\\u0070)(?:r|\\u0072)(?:o|\\u006[Ff])(?:t|\\u0074)(?:o|\\u006[Ff])(?:_|\\u005[Ff])(?:_|\\u005[Ff])/, sb = /(?:c|\\u0063)(?:o|\\u006[Ff])(?:n|\\u006[Ee])(?:s|\\u0073)(?:t|\\u0074)(?:r|\\u0072)(?:u|\\u0075)(?:c|\\u0063)(?:t|\\u0074)(?:o|\\u006[Ff])(?:r|\\u0072)/, ib = function(r) {
+var Uh = z((kS, Lh) => {
+  var Ys = null, nb = /(?:_|\\u005[Ff])(?:_|\\u005[Ff])(?:p|\\u0070)(?:r|\\u0072)(?:o|\\u006[Ff])(?:t|\\u0074)(?:o|\\u006[Ff])(?:_|\\u005[Ff])(?:_|\\u005[Ff])/, ob = /(?:c|\\u0063)(?:o|\\u006[Ff])(?:n|\\u006[Ee])(?:s|\\u0073)(?:t|\\u0074)(?:r|\\u0072)(?:u|\\u0075)(?:c|\\u0063)(?:t|\\u0074)(?:o|\\u006[Ff])(?:r|\\u0072)/, sb = function(r) {
     "use strict";
     var e = { strict: false, storeAsString: false, alwaysParseAsBig: false, useNativeBigInt: false, protoAction: "error", constructorAction: "error" };
     if (r != null) {
@@ -72092,7 +72092,7 @@ var qh = J((FS, Uh) => {
       if (n === ".") for (g += "."; l() && n >= "0" && n <= "9"; ) g += n;
       if (n === "e" || n === "E") for (g += n, l(), (n === "-" || n === "+") && (g += n, l()); n >= "0" && n <= "9"; ) g += n, l();
       if (A = +g, !isFinite(A)) u("Bad number");
-      else return Xs == null && (Xs = Cu()), g.length > 15 ? e.storeAsString ? g : e.useNativeBigInt ? BigInt(g) : new Xs(g) : e.alwaysParseAsBig ? e.useNativeBigInt ? BigInt(A) : new Xs(A) : A;
+      else return Ys == null && (Ys = bu()), g.length > 15 ? e.storeAsString ? g : e.useNativeBigInt ? BigInt(g) : new Ys(g) : e.alwaysParseAsBig ? e.useNativeBigInt ? BigInt(A) : new Ys(A) : A;
     }, h = function() {
       var A, g, b = "", R;
       if (n === '"') for (var S = t; l(); ) {
@@ -72134,7 +72134,7 @@ var qh = J((FS, Uh) => {
       if (n === "{") {
         if (l("{"), d(), n === "}") return l("}"), g;
         for (; n; ) {
-          if (A = h(), d(), l(":"), e.strict === true && Object.hasOwnProperty.call(g, A) && u('Duplicate key "' + A + '"'), ob.test(A) === true ? e.protoAction === "error" ? u("Object contains forbidden prototype property") : e.protoAction === "ignore" ? E() : g[A] = E() : sb.test(A) === true ? e.constructorAction === "error" ? u("Object contains forbidden constructor property") : e.constructorAction === "ignore" ? E() : g[A] = E() : g[A] = E(), d(), n === "}") return l("}"), g;
+          if (A = h(), d(), l(":"), e.strict === true && Object.hasOwnProperty.call(g, A) && u('Duplicate key "' + A + '"'), nb.test(A) === true ? e.protoAction === "error" ? u("Object contains forbidden prototype property") : e.protoAction === "ignore" ? E() : g[A] = E() : ob.test(A) === true ? e.constructorAction === "error" ? u("Object contains forbidden constructor property") : e.constructorAction === "ignore" ? E() : g[A] = E() : g[A] = E(), d(), n === "}") return l("}"), g;
           l(","), d();
         }
       }
@@ -72155,67 +72155,67 @@ var qh = J((FS, Uh) => {
       }
     }, function(A, g) {
       var b;
-      return a = A + "", t = 0, n = " ", b = E(), d(), n && u("Syntax error"), typeof g == "function" ? (function R(S, I) {
-        var L, U, H = S[I];
+      return a = A + "", t = 0, n = " ", b = E(), d(), n && u("Syntax error"), typeof g == "function" ? (function R(S, N) {
+        var L, U, H = S[N];
         return H && typeof H == "object" && Object.keys(H).forEach(function(K) {
           U = R(H, K), U !== void 0 ? H[K] = U : delete H[K];
-        }), g.call(S, I, H);
+        }), g.call(S, N, H);
       })({ "": b }, "") : b;
     };
   };
-  Uh.exports = ib;
+  Lh.exports = sb;
 });
-var Hh = J((OS, Qs) => {
-  var Mh = Lh().stringify, $h = qh();
-  Qs.exports = function(r) {
-    return { parse: $h(r), stringify: Mh };
+var $h = z((FS, Xs) => {
+  var qh = jh().stringify, Mh = Uh();
+  Xs.exports = function(r) {
+    return { parse: Mh(r), stringify: qh };
   };
-  Qs.exports.parse = $h();
-  Qs.exports.stringify = Mh;
+  Xs.exports.parse = Mh();
+  Xs.exports.stringify = qh;
 });
-var Eu = J((It) => {
+var Cu = z((Nt) => {
   "use strict";
-  Object.defineProperty(It, "__esModule", { value: true });
-  It.GCE_LINUX_BIOS_PATHS = void 0;
-  It.isGoogleCloudServerless = Jh;
-  It.isGoogleComputeEngineLinux = zh;
-  It.isGoogleComputeEngineMACAddress = Vh;
-  It.isGoogleComputeEngine = Kh;
-  It.detectGCPResidency = ub;
-  var Gh = X("fs"), Wh = X("os");
-  It.GCE_LINUX_BIOS_PATHS = { BIOS_DATE: "/sys/class/dmi/id/bios_date", BIOS_VENDOR: "/sys/class/dmi/id/bios_vendor" };
-  var ab = /^42:01/;
-  function Jh() {
+  Object.defineProperty(Nt, "__esModule", { value: true });
+  Nt.GCE_LINUX_BIOS_PATHS = void 0;
+  Nt.isGoogleCloudServerless = Wh;
+  Nt.isGoogleComputeEngineLinux = zh;
+  Nt.isGoogleComputeEngineMACAddress = Jh;
+  Nt.isGoogleComputeEngine = Vh;
+  Nt.detectGCPResidency = ab;
+  var Hh = X("fs"), Gh = X("os");
+  Nt.GCE_LINUX_BIOS_PATHS = { BIOS_DATE: "/sys/class/dmi/id/bios_date", BIOS_VENDOR: "/sys/class/dmi/id/bios_vendor" };
+  var ib = /^42:01/;
+  function Wh() {
     return !!(process.env.CLOUD_RUN_JOB || process.env.FUNCTION_NAME || process.env.K_SERVICE);
   }
   function zh() {
-    if ((0, Wh.platform)() !== "linux") return false;
+    if ((0, Gh.platform)() !== "linux") return false;
     try {
-      (0, Gh.statSync)(It.GCE_LINUX_BIOS_PATHS.BIOS_DATE);
-      let r = (0, Gh.readFileSync)(It.GCE_LINUX_BIOS_PATHS.BIOS_VENDOR, "utf8");
+      (0, Hh.statSync)(Nt.GCE_LINUX_BIOS_PATHS.BIOS_DATE);
+      let r = (0, Hh.readFileSync)(Nt.GCE_LINUX_BIOS_PATHS.BIOS_VENDOR, "utf8");
       return /Google/.test(r);
     } catch {
       return false;
     }
   }
-  function Vh() {
-    let r = (0, Wh.networkInterfaces)();
+  function Jh() {
+    let r = (0, Gh.networkInterfaces)();
     for (let e of Object.values(r)) if (e) {
-      for (let { mac: t } of e) if (ab.test(t)) return true;
+      for (let { mac: t } of e) if (ib.test(t)) return true;
     }
     return false;
   }
-  function Kh() {
-    return zh() || Vh();
+  function Vh() {
+    return zh() || Jh();
   }
-  function ub() {
-    return Jh() || Kh();
+  function ab() {
+    return Wh() || Vh();
   }
 });
-var Yh = J((Zs) => {
+var Kh = z((Qs) => {
   "use strict";
-  Object.defineProperty(Zs, "__esModule", { value: true });
-  Zs.Colours = void 0;
+  Object.defineProperty(Qs, "__esModule", { value: true });
+  Qs.Colours = void 0;
   var Xe = class r {
     static isEnabled(e) {
       return e && e.isTTY && (typeof e.getColorDepth == "function" ? e.getColorDepth() > 2 : true);
@@ -72224,7 +72224,7 @@ var Yh = J((Zs) => {
       r.enabled = r.isEnabled(process == null ? void 0 : process.stderr), this.enabled ? (r.reset = "\x1B[0m", r.bright = "\x1B[1m", r.dim = "\x1B[2m", r.red = "\x1B[31m", r.green = "\x1B[32m", r.yellow = "\x1B[33m", r.blue = "\x1B[34m", r.magenta = "\x1B[35m", r.cyan = "\x1B[36m", r.white = "\x1B[37m", r.grey = "\x1B[90m") : (r.reset = "", r.bright = "", r.dim = "", r.red = "", r.green = "", r.yellow = "", r.blue = "", r.magenta = "", r.cyan = "", r.white = "", r.grey = "");
     }
   };
-  Zs.Colours = Xe;
+  Qs.Colours = Xe;
   Xe.enabled = false;
   Xe.reset = "";
   Xe.bright = "";
@@ -72239,9 +72239,9 @@ var Yh = J((Zs) => {
   Xe.grey = "";
   Xe.refresh();
 });
-var ep = J((ve) => {
+var Zh = z((ve) => {
   "use strict";
-  var cb = ve && ve.__createBinding || (Object.create ? (function(r, e, t, n) {
+  var ub = ve && ve.__createBinding || (Object.create ? (function(r, e, t, n) {
     n === void 0 && (n = t);
     var s = Object.getOwnPropertyDescriptor(e, t);
     (!s || ("get" in s ? !e.__esModule : s.writable || s.configurable)) && (s = { enumerable: true, get: function() {
@@ -72249,11 +72249,11 @@ var ep = J((ve) => {
     } }), Object.defineProperty(r, n, s);
   }) : (function(r, e, t, n) {
     n === void 0 && (n = t), r[n] = e[t];
-  })), lb = ve && ve.__setModuleDefault || (Object.create ? (function(r, e) {
+  })), cb = ve && ve.__setModuleDefault || (Object.create ? (function(r, e) {
     Object.defineProperty(r, "default", { enumerable: true, value: e });
   }) : function(r, e) {
     r.default = e;
-  }), Xh = ve && ve.__importStar || /* @__PURE__ */ (function() {
+  }), Yh = ve && ve.__importStar || /* @__PURE__ */ (function() {
     var r = function(e) {
       return r = Object.getOwnPropertyNames || function(t) {
         var n = [];
@@ -72264,24 +72264,24 @@ var ep = J((ve) => {
     return function(e) {
       if (e && e.__esModule) return e;
       var t = {};
-      if (e != null) for (var n = r(e), s = 0; s < n.length; s++) n[s] !== "default" && cb(t, e, n[s]);
-      return lb(t, e), t;
+      if (e != null) for (var n = r(e), s = 0; s < n.length; s++) n[s] !== "default" && ub(t, e, n[s]);
+      return cb(t, e), t;
     };
   })();
   Object.defineProperty(ve, "__esModule", { value: true });
   ve.env = ve.DebugLogBackendBase = ve.placeholder = ve.AdhocDebugLogger = ve.LogSeverity = void 0;
-  ve.getNodeBackend = wu;
-  ve.getDebugBackend = db;
-  ve.getStructuredBackend = hb;
-  ve.setBackend = pb;
-  ve.log = Zh;
-  var fb = X("events"), go = Xh(X("process")), Qh = Xh(X("util")), dt = Yh(), jt;
+  ve.getNodeBackend = Au;
+  ve.getDebugBackend = fb;
+  ve.getStructuredBackend = db;
+  ve.setBackend = hb;
+  ve.log = Qh;
+  var lb = X("events"), go = Yh(X("process")), Xh = Yh(X("util")), dt = Kh(), jt;
   (function(r) {
     r.DEFAULT = "DEFAULT", r.DEBUG = "DEBUG", r.INFO = "INFO", r.WARNING = "WARNING", r.ERROR = "ERROR";
   })(jt || (ve.LogSeverity = jt = {}));
-  var yo = class extends fb.EventEmitter {
+  var yo = class extends lb.EventEmitter {
     constructor(e, t) {
-      super(), this.namespace = e, this.upstream = t, this.func = Object.assign(this.invoke.bind(this), { instance: this, on: (n, s) => this.on(n, s) }), this.func.debug = (...n) => this.invokeSeverity(jt.DEBUG, ...n), this.func.info = (...n) => this.invokeSeverity(jt.INFO, ...n), this.func.warn = (...n) => this.invokeSeverity(jt.WARNING, ...n), this.func.error = (...n) => this.invokeSeverity(jt.ERROR, ...n), this.func.sublog = (n) => Zh(n, this.func);
+      super(), this.namespace = e, this.upstream = t, this.func = Object.assign(this.invoke.bind(this), { instance: this, on: (n, s) => this.on(n, s) }), this.func.debug = (...n) => this.invokeSeverity(jt.DEBUG, ...n), this.func.info = (...n) => this.invokeSeverity(jt.INFO, ...n), this.func.warn = (...n) => this.invokeSeverity(jt.WARNING, ...n), this.func.error = (...n) => this.invokeSeverity(jt.ERROR, ...n), this.func.sublog = (n) => Qh(n, this.func);
     }
     invoke(e, ...t) {
       if (this.upstream) try {
@@ -72318,7 +72318,7 @@ var ep = J((ve) => {
     }
   };
   ve.DebugLogBackendBase = On;
-  var Au = class extends On {
+  var Eu = class extends On {
     constructor() {
       super(...arguments), this.enabledRegexp = /.*/g;
     }
@@ -72343,7 +72343,7 @@ var ep = J((ve) => {
             l = (s = t.severity) !== null && s !== void 0 ? s : jt.DEFAULT;
             break;
         }
-        let f = Qh.formatWithOptions({ colors: dt.Colours.enabled }, ...n), h = Object.assign({}, t);
+        let f = Xh.formatWithOptions({ colors: dt.Colours.enabled }, ...n), h = Object.assign({}, t);
         delete h.severity;
         let d = Object.getOwnPropertyNames(h).length ? JSON.stringify(h) : "", _ = d ? `${dt.Colours.grey}${d}${dt.Colours.reset}` : "";
         console.error("%s [%s|%s] %s%s", u, a, l, f, d ? ` ${_}` : "");
@@ -72355,10 +72355,10 @@ var ep = J((ve) => {
       this.enabledRegexp = new RegExp(`^${t}$`, "i");
     }
   };
-  function wu() {
-    return new Au();
+  function Au() {
+    return new Eu();
   }
-  var Du = class extends On {
+  var wu = class extends On {
     constructor(e) {
       super(), this.debugPkg = e;
     }
@@ -72374,10 +72374,10 @@ var ep = J((ve) => {
       go.env.NODE_DEBUG = `${t}${t ? "," : ""}${this.filters.join(",")}`;
     }
   };
-  function db(r) {
-    return new Du(r);
+  function fb(r) {
+    return new wu(r);
   }
-  var Su = class extends On {
+  var Du = class extends On {
     constructor(e) {
       var t;
       super(), this.upstream = (t = e) !== null && t !== void 0 ? t : void 0;
@@ -72387,7 +72387,7 @@ var ep = J((ve) => {
       let n = (t = this.upstream) === null || t === void 0 ? void 0 : t.makeLogger(e);
       return (s, ...a) => {
         var u;
-        let l = (u = s.severity) !== null && u !== void 0 ? u : jt.INFO, f = Object.assign({ severity: l, message: Qh.format(...a) }, s), h = JSON.stringify(f);
+        let l = (u = s.severity) !== null && u !== void 0 ? u : jt.INFO, f = Object.assign({ severity: l, message: Xh.format(...a) }, s), h = JSON.stringify(f);
         n ? n(s, h) : console.log("%s", h);
       };
     }
@@ -72396,37 +72396,37 @@ var ep = J((ve) => {
       (e = this.upstream) === null || e === void 0 || e.setFilters();
     }
   };
-  function hb(r) {
-    return new Su(r);
+  function db(r) {
+    return new Du(r);
   }
   ve.env = { nodeEnables: "GOOGLE_SDK_NODE_LOGGING" };
-  var vu = /* @__PURE__ */ new Map(), ht;
-  function pb(r) {
-    ht = r, vu.clear();
+  var Su = /* @__PURE__ */ new Map(), ht;
+  function hb(r) {
+    ht = r, Su.clear();
   }
-  function Zh(r, e) {
+  function Qh(r, e) {
     if (!ht && !go.env[ve.env.nodeEnables] || !r) return ve.placeholder;
     e && (r = `${e.instance.namespace}:${r}`);
-    let t = vu.get(r);
+    let t = Su.get(r);
     if (t) return t.func;
     if (ht === null) return ve.placeholder;
-    ht === void 0 && (ht = wu());
+    ht === void 0 && (ht = Au());
     let n = (() => {
       let s;
       return new yo(r, (u, ...l) => {
         if (s !== ht) {
           if (ht === null) return;
-          ht === void 0 && (ht = wu()), s = ht;
+          ht === void 0 && (ht = Au()), s = ht;
         }
         ht?.log(r, u, ...l);
       });
     })();
-    return vu.set(r, n), n.func;
+    return Su.set(r, n), n.func;
   }
 });
-var Tu = J((en) => {
+var vu = z((en) => {
   "use strict";
-  var mb = en && en.__createBinding || (Object.create ? (function(r, e, t, n) {
+  var pb = en && en.__createBinding || (Object.create ? (function(r, e, t, n) {
     n === void 0 && (n = t);
     var s = Object.getOwnPropertyDescriptor(e, t);
     (!s || ("get" in s ? !e.__esModule : s.writable || s.configurable)) && (s = { enumerable: true, get: function() {
@@ -72434,15 +72434,15 @@ var Tu = J((en) => {
     } }), Object.defineProperty(r, n, s);
   }) : (function(r, e, t, n) {
     n === void 0 && (n = t), r[n] = e[t];
-  })), gb = en && en.__exportStar || function(r, e) {
-    for (var t in r) t !== "default" && !Object.prototype.hasOwnProperty.call(e, t) && mb(e, r, t);
+  })), mb = en && en.__exportStar || function(r, e) {
+    for (var t in r) t !== "default" && !Object.prototype.hasOwnProperty.call(e, t) && pb(e, r, t);
   };
   Object.defineProperty(en, "__esModule", { value: true });
-  gb(ep(), en);
+  mb(Zh(), en);
 });
-var bo = J((ie) => {
+var bo = z((ie) => {
   "use strict";
-  var rp = ie && ie.__createBinding || (Object.create ? (function(r, e, t, n) {
+  var tp = ie && ie.__createBinding || (Object.create ? (function(r, e, t, n) {
     n === void 0 && (n = t);
     var s = Object.getOwnPropertyDescriptor(e, t);
     (!s || ("get" in s ? !e.__esModule : s.writable || s.configurable)) && (s = { enumerable: true, get: function() {
@@ -72450,11 +72450,11 @@ var bo = J((ie) => {
     } }), Object.defineProperty(r, n, s);
   }) : (function(r, e, t, n) {
     n === void 0 && (n = t), r[n] = e[t];
-  })), yb = ie && ie.__setModuleDefault || (Object.create ? (function(r, e) {
+  })), gb = ie && ie.__setModuleDefault || (Object.create ? (function(r, e) {
     Object.defineProperty(r, "default", { enumerable: true, value: e });
   }) : function(r, e) {
     r.default = e;
-  }), _b = ie && ie.__importStar || /* @__PURE__ */ (function() {
+  }), yb = ie && ie.__importStar || /* @__PURE__ */ (function() {
     var r = function(e) {
       return r = Object.getOwnPropertyNames || function(t) {
         var n = [];
@@ -72465,36 +72465,36 @@ var bo = J((ie) => {
     return function(e) {
       if (e && e.__esModule) return e;
       var t = {};
-      if (e != null) for (var n = r(e), s = 0; s < n.length; s++) n[s] !== "default" && rp(t, e, n[s]);
-      return yb(t, e), t;
+      if (e != null) for (var n = r(e), s = 0; s < n.length; s++) n[s] !== "default" && tp(t, e, n[s]);
+      return gb(t, e), t;
     };
-  })(), bb = ie && ie.__exportStar || function(r, e) {
-    for (var t in r) t !== "default" && !Object.prototype.hasOwnProperty.call(e, t) && rp(e, r, t);
+  })(), _b = ie && ie.__exportStar || function(r, e) {
+    for (var t in r) t !== "default" && !Object.prototype.hasOwnProperty.call(e, t) && tp(e, r, t);
   };
   Object.defineProperty(ie, "__esModule", { value: true });
   ie.gcpResidencyCache = ie.METADATA_SERVER_DETECTION = ie.HEADERS = ie.HEADER_VALUE = ie.HEADER_NAME = ie.SECONDARY_HOST_ADDRESS = ie.HOST_ADDRESS = ie.BASE_PATH = void 0;
-  ie.instance = Sb;
-  ie.project = vb;
-  ie.universe = Tb;
-  ie.bulk = Rb;
-  ie.isAvailable = Fb;
-  ie.resetIsAvailableCache = Ob;
-  ie.getGCPResidency = Fu;
-  ie.setGCPResidency = np;
-  ie.requestTimeout = op;
-  var Ru = Ve(), Cb = Hh(), Eb = Eu(), Ab = _b(Tu());
+  ie.instance = Db;
+  ie.project = Sb;
+  ie.universe = vb;
+  ie.bulk = Tb;
+  ie.isAvailable = kb;
+  ie.resetIsAvailableCache = Fb;
+  ie.getGCPResidency = ku;
+  ie.setGCPResidency = rp;
+  ie.requestTimeout = np;
+  var Tu = Ve(), bb = $h(), Cb = Cu(), Eb = yb(vu());
   ie.BASE_PATH = "/computeMetadata/v1";
   ie.HOST_ADDRESS = "http://169.254.169.254";
   ie.SECONDARY_HOST_ADDRESS = "http://metadata.google.internal.";
   ie.HEADER_NAME = "Metadata-Flavor";
   ie.HEADER_VALUE = "Google";
   ie.HEADERS = Object.freeze({ [ie.HEADER_NAME]: ie.HEADER_VALUE });
-  var tp = Ab.log("gcp-metadata");
+  var ep = Eb.log("gcp-metadata");
   ie.METADATA_SERVER_DETECTION = Object.freeze({ "assume-present": "don't try to ping the metadata server, but assume it's present", none: "don't try to ping the metadata server, but don't try to use it either", "bios-only": "treat the result of a BIOS probe as canonical (don't fall back to pinging)", "ping-only": "skip the BIOS probe, and go straight to pinging" });
-  function ku(r) {
+  function Ru(r) {
     return r || (r = process.env.GCE_METADATA_IP || process.env.GCE_METADATA_HOST || ie.HOST_ADDRESS), /^https?:\/\//.test(r) || (r = `http://${r}`), new URL(ie.BASE_PATH, r).href;
   }
-  function wb(r) {
+  function Ab(r) {
     Object.keys(r).forEach((e) => {
       switch (e) {
         case "params":
@@ -72514,44 +72514,44 @@ var bo = J((ie) => {
       let _ = r;
       new Headers(_.headers).forEach((E, P) => s.set(P, E)), a = _.metadataKey, u = _.params || u, t = _.noResponseRetries || t, n = _.fastFail || n;
     } else a = r;
-    typeof e == "string" ? a += `/${e}` : (wb(e), e.property && (a += `/${e.property}`), new Headers(e.headers).forEach((_, E) => s.set(E, _)), u = e.params || u);
-    let l = n ? Db : Ru.request, f = { url: `${ku()}/${a}`, headers: s, retryConfig: { noResponseRetries: t }, params: u, responseType: "text", timeout: op() };
-    tp.info("instance request %j", f);
+    typeof e == "string" ? a += `/${e}` : (Ab(e), e.property && (a += `/${e.property}`), new Headers(e.headers).forEach((_, E) => s.set(E, _)), u = e.params || u);
+    let l = n ? wb : Tu.request, f = { url: `${Ru()}/${a}`, headers: s, retryConfig: { noResponseRetries: t }, params: u, responseType: "text", timeout: np() };
+    ep.info("instance request %j", f);
     let h = await l(f);
-    tp.info("instance metadata is %s", h.data);
+    ep.info("instance metadata is %s", h.data);
     let d = h.headers.get(ie.HEADER_NAME);
     if (d !== ie.HEADER_VALUE) throw new RangeError(`Invalid response from metadata service: incorrect ${ie.HEADER_NAME} header. Expected '${ie.HEADER_VALUE}', got ${d ? `'${d}'` : "no header"}`);
     if (typeof h.data == "string") try {
-      return Cb.parse(h.data);
+      return bb.parse(h.data);
     } catch {
     }
     return h.data;
   }
-  async function Db(r) {
-    let e = { ...r, url: r.url?.toString().replace(ku(), ku(ie.SECONDARY_HOST_ADDRESS)) }, t = (0, Ru.request)(r), n = (0, Ru.request)(e);
+  async function wb(r) {
+    let e = { ...r, url: r.url?.toString().replace(Ru(), Ru(ie.SECONDARY_HOST_ADDRESS)) }, t = (0, Tu.request)(r), n = (0, Tu.request)(e);
     return Promise.any([t, n]);
   }
-  function Sb(r) {
+  function Db(r) {
     return _o("instance", r);
   }
-  function vb(r) {
+  function Sb(r) {
     return _o("project", r);
   }
-  function Tb(r) {
+  function vb(r) {
     return _o("universe", r);
   }
-  async function Rb(r) {
+  async function Tb(r) {
     let e = {};
     return await Promise.all(r.map((t) => (async () => {
       let n = await _o(t), s = t.metadataKey;
       e[s] = n;
     })())), e;
   }
-  function kb() {
+  function Rb() {
     return process.env.DETECT_GCP_RETRIES ? Number(process.env.DETECT_GCP_RETRIES) : 0;
   }
-  var ei;
-  async function Fb() {
+  var Zs;
+  async function kb() {
     if (process.env.METADATA_SERVER_DETECTION) {
       let r = process.env.METADATA_SERVER_DETECTION.trim().toLocaleLowerCase();
       if (!(r in ie.METADATA_SERVER_DETECTION)) throw new RangeError(`Unknown \`METADATA_SERVER_DETECTION\` env variable. Got \`${r}\`, but it should be \`${Object.keys(ie.METADATA_SERVER_DETECTION).join("`, `")}\`, or unset`);
@@ -72561,12 +72561,12 @@ var bo = J((ie) => {
         case "none":
           return false;
         case "bios-only":
-          return Fu();
+          return ku();
         case "ping-only":
       }
     }
     try {
-      return ei === void 0 && (ei = _o("instance", void 0, kb(), !(process.env.GCE_METADATA_IP || process.env.GCE_METADATA_HOST))), await ei, true;
+      return Zs === void 0 && (Zs = _o("instance", void 0, Rb(), !(process.env.GCE_METADATA_IP || process.env.GCE_METADATA_HOST))), await Zs, true;
     } catch (r) {
       let e = r;
       if (process.env.DEBUG_AUTH && console.info(e), e.type === "request-timeout" || e.response && e.response.status === 404) return false;
@@ -72577,32 +72577,32 @@ var bo = J((ie) => {
       return false;
     }
   }
-  function Ob() {
-    ei = void 0;
+  function Fb() {
+    Zs = void 0;
   }
   ie.gcpResidencyCache = null;
-  function Fu() {
-    return ie.gcpResidencyCache === null && np(), ie.gcpResidencyCache;
+  function ku() {
+    return ie.gcpResidencyCache === null && rp(), ie.gcpResidencyCache;
   }
-  function np(r = null) {
-    ie.gcpResidencyCache = r !== null ? r : (0, Eb.detectGCPResidency)();
+  function rp(r = null) {
+    ie.gcpResidencyCache = r !== null ? r : (0, Cb.detectGCPResidency)();
   }
-  function op() {
-    return Fu() ? 0 : 3e3;
+  function np() {
+    return ku() ? 0 : 3e3;
   }
-  bb(Eu(), ie);
+  _b(Cu(), ie);
 });
-var ap = J((ti) => {
+var ip = z((ei) => {
   "use strict";
-  ti.byteLength = xb;
-  ti.toByteArray = Nb;
-  ti.fromByteArray = Lb;
-  var zt = [], St = [], Pb = typeof Uint8Array < "u" ? Uint8Array : Array, Ou = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-  for (tn = 0, sp = Ou.length; tn < sp; ++tn) zt[tn] = Ou[tn], St[Ou.charCodeAt(tn)] = tn;
-  var tn, sp;
+  ei.byteLength = Pb;
+  ei.toByteArray = Bb;
+  ei.fromByteArray = jb;
+  var Jt = [], St = [], Ob = typeof Uint8Array < "u" ? Uint8Array : Array, Fu = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  for (tn = 0, op = Fu.length; tn < op; ++tn) Jt[tn] = Fu[tn], St[Fu.charCodeAt(tn)] = tn;
+  var tn, op;
   St[45] = 62;
   St[95] = 63;
-  function ip(r) {
+  function sp(r) {
     var e = r.length;
     if (e % 4 > 0) throw new Error("Invalid string. Length must be a multiple of 4");
     var t = r.indexOf("=");
@@ -72610,43 +72610,43 @@ var ap = J((ti) => {
     var n = t === e ? 0 : 4 - t % 4;
     return [t, n];
   }
-  function xb(r) {
-    var e = ip(r), t = e[0], n = e[1];
+  function Pb(r) {
+    var e = sp(r), t = e[0], n = e[1];
     return (t + n) * 3 / 4 - n;
   }
-  function Bb(r, e, t) {
+  function xb(r, e, t) {
     return (e + t) * 3 / 4 - t;
   }
-  function Nb(r) {
-    var e, t = ip(r), n = t[0], s = t[1], a = new Pb(Bb(r, n, s)), u = 0, l = s > 0 ? n - 4 : n, f;
+  function Bb(r) {
+    var e, t = sp(r), n = t[0], s = t[1], a = new Ob(xb(r, n, s)), u = 0, l = s > 0 ? n - 4 : n, f;
     for (f = 0; f < l; f += 4) e = St[r.charCodeAt(f)] << 18 | St[r.charCodeAt(f + 1)] << 12 | St[r.charCodeAt(f + 2)] << 6 | St[r.charCodeAt(f + 3)], a[u++] = e >> 16 & 255, a[u++] = e >> 8 & 255, a[u++] = e & 255;
     return s === 2 && (e = St[r.charCodeAt(f)] << 2 | St[r.charCodeAt(f + 1)] >> 4, a[u++] = e & 255), s === 1 && (e = St[r.charCodeAt(f)] << 10 | St[r.charCodeAt(f + 1)] << 4 | St[r.charCodeAt(f + 2)] >> 2, a[u++] = e >> 8 & 255, a[u++] = e & 255), a;
   }
   function Ib(r) {
-    return zt[r >> 18 & 63] + zt[r >> 12 & 63] + zt[r >> 6 & 63] + zt[r & 63];
+    return Jt[r >> 18 & 63] + Jt[r >> 12 & 63] + Jt[r >> 6 & 63] + Jt[r & 63];
   }
-  function jb(r, e, t) {
+  function Nb(r, e, t) {
     for (var n, s = [], a = e; a < t; a += 3) n = (r[a] << 16 & 16711680) + (r[a + 1] << 8 & 65280) + (r[a + 2] & 255), s.push(Ib(n));
     return s.join("");
   }
-  function Lb(r) {
-    for (var e, t = r.length, n = t % 3, s = [], a = 16383, u = 0, l = t - n; u < l; u += a) s.push(jb(r, u, u + a > l ? l : u + a));
-    return n === 1 ? (e = r[t - 1], s.push(zt[e >> 2] + zt[e << 4 & 63] + "==")) : n === 2 && (e = (r[t - 2] << 8) + r[t - 1], s.push(zt[e >> 10] + zt[e >> 4 & 63] + zt[e << 2 & 63] + "=")), s.join("");
+  function jb(r) {
+    for (var e, t = r.length, n = t % 3, s = [], a = 16383, u = 0, l = t - n; u < l; u += a) s.push(Nb(r, u, u + a > l ? l : u + a));
+    return n === 1 ? (e = r[t - 1], s.push(Jt[e >> 2] + Jt[e << 4 & 63] + "==")) : n === 2 && (e = (r[t - 2] << 8) + r[t - 1], s.push(Jt[e >> 10] + Jt[e >> 4 & 63] + Jt[e << 2 & 63] + "=")), s.join("");
   }
 });
-var xu = J((Pu) => {
+var Pu = z((Ou) => {
   "use strict";
-  Object.defineProperty(Pu, "__esModule", { value: true });
-  Pu.fromArrayBufferToHex = Ub;
-  function Ub(r) {
+  Object.defineProperty(Ou, "__esModule", { value: true });
+  Ou.fromArrayBufferToHex = Lb;
+  function Lb(r) {
     return Array.from(new Uint8Array(r)).map((t) => t.toString(16).padStart(2, "0")).join("");
   }
 });
-var up = J((ri) => {
+var ap = z((ti) => {
   "use strict";
-  Object.defineProperty(ri, "__esModule", { value: true });
-  ri.BrowserCrypto = void 0;
-  var Pn = ap(), qb = xu(), Bu = class r {
+  Object.defineProperty(ti, "__esModule", { value: true });
+  ti.BrowserCrypto = void 0;
+  var Pn = ip(), Ub = Pu(), xu = class r {
     constructor() {
       if (typeof window > "u" || window.crypto === void 0 || window.crypto.subtle === void 0) throw new Error("SubtleCrypto not found. Make sure it's an https:// website.");
     }
@@ -72680,20 +72680,20 @@ var up = J((ri) => {
     }
     async sha256DigestHex(e) {
       let t = new TextEncoder().encode(e), n = await window.crypto.subtle.digest("SHA-256", t);
-      return (0, qb.fromArrayBufferToHex)(n);
+      return (0, Ub.fromArrayBufferToHex)(n);
     }
     async signWithHmacSha256(e, t) {
       let n = typeof e == "string" ? e : String.fromCharCode(...new Uint16Array(e)), s = new TextEncoder(), a = await window.crypto.subtle.importKey("raw", s.encode(n), { name: "HMAC", hash: { name: "SHA-256" } }, false, ["sign"]);
       return window.crypto.subtle.sign("HMAC", a, s.encode(t));
     }
   };
-  ri.BrowserCrypto = Bu;
+  ti.BrowserCrypto = xu;
 });
-var cp = J((ni) => {
+var up = z((ri) => {
   "use strict";
-  Object.defineProperty(ni, "__esModule", { value: true });
-  ni.NodeCrypto = void 0;
-  var xn = X("crypto"), Nu = class {
+  Object.defineProperty(ri, "__esModule", { value: true });
+  ri.NodeCrypto = void 0;
+  var xn = X("crypto"), Bu = class {
     async sha256DigestBase64(e) {
       return xn.createHash("sha256").update(e).digest("base64");
     }
@@ -72718,21 +72718,21 @@ var cp = J((ni) => {
       return xn.createHash("sha256").update(e).digest("hex");
     }
     async signWithHmacSha256(e, t) {
-      let n = typeof e == "string" ? e : $b(e);
-      return Mb(xn.createHmac("sha256", n).update(t).digest());
+      let n = typeof e == "string" ? e : Mb(e);
+      return qb(xn.createHmac("sha256", n).update(t).digest());
     }
   };
-  ni.NodeCrypto = Nu;
-  function Mb(r) {
+  ri.NodeCrypto = Bu;
+  function qb(r) {
     return r.buffer.slice(r.byteOffset, r.byteOffset + r.byteLength);
   }
-  function $b(r) {
+  function Mb(r) {
     return Buffer.from(r);
   }
 });
-var Co = J((dr) => {
+var Co = z((dr) => {
   "use strict";
-  var Hb = dr && dr.__createBinding || (Object.create ? (function(r, e, t, n) {
+  var $b = dr && dr.__createBinding || (Object.create ? (function(r, e, t, n) {
     n === void 0 && (n = t);
     var s = Object.getOwnPropertyDescriptor(e, t);
     (!s || ("get" in s ? !e.__esModule : s.writable || s.configurable)) && (s = { enumerable: true, get: function() {
@@ -72740,32 +72740,32 @@ var Co = J((dr) => {
     } }), Object.defineProperty(r, n, s);
   }) : (function(r, e, t, n) {
     n === void 0 && (n = t), r[n] = e[t];
-  })), Gb = dr && dr.__exportStar || function(r, e) {
-    for (var t in r) t !== "default" && !Object.prototype.hasOwnProperty.call(e, t) && Hb(e, r, t);
+  })), Hb = dr && dr.__exportStar || function(r, e) {
+    for (var t in r) t !== "default" && !Object.prototype.hasOwnProperty.call(e, t) && $b(e, r, t);
   };
   Object.defineProperty(dr, "__esModule", { value: true });
   dr.createCrypto = zb;
-  dr.hasBrowserCrypto = lp;
-  var Wb = up(), Jb = cp();
-  Gb(xu(), dr);
+  dr.hasBrowserCrypto = cp;
+  var Gb = ap(), Wb = up();
+  Hb(Pu(), dr);
   function zb() {
-    return lp() ? new Wb.BrowserCrypto() : new Jb.NodeCrypto();
+    return cp() ? new Gb.BrowserCrypto() : new Wb.NodeCrypto();
   }
-  function lp() {
+  function cp() {
     return typeof window < "u" && typeof window.crypto < "u" && typeof window.crypto.subtle < "u";
   }
 });
-var Bn = J((Iu, dp) => {
-  var oi = X("buffer"), Vt = oi.Buffer;
-  function fp(r, e) {
+var Bn = z((Iu, fp) => {
+  var ni = X("buffer"), Vt = ni.Buffer;
+  function lp(r, e) {
     for (var t in r) e[t] = r[t];
   }
-  Vt.from && Vt.alloc && Vt.allocUnsafe && Vt.allocUnsafeSlow ? dp.exports = oi : (fp(oi, Iu), Iu.Buffer = rn);
+  Vt.from && Vt.alloc && Vt.allocUnsafe && Vt.allocUnsafeSlow ? fp.exports = ni : (lp(ni, Iu), Iu.Buffer = rn);
   function rn(r, e, t) {
     return Vt(r, e, t);
   }
   rn.prototype = Object.create(Vt.prototype);
-  fp(Vt, rn);
+  lp(Vt, rn);
   rn.from = function(r, e, t) {
     if (typeof r == "number") throw new TypeError("Argument must not be a number");
     return Vt(r, e, t);
@@ -72781,92 +72781,92 @@ var Bn = J((Iu, dp) => {
   };
   rn.allocUnsafeSlow = function(r) {
     if (typeof r != "number") throw new TypeError("Argument must be a number");
-    return oi.SlowBuffer(r);
+    return ni.SlowBuffer(r);
   };
 });
-var pp = J(($S, hp) => {
+var hp = z((MS, dp) => {
   "use strict";
-  function ju(r) {
+  function Nu(r) {
     var e = (r / 8 | 0) + (r % 8 === 0 ? 0 : 1);
     return e;
   }
-  var Vb = { ES256: ju(256), ES384: ju(384), ES512: ju(521) };
-  function Kb(r) {
-    var e = Vb[r];
+  var Jb = { ES256: Nu(256), ES384: Nu(384), ES512: Nu(521) };
+  function Vb(r) {
+    var e = Jb[r];
     if (e) return e;
     throw new Error('Unknown algorithm "' + r + '"');
   }
-  hp.exports = Kb;
+  dp.exports = Vb;
 });
-var Lu = J((HS, Cp) => {
+var ju = z(($S, bp) => {
   "use strict";
-  var si = Bn().Buffer, gp = pp(), ii = 128, yp = 0, Yb = 32, Xb = 16, Qb = 2, _p = Xb | Yb | yp << 6, ai = Qb | yp << 6;
-  function Zb(r) {
+  var oi = Bn().Buffer, mp = hp(), si = 128, gp = 0, Kb = 32, Yb = 16, Xb = 2, yp = Yb | Kb | gp << 6, ii = Xb | gp << 6;
+  function Qb(r) {
     return r.replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
   }
-  function bp(r) {
-    if (si.isBuffer(r)) return r;
-    if (typeof r == "string") return si.from(r, "base64");
+  function _p(r) {
+    if (oi.isBuffer(r)) return r;
+    if (typeof r == "string") return oi.from(r, "base64");
     throw new TypeError("ECDSA signature must be a Base64 string or a Buffer");
   }
-  function eC(r, e) {
-    r = bp(r);
-    var t = gp(e), n = t + 1, s = r.length, a = 0;
-    if (r[a++] !== _p) throw new Error('Could not find expected "seq"');
+  function Zb(r, e) {
+    r = _p(r);
+    var t = mp(e), n = t + 1, s = r.length, a = 0;
+    if (r[a++] !== yp) throw new Error('Could not find expected "seq"');
     var u = r[a++];
-    if (u === (ii | 1) && (u = r[a++]), s - a < u) throw new Error('"seq" specified length of "' + u + '", only "' + (s - a) + '" remaining');
-    if (r[a++] !== ai) throw new Error('Could not find expected "int" for "r"');
+    if (u === (si | 1) && (u = r[a++]), s - a < u) throw new Error('"seq" specified length of "' + u + '", only "' + (s - a) + '" remaining');
+    if (r[a++] !== ii) throw new Error('Could not find expected "int" for "r"');
     var l = r[a++];
     if (s - a - 2 < l) throw new Error('"r" specified length of "' + l + '", only "' + (s - a - 2) + '" available');
     if (n < l) throw new Error('"r" specified length of "' + l + '", max of "' + n + '" is acceptable');
     var f = a;
-    if (a += l, r[a++] !== ai) throw new Error('Could not find expected "int" for "s"');
+    if (a += l, r[a++] !== ii) throw new Error('Could not find expected "int" for "s"');
     var h = r[a++];
     if (s - a !== h) throw new Error('"s" specified length of "' + h + '", expected "' + (s - a) + '"');
     if (n < h) throw new Error('"s" specified length of "' + h + '", max of "' + n + '" is acceptable');
     var d = a;
     if (a += h, a !== s) throw new Error('Expected to consume entire buffer, but "' + (s - a) + '" bytes remain');
-    var _ = t - l, E = t - h, P = si.allocUnsafe(_ + l + E + h);
+    var _ = t - l, E = t - h, P = oi.allocUnsafe(_ + l + E + h);
     for (a = 0; a < _; ++a) P[a] = 0;
     r.copy(P, a, f + Math.max(-_, 0), f + l), a = t;
     for (var v = a; a < v + E; ++a) P[a] = 0;
-    return r.copy(P, a, d + Math.max(-E, 0), d + h), P = P.toString("base64"), P = Zb(P), P;
+    return r.copy(P, a, d + Math.max(-E, 0), d + h), P = P.toString("base64"), P = Qb(P), P;
   }
-  function mp(r, e, t) {
+  function pp(r, e, t) {
     for (var n = 0; e + n < t && r[e + n] === 0; ) ++n;
-    var s = r[e + n] >= ii;
+    var s = r[e + n] >= si;
     return s && --n, n;
   }
-  function tC(r, e) {
-    r = bp(r);
-    var t = gp(e), n = r.length;
+  function eC(r, e) {
+    r = _p(r);
+    var t = mp(e), n = r.length;
     if (n !== t * 2) throw new TypeError('"' + e + '" signatures must be "' + t * 2 + '" bytes, saw "' + n + '"');
-    var s = mp(r, 0, t), a = mp(r, t, r.length), u = t - s, l = t - a, f = 2 + u + 1 + 1 + l, h = f < ii, d = si.allocUnsafe((h ? 2 : 3) + f), _ = 0;
-    return d[_++] = _p, h ? d[_++] = f : (d[_++] = ii | 1, d[_++] = f & 255), d[_++] = ai, d[_++] = u, s < 0 ? (d[_++] = 0, _ += r.copy(d, _, 0, t)) : _ += r.copy(d, _, s, t), d[_++] = ai, d[_++] = l, a < 0 ? (d[_++] = 0, r.copy(d, _, t)) : r.copy(d, _, t + a), d;
+    var s = pp(r, 0, t), a = pp(r, t, r.length), u = t - s, l = t - a, f = 2 + u + 1 + 1 + l, h = f < si, d = oi.allocUnsafe((h ? 2 : 3) + f), _ = 0;
+    return d[_++] = yp, h ? d[_++] = f : (d[_++] = si | 1, d[_++] = f & 255), d[_++] = ii, d[_++] = u, s < 0 ? (d[_++] = 0, _ += r.copy(d, _, 0, t)) : _ += r.copy(d, _, s, t), d[_++] = ii, d[_++] = l, a < 0 ? (d[_++] = 0, r.copy(d, _, t)) : r.copy(d, _, t + a), d;
   }
-  Cp.exports = { derToJose: eC, joseToDer: tC };
+  bp.exports = { derToJose: Zb, joseToDer: eC };
 });
-var Lt = J((hr) => {
+var Lt = z((hr) => {
   "use strict";
   Object.defineProperty(hr, "__esModule", { value: true });
   hr.LRUCache = void 0;
-  hr.snakeToCamel = Ap;
-  hr.originalOrCamelOptions = sC;
-  hr.removeUndefinedValuesInObject = iC;
-  hr.isValidFile = aC;
-  hr.getWellKnownCertificateConfigFileLocation = uC;
-  var rC = X("fs"), nC = X("os"), Uu = X("path"), oC = "certificate_config.json", Ep = "gcloud";
-  function Ap(r) {
+  hr.snakeToCamel = Ep;
+  hr.originalOrCamelOptions = oC;
+  hr.removeUndefinedValuesInObject = sC;
+  hr.isValidFile = iC;
+  hr.getWellKnownCertificateConfigFileLocation = aC;
+  var tC = X("fs"), rC = X("os"), Lu = X("path"), nC = "certificate_config.json", Cp = "gcloud";
+  function Ep(r) {
     return r.replace(/([_][^_])/g, (e) => e.slice(1).toUpperCase());
   }
-  function sC(r) {
+  function oC(r) {
     function e(t) {
       let n = r || {};
-      return n[t] ?? n[Ap(t)];
+      return n[t] ?? n[Ep(t)];
     }
     return { get: e };
   }
-  var qu = class {
+  var Uu = class {
     capacity;
     #e = /* @__PURE__ */ new Map();
     maxAge;
@@ -72888,49 +72888,49 @@ var Lt = J((hr) => {
       for (; !t.done && (this.#e.size > this.capacity || t.value[1].lastAccessed < e); ) this.#e.delete(t.value[0]), t = this.#e.entries().next();
     }
   };
-  hr.LRUCache = qu;
-  function iC(r) {
+  hr.LRUCache = Uu;
+  function sC(r) {
     return Object.entries(r).forEach(([e, t]) => {
       (t === void 0 || t === "undefined") && delete r[e];
     }), r;
   }
-  async function aC(r) {
+  async function iC(r) {
     try {
-      return (await rC.promises.lstat(r)).isFile();
+      return (await tC.promises.lstat(r)).isFile();
     } catch {
       return false;
     }
   }
+  function aC() {
+    let r = process.env.CLOUDSDK_CONFIG || (uC() ? Lu.join(process.env.APPDATA || "", Cp) : Lu.join(process.env.HOME || "", ".config", Cp));
+    return Lu.join(r, nC);
+  }
   function uC() {
-    let r = process.env.CLOUDSDK_CONFIG || (cC() ? Uu.join(process.env.APPDATA || "", Ep) : Uu.join(process.env.HOME || "", ".config", Ep));
-    return Uu.join(r, oC);
-  }
-  function cC() {
-    return nC.platform().startsWith("win");
+    return rC.platform().startsWith("win");
   }
 });
-var wp = J((WS, lC) => {
-  lC.exports = { name: "google-auth-library", version: "10.2.1", author: "Google Inc.", description: "Google APIs Authentication Client Library for Node.js", engines: { node: ">=18" }, main: "./build/src/index.js", types: "./build/src/index.d.ts", repository: "googleapis/google-auth-library-nodejs.git", keywords: ["google", "api", "google apis", "client", "client library"], dependencies: { "base64-js": "^1.3.0", "ecdsa-sig-formatter": "^1.0.11", gaxios: "^7.0.0", "gcp-metadata": "^7.0.0", "google-logging-utils": "^1.0.0", gtoken: "^8.0.0", jws: "^4.0.0" }, devDependencies: { "@types/base64-js": "^1.2.5", "@types/jws": "^3.1.0", "@types/mocha": "^10.0.10", "@types/mv": "^2.1.0", "@types/ncp": "^2.0.1", "@types/node": "^22.0.0", "@types/sinon": "^17.0.0", "assert-rejects": "^1.0.0", c8: "^10.0.0", codecov: "^3.0.2", gts: "^6.0.0", "is-docker": "^3.0.0", jsdoc: "^4.0.0", "jsdoc-fresh": "^4.0.0", "jsdoc-region-tag": "^3.0.0", karma: "^6.0.0", "karma-chrome-launcher": "^3.0.0", "karma-coverage": "^2.0.0", "karma-firefox-launcher": "^2.0.0", "karma-mocha": "^2.0.0", "karma-sourcemap-loader": "^0.4.0", "karma-webpack": "^5.0.1", keypair: "^1.0.4", linkinator: "^6.1.2", mocha: "^11.1.0", mv: "^2.1.1", ncp: "^2.0.0", nock: "14.0.5", "null-loader": "^4.0.0", puppeteer: "^24.0.0", sinon: "^21.0.0", "ts-loader": "^8.0.0", typescript: "5.8.2", webpack: "^5.21.2", "webpack-cli": "^4.0.0" }, files: ["build/src", "!build/src/**/*.map"], scripts: { test: "c8 mocha build/test", clean: "gts clean", prepare: "npm run compile", lint: "gts check --no-inline-config", compile: "tsc -p .", fix: "gts fix", pretest: "npm run compile -- --sourceMap", docs: "jsdoc -c .jsdoc.js", "samples-setup": "cd samples/ && npm link ../ && npm run setup && cd ../", "samples-test": "cd samples/ && npm link ../ && npm test && cd ../", "system-test": "mocha build/system-test --timeout 60000", "presystem-test": "npm run compile -- --sourceMap", webpack: "webpack", "browser-test": "karma start", "docs-test": "linkinator docs", "predocs-test": "npm run docs", prelint: "cd samples; npm link ../; npm install" }, license: "Apache-2.0" };
+var Ap = z((GS, cC) => {
+  cC.exports = { name: "google-auth-library", version: "10.2.1", author: "Google Inc.", description: "Google APIs Authentication Client Library for Node.js", engines: { node: ">=18" }, main: "./build/src/index.js", types: "./build/src/index.d.ts", repository: "googleapis/google-auth-library-nodejs.git", keywords: ["google", "api", "google apis", "client", "client library"], dependencies: { "base64-js": "^1.3.0", "ecdsa-sig-formatter": "^1.0.11", gaxios: "^7.0.0", "gcp-metadata": "^7.0.0", "google-logging-utils": "^1.0.0", gtoken: "^8.0.0", jws: "^4.0.0" }, devDependencies: { "@types/base64-js": "^1.2.5", "@types/jws": "^3.1.0", "@types/mocha": "^10.0.10", "@types/mv": "^2.1.0", "@types/ncp": "^2.0.1", "@types/node": "^22.0.0", "@types/sinon": "^17.0.0", "assert-rejects": "^1.0.0", c8: "^10.0.0", codecov: "^3.0.2", gts: "^6.0.0", "is-docker": "^3.0.0", jsdoc: "^4.0.0", "jsdoc-fresh": "^4.0.0", "jsdoc-region-tag": "^3.0.0", karma: "^6.0.0", "karma-chrome-launcher": "^3.0.0", "karma-coverage": "^2.0.0", "karma-firefox-launcher": "^2.0.0", "karma-mocha": "^2.0.0", "karma-sourcemap-loader": "^0.4.0", "karma-webpack": "^5.0.1", keypair: "^1.0.4", linkinator: "^6.1.2", mocha: "^11.1.0", mv: "^2.1.1", ncp: "^2.0.0", nock: "14.0.5", "null-loader": "^4.0.0", puppeteer: "^24.0.0", sinon: "^21.0.0", "ts-loader": "^8.0.0", typescript: "5.8.2", webpack: "^5.21.2", "webpack-cli": "^4.0.0" }, files: ["build/src", "!build/src/**/*.map"], scripts: { test: "c8 mocha build/test", clean: "gts clean", prepare: "npm run compile", lint: "gts check --no-inline-config", compile: "tsc -p .", fix: "gts fix", pretest: "npm run compile -- --sourceMap", docs: "jsdoc -c .jsdoc.js", "samples-setup": "cd samples/ && npm link ../ && npm run setup && cd ../", "samples-test": "cd samples/ && npm link ../ && npm test && cd ../", "system-test": "mocha build/system-test --timeout 60000", "presystem-test": "npm run compile -- --sourceMap", webpack: "webpack", "browser-test": "karma start", "docs-test": "linkinator docs", "predocs-test": "npm run docs", prelint: "cd samples; npm link ../; npm install" }, license: "Apache-2.0" };
 });
-var Mu = J((Br) => {
+var qu = z((Br) => {
   "use strict";
   Object.defineProperty(Br, "__esModule", { value: true });
   Br.USER_AGENT = Br.PRODUCT_NAME = Br.pkg = void 0;
-  var Dp = wp();
-  Br.pkg = Dp;
-  var Sp = "google-api-nodejs-client";
-  Br.PRODUCT_NAME = Sp;
-  var fC = `${Sp}/${Dp.version}`;
-  Br.USER_AGENT = fC;
+  var wp = Ap();
+  Br.pkg = wp;
+  var Dp = "google-api-nodejs-client";
+  Br.PRODUCT_NAME = Dp;
+  var lC = `${Dp}/${wp.version}`;
+  Br.USER_AGENT = lC;
 });
-var pt = J((Ut) => {
+var pt = z((Ut) => {
   "use strict";
   Object.defineProperty(Ut, "__esModule", { value: true });
   Ut.AuthClient = Ut.DEFAULT_EAGER_REFRESH_THRESHOLD_MILLIS = Ut.DEFAULT_UNIVERSE = void 0;
-  var dC = X("events"), $u = Ve(), hC = Lt(), pC = Tu(), Hu = Mu();
+  var fC = X("events"), Mu = Ve(), dC = Lt(), hC = vu(), $u = qu();
   Ut.DEFAULT_UNIVERSE = "googleapis.com";
   Ut.DEFAULT_EAGER_REFRESH_THRESHOLD_MILLIS = 300 * 1e3;
-  var Gu = class r extends dC.EventEmitter {
+  var Hu = class r extends fC.EventEmitter {
     apiKey;
     projectId;
     quotaProjectId;
@@ -72943,12 +72943,12 @@ var pt = J((Ut) => {
     static RequestLogIdSymbol = Symbol("request log id");
     constructor(e = {}) {
       super();
-      let t = (0, hC.originalOrCamelOptions)(e);
-      this.apiKey = e.apiKey, this.projectId = t.get("project_id") ?? null, this.quotaProjectId = t.get("quota_project_id"), this.credentials = t.get("credentials") ?? {}, this.universeDomain = t.get("universe_domain") ?? Ut.DEFAULT_UNIVERSE, this.transporter = e.transporter ?? new $u.Gaxios(e.transporterOptions), t.get("useAuthRequestParameters") !== false && (this.transporter.interceptors.request.add(r.DEFAULT_REQUEST_INTERCEPTOR), this.transporter.interceptors.response.add(r.DEFAULT_RESPONSE_INTERCEPTOR)), e.eagerRefreshThresholdMillis && (this.eagerRefreshThresholdMillis = e.eagerRefreshThresholdMillis), this.forceRefreshOnFailure = e.forceRefreshOnFailure ?? false;
+      let t = (0, dC.originalOrCamelOptions)(e);
+      this.apiKey = e.apiKey, this.projectId = t.get("project_id") ?? null, this.quotaProjectId = t.get("quota_project_id"), this.credentials = t.get("credentials") ?? {}, this.universeDomain = t.get("universe_domain") ?? Ut.DEFAULT_UNIVERSE, this.transporter = e.transporter ?? new Mu.Gaxios(e.transporterOptions), t.get("useAuthRequestParameters") !== false && (this.transporter.interceptors.request.add(r.DEFAULT_REQUEST_INTERCEPTOR), this.transporter.interceptors.response.add(r.DEFAULT_RESPONSE_INTERCEPTOR)), e.eagerRefreshThresholdMillis && (this.eagerRefreshThresholdMillis = e.eagerRefreshThresholdMillis), this.forceRefreshOnFailure = e.forceRefreshOnFailure ?? false;
     }
     fetch(...e) {
       let t = e[0], n = e[1], s, a = new Headers();
-      return typeof t == "string" ? s = new URL(t) : t instanceof URL ? s = t : t && t.url && (s = new URL(t.url)), t && typeof t == "object" && "headers" in t && $u.Gaxios.mergeHeaders(a, t.headers), n && $u.Gaxios.mergeHeaders(a, new Headers(n.headers)), typeof t == "object" && !(t instanceof URL) ? this.request({ ...n, ...t, headers: a, url: s }) : this.request({ ...n, headers: a, url: s });
+      return typeof t == "string" ? s = new URL(t) : t instanceof URL ? s = t : t && t.url && (s = new URL(t.url)), t && typeof t == "object" && "headers" in t && Mu.Gaxios.mergeHeaders(a, t.headers), n && Mu.Gaxios.mergeHeaders(a, new Headers(n.headers)), typeof t == "object" && !(t instanceof URL) ? this.request({ ...n, ...t, headers: a, url: s }) : this.request({ ...n, headers: a, url: s });
     }
     setCredentials(e) {
       this.credentials = e;
@@ -72960,14 +72960,14 @@ var pt = J((Ut) => {
       let n = t.get("x-goog-user-project"), s = t.get("authorization");
       return n && e.set("x-goog-user-project", n), s && e.set("authorization", s), e;
     }
-    static log = (0, pC.log)("auth");
+    static log = (0, hC.log)("auth");
     static DEFAULT_REQUEST_INTERCEPTOR = { resolved: async (e) => {
       if (!e.headers.has("x-goog-api-client")) {
         let n = process.version.replace(/^v/, "");
         e.headers.set("x-goog-api-client", `gl-node/${n}`);
       }
       let t = e.headers.get("User-Agent");
-      t ? t.includes(`${Hu.PRODUCT_NAME}/`) || e.headers.set("User-Agent", `${t} ${Hu.USER_AGENT}`) : e.headers.set("User-Agent", Hu.USER_AGENT);
+      t ? t.includes(`${$u.PRODUCT_NAME}/`) || e.headers.set("User-Agent", `${t} ${$u.USER_AGENT}`) : e.headers.set("User-Agent", $u.USER_AGENT);
       try {
         let n = e, s = n[r.RequestMethodNameSymbol], a = `${Math.floor(Math.random() * 1e3)}`;
         n[r.RequestLogIdSymbol] = a;
@@ -73003,13 +73003,13 @@ var pt = J((Ut) => {
       return { retry: true, retryConfig: { httpMethodsToRetry: ["GET", "PUT", "POST", "HEAD", "OPTIONS", "DELETE"] } };
     }
   };
-  Ut.AuthClient = Gu;
+  Ut.AuthClient = Hu;
 });
-var Ju = J((ui) => {
+var Wu = z((ai) => {
   "use strict";
-  Object.defineProperty(ui, "__esModule", { value: true });
-  ui.LoginTicket = void 0;
-  var Wu = class {
+  Object.defineProperty(ai, "__esModule", { value: true });
+  ai.LoginTicket = void 0;
+  var Gu = class {
     envelope;
     payload;
     constructor(e, t) {
@@ -73029,16 +73029,16 @@ var Ju = J((ui) => {
       return { envelope: this.getEnvelope(), payload: this.getPayload() };
     }
   };
-  ui.LoginTicket = Wu;
+  ai.LoginTicket = Gu;
 });
-var nn = J((Kt) => {
+var nn = z((Kt) => {
   "use strict";
   Object.defineProperty(Kt, "__esModule", { value: true });
   Kt.OAuth2Client = Kt.ClientAuthentication = Kt.CertificateFormat = Kt.CodeChallengeMethod = void 0;
-  var vp = Ve(), mC = X("querystring"), gC = X("stream"), yC = Lu(), Tp = Lt(), zu = Co(), Nn = pt(), _C = Ju(), Rp;
+  var Sp = Ve(), pC = X("querystring"), mC = X("stream"), gC = ju(), vp = Lt(), zu = Co(), In = pt(), yC = Wu(), Tp;
   (function(r) {
     r.Plain = "plain", r.S256 = "S256";
-  })(Rp || (Kt.CodeChallengeMethod = Rp = {}));
+  })(Tp || (Kt.CodeChallengeMethod = Tp = {}));
   var pr;
   (function(r) {
     r.PEM = "PEM", r.JWK = "JWK";
@@ -73047,7 +73047,7 @@ var nn = J((Kt) => {
   (function(r) {
     r.ClientSecretPost = "ClientSecretPost", r.ClientSecretBasic = "ClientSecretBasic", r.None = "None";
   })(Eo || (Kt.ClientAuthentication = Eo = {}));
-  var Vu = class r extends Nn.AuthClient {
+  var Ju = class r extends In.AuthClient {
     redirectUri;
     certificateCache = {};
     certificateExpiry = null;
@@ -73067,7 +73067,7 @@ var nn = J((Kt) => {
     static DEFAULT_MAX_TOKEN_LIFETIME_SECS_ = 86400;
     generateAuthUrl(e = {}) {
       if (e.code_challenge_method && !e.code_challenge) throw new Error("If a code_challenge_method is provided, code_challenge must be included.");
-      return e.response_type = e.response_type || "code", e.client_id = e.client_id || this._clientId, e.redirect_uri = e.redirect_uri || this.redirectUri, Array.isArray(e.scope) && (e.scope = e.scope.join(" ")), this.endpoints.oauth2AuthBaseUrl.toString() + "?" + mC.stringify(e);
+      return e.response_type = e.response_type || "code", e.client_id = e.client_id || this._clientId, e.redirect_uri = e.redirect_uri || this.redirectUri, Array.isArray(e.scope) && (e.scope = e.scope.join(" ")), this.endpoints.oauth2AuthBaseUrl.toString() + "?" + pC.stringify(e);
     }
     generateCodeVerifier() {
       throw new Error("generateCodeVerifier is removed, please use generateCodeVerifierAsync instead.");
@@ -73088,8 +73088,8 @@ var nn = J((Kt) => {
         n.set("authorization", `Basic ${f.toString("base64")}`);
       }
       this.clientAuthentication === Eo.ClientSecretPost && (s.client_secret = this._clientSecret);
-      let a = { ...r.RETRY_CONFIG, method: "POST", url: t, data: new URLSearchParams((0, Tp.removeUndefinedValuesInObject)(s)), headers: n };
-      Nn.AuthClient.setMethodName(a, "getTokenAsync");
+      let a = { ...r.RETRY_CONFIG, method: "POST", url: t, data: new URLSearchParams((0, vp.removeUndefinedValuesInObject)(s)), headers: n };
+      In.AuthClient.setMethodName(a, "getTokenAsync");
       let u = await this.transporter.request(a), l = u.data;
       return u.data && u.data.expires_in && (l.expiry_date = (/* @__PURE__ */ new Date()).getTime() + u.data.expires_in * 1e3, delete l.expires_in), this.emit("tokens", l), { tokens: l, res: u };
     }
@@ -73105,10 +73105,10 @@ var nn = J((Kt) => {
       if (!e) throw new Error("No refresh token is set.");
       let t = this.endpoints.oauth2TokenUrl.toString(), n = { refresh_token: e, client_id: this._clientId, client_secret: this._clientSecret, grant_type: "refresh_token" }, s;
       try {
-        let u = { ...r.RETRY_CONFIG, method: "POST", url: t, data: new URLSearchParams((0, Tp.removeUndefinedValuesInObject)(n)) };
-        Nn.AuthClient.setMethodName(u, "refreshTokenNoCache"), s = await this.transporter.request(u);
+        let u = { ...r.RETRY_CONFIG, method: "POST", url: t, data: new URLSearchParams((0, vp.removeUndefinedValuesInObject)(n)) };
+        In.AuthClient.setMethodName(u, "refreshTokenNoCache"), s = await this.transporter.request(u);
       } catch (u) {
-        throw u instanceof vp.GaxiosError && u.message === "invalid_grant" && u.response?.data && /ReAuth/i.test(u.response.data.error_description) && (u.message = JSON.stringify(u.response.data)), u;
+        throw u instanceof Sp.GaxiosError && u.message === "invalid_grant" && u.response?.data && /ReAuth/i.test(u.response.data.error_description) && (u.message = JSON.stringify(u.response.data)), u;
       }
       let a = s.data;
       return s.data && s.data.expires_in && (a.expiry_date = (/* @__PURE__ */ new Date()).getTime() + s.data.expires_in * 1e3, delete a.expires_in), this.emit("tokens", a), { tokens: a, res: s };
@@ -73177,7 +73177,7 @@ var nn = J((Kt) => {
     }
     revokeToken(e, t) {
       let n = { ...r.RETRY_CONFIG, url: this.getRevokeTokenURL(e).toString(), method: "POST" };
-      if (Nn.AuthClient.setMethodName(n, "revokeToken"), t) this.transporter.request(n).then((s) => t(null, s), t);
+      if (In.AuthClient.setMethodName(n, "revokeToken"), t) this.transporter.request(n).then((s) => t(null, s), t);
       else return this.transporter.request(n);
     }
     revokeCredentials(e) {
@@ -73196,11 +73196,11 @@ var nn = J((Kt) => {
     async requestAsync(e, t = false) {
       try {
         let n = await this.getRequestMetadataAsync();
-        return e.headers = vp.Gaxios.mergeHeaders(e.headers), this.addUserProjectAndAuthHeaders(e.headers, n.headers), this.apiKey && e.headers.set("X-Goog-Api-Key", this.apiKey), await this.transporter.request(e);
+        return e.headers = Sp.Gaxios.mergeHeaders(e.headers), this.addUserProjectAndAuthHeaders(e.headers, n.headers), this.apiKey && e.headers.set("X-Goog-Api-Key", this.apiKey), await this.transporter.request(e);
       } catch (n) {
         let s = n.response;
         if (s) {
-          let a = s.status, u = this.credentials && this.credentials.access_token && this.credentials.refresh_token && (!this.credentials.expiry_date || this.forceRefreshOnFailure), l = this.credentials && this.credentials.access_token && !this.credentials.refresh_token && (!this.credentials.expiry_date || this.forceRefreshOnFailure) && this.refreshHandler, f = s.config.data instanceof gC.Readable, h = a === 401 || a === 403;
+          let a = s.status, u = this.credentials && this.credentials.access_token && this.credentials.refresh_token && (!this.credentials.expiry_date || this.forceRefreshOnFailure), l = this.credentials && this.credentials.access_token && !this.credentials.refresh_token && (!this.credentials.expiry_date || this.forceRefreshOnFailure) && this.refreshHandler, f = s.config.data instanceof mC.Readable, h = a === 401 || a === 403;
           if (!t && h && !f && u) return await this.refreshAccessTokenAsync(), this.requestAsync(e, true);
           if (!t && h && !f && l) {
             let d = await this.processAndValidateRefreshHandler();
@@ -73244,7 +73244,7 @@ var nn = J((Kt) => {
       }
       try {
         let h = { ...r.RETRY_CONFIG, url: s };
-        Nn.AuthClient.setMethodName(h, "getFederatedSignonCertsAsync"), n = await this.transporter.request(h);
+        In.AuthClient.setMethodName(h, "getFederatedSignonCertsAsync"), n = await this.transporter.request(h);
       } catch (h) {
         throw h instanceof Error && (h.message = `Failed to retrieve verification certificates: ${h.message}`), h;
       }
@@ -73275,7 +73275,7 @@ var nn = J((Kt) => {
       let e, t = this.endpoints.oauth2IapPublicKeyUrl.toString();
       try {
         let n = { ...r.RETRY_CONFIG, url: t };
-        Nn.AuthClient.setMethodName(n, "getIapPublicKeysAsync"), e = await this.transporter.request(n);
+        In.AuthClient.setMethodName(n, "getIapPublicKeysAsync"), e = await this.transporter.request(n);
       } catch (n) {
         throw n instanceof Error && (n.message = `Failed to retrieve verification certificates: ${n.message}`), n;
       }
@@ -73304,7 +73304,7 @@ var nn = J((Kt) => {
       if (!_) throw new Error("Can't parse token payload: " + l[1]);
       if (!Object.prototype.hasOwnProperty.call(t, d.kid)) throw new Error("No pem found for envelope: " + JSON.stringify(d));
       let E = t[d.kid];
-      if (d.alg === "ES256" && (h = yC.joseToDer(h, "ES256").toString("base64")), !await u.verify(E, f, h)) throw new Error("Invalid token signature: " + e);
+      if (d.alg === "ES256" && (h = gC.joseToDer(h, "ES256").toString("base64")), !await u.verify(E, f, h)) throw new Error("Invalid token signature: " + e);
       if (!_.iat) throw new Error("No issue time in token: " + JSON.stringify(_));
       if (!_.exp) throw new Error("No expiration time in token: " + JSON.stringify(_));
       let v = Number(_.iat);
@@ -73318,10 +73318,10 @@ var nn = J((Kt) => {
       if (g > R) throw new Error("Token used too late, " + g + " > " + R + ": " + JSON.stringify(_));
       if (s && s.indexOf(_.iss) < 0) throw new Error("Invalid issuer, expected one of [" + s + "], but got " + _.iss);
       if (typeof n < "u" && n !== null) {
-        let S = _.aud, I = false;
-        if (n.constructor === Array ? I = n.indexOf(S) > -1 : I = S === n, !I) throw new Error("Wrong recipient, payload audience != requiredAudience");
+        let S = _.aud, N = false;
+        if (n.constructor === Array ? N = n.indexOf(S) > -1 : N = S === n, !N) throw new Error("Wrong recipient, payload audience != requiredAudience");
       }
-      return new _C.LoginTicket(d, _);
+      return new yC.LoginTicket(d, _);
     }
     async processAndValidateRefreshHandler() {
       if (this.refreshHandler) {
@@ -73335,13 +73335,13 @@ var nn = J((Kt) => {
       return e ? e <= (/* @__PURE__ */ new Date()).getTime() + this.eagerRefreshThresholdMillis : false;
     }
   };
-  Kt.OAuth2Client = Vu;
+  Kt.OAuth2Client = Ju;
 });
-var Yu = J((ci) => {
+var Ku = z((ui) => {
   "use strict";
-  Object.defineProperty(ci, "__esModule", { value: true });
-  ci.Compute = void 0;
-  var bC = Ve(), kp = bo(), CC = nn(), Ku = class extends CC.OAuth2Client {
+  Object.defineProperty(ui, "__esModule", { value: true });
+  ui.Compute = void 0;
+  var _C = Ve(), Rp = bo(), bC = nn(), Vu = class extends bC.OAuth2Client {
     serviceAccountEmail;
     scopes;
     constructor(e = {}) {
@@ -73351,9 +73351,9 @@ var Yu = J((ci) => {
       let e = `service-accounts/${this.serviceAccountEmail}/token`, t;
       try {
         let s = { property: e };
-        this.scopes.length > 0 && (s.params = { scopes: this.scopes.join(",") }), t = await kp.instance(s);
+        this.scopes.length > 0 && (s.params = { scopes: this.scopes.join(",") }), t = await Rp.instance(s);
       } catch (s) {
-        throw s instanceof bC.GaxiosError && (s.message = `Could not refresh access token: ${s.message}`, this.wrapError(s)), s;
+        throw s instanceof _C.GaxiosError && (s.message = `Could not refresh access token: ${s.message}`, this.wrapError(s)), s;
       }
       let n = t;
       return t && t.expires_in && (n.expiry_date = (/* @__PURE__ */ new Date()).getTime() + t.expires_in * 1e3, delete n.expires_in), this.emit("tokens", n), { tokens: n, res: null };
@@ -73362,7 +73362,7 @@ var Yu = J((ci) => {
       let t = `service-accounts/${this.serviceAccountEmail}/identity?format=full&audience=${e}`, n;
       try {
         let s = { property: t };
-        n = await kp.instance(s);
+        n = await Rp.instance(s);
       } catch (s) {
         throw s instanceof Error && (s.message = `Could not fetch ID token: ${s.message}`), s;
       }
@@ -73373,13 +73373,13 @@ var Yu = J((ci) => {
       t && t.status && (e.status = t.status, t.status === 403 ? e.message = "A Forbidden error was returned while attempting to retrieve an access token for the Compute Engine built-in service account. This may be because the Compute Engine instance does not have the correct permission scopes specified: " + e.message : t.status === 404 && (e.message = "A Not Found error was returned while attempting to retrieve an accesstoken for the Compute Engine built-in service account. This may be because the Compute Engine instance does not have any permission scopes specified: " + e.message));
     }
   };
-  ci.Compute = Ku;
+  ui.Compute = Vu;
 });
-var Qu = J((li) => {
+var Xu = z((ci) => {
   "use strict";
-  Object.defineProperty(li, "__esModule", { value: true });
-  li.IdTokenClient = void 0;
-  var EC = nn(), Xu = class extends EC.OAuth2Client {
+  Object.defineProperty(ci, "__esModule", { value: true });
+  ci.IdTokenClient = void 0;
+  var CC = nn(), Yu = class extends CC.OAuth2Client {
     targetAudience;
     idTokenProvider;
     constructor(e) {
@@ -73397,231 +73397,231 @@ var Qu = J((li) => {
       if (t) return JSON.parse(Buffer.from(t, "base64").toString("ascii")).exp * 1e3;
     }
   };
-  li.IdTokenClient = Xu;
+  ci.IdTokenClient = Yu;
 });
-var Zu = J((In) => {
+var Qu = z((Nn) => {
   "use strict";
-  Object.defineProperty(In, "__esModule", { value: true });
-  In.GCPEnv = void 0;
-  In.clear = AC;
-  In.getEnv = wC;
-  var Fp = bo(), mr;
+  Object.defineProperty(Nn, "__esModule", { value: true });
+  Nn.GCPEnv = void 0;
+  Nn.clear = EC;
+  Nn.getEnv = AC;
+  var kp = bo(), mr;
   (function(r) {
     r.APP_ENGINE = "APP_ENGINE", r.KUBERNETES_ENGINE = "KUBERNETES_ENGINE", r.CLOUD_FUNCTIONS = "CLOUD_FUNCTIONS", r.COMPUTE_ENGINE = "COMPUTE_ENGINE", r.CLOUD_RUN = "CLOUD_RUN", r.NONE = "NONE";
-  })(mr || (In.GCPEnv = mr = {}));
+  })(mr || (Nn.GCPEnv = mr = {}));
   var Ao;
-  function AC() {
+  function EC() {
     Ao = void 0;
   }
+  async function AC() {
+    return Ao || (Ao = wC(), Ao);
+  }
   async function wC() {
-    return Ao || (Ao = DC(), Ao);
-  }
-  async function DC() {
     let r = mr.NONE;
-    return SC() ? r = mr.APP_ENGINE : vC() ? r = mr.CLOUD_FUNCTIONS : await kC() ? await RC() ? r = mr.KUBERNETES_ENGINE : TC() ? r = mr.CLOUD_RUN : r = mr.COMPUTE_ENGINE : r = mr.NONE, r;
+    return DC() ? r = mr.APP_ENGINE : SC() ? r = mr.CLOUD_FUNCTIONS : await RC() ? await TC() ? r = mr.KUBERNETES_ENGINE : vC() ? r = mr.CLOUD_RUN : r = mr.COMPUTE_ENGINE : r = mr.NONE, r;
   }
-  function SC() {
+  function DC() {
     return !!(process.env.GAE_SERVICE || process.env.GAE_MODULE_NAME);
   }
-  function vC() {
+  function SC() {
     return !!(process.env.FUNCTION_NAME || process.env.FUNCTION_TARGET);
   }
-  function TC() {
+  function vC() {
     return !!process.env.K_CONFIGURATION;
   }
-  async function RC() {
+  async function TC() {
     try {
-      return await Fp.instance("attributes/cluster-name"), true;
+      return await kp.instance("attributes/cluster-name"), true;
     } catch {
       return false;
     }
   }
-  async function kC() {
-    return Fp.isAvailable();
+  async function RC() {
+    return kp.isAvailable();
   }
 });
-var ec = J((ZS, Op) => {
-  var fi = Bn().Buffer, FC = X("stream"), OC = X("util");
-  function di(r) {
-    if (this.buffer = null, this.writable = true, this.readable = true, !r) return this.buffer = fi.alloc(0), this;
-    if (typeof r.pipe == "function") return this.buffer = fi.alloc(0), r.pipe(this), this;
+var Zu = z((QS, Fp) => {
+  var li = Bn().Buffer, kC = X("stream"), FC = X("util");
+  function fi(r) {
+    if (this.buffer = null, this.writable = true, this.readable = true, !r) return this.buffer = li.alloc(0), this;
+    if (typeof r.pipe == "function") return this.buffer = li.alloc(0), r.pipe(this), this;
     if (r.length || typeof r == "object") return this.buffer = r, this.writable = false, process.nextTick(function() {
       this.emit("end", r), this.readable = false, this.emit("close");
     }.bind(this)), this;
     throw new TypeError("Unexpected data type (" + typeof r + ")");
   }
-  OC.inherits(di, FC);
-  di.prototype.write = function(e) {
-    this.buffer = fi.concat([this.buffer, fi.from(e)]), this.emit("data", e);
+  FC.inherits(fi, kC);
+  fi.prototype.write = function(e) {
+    this.buffer = li.concat([this.buffer, li.from(e)]), this.emit("data", e);
   };
-  di.prototype.end = function(e) {
+  fi.prototype.end = function(e) {
     e && this.write(e), this.emit("end", e), this.emit("close"), this.writable = false, this.readable = false;
   };
-  Op.exports = di;
+  Fp.exports = fi;
 });
-var xp = J((ev, Pp) => {
+var Pp = z((ZS, Op) => {
   "use strict";
-  var wo = X("buffer").Buffer, tc = X("buffer").SlowBuffer;
-  Pp.exports = hi;
-  function hi(r, e) {
+  var wo = X("buffer").Buffer, ec = X("buffer").SlowBuffer;
+  Op.exports = di;
+  function di(r, e) {
     if (!wo.isBuffer(r) || !wo.isBuffer(e) || r.length !== e.length) return false;
     for (var t = 0, n = 0; n < r.length; n++) t |= r[n] ^ e[n];
     return t === 0;
   }
-  hi.install = function() {
-    wo.prototype.equal = tc.prototype.equal = function(e) {
-      return hi(this, e);
+  di.install = function() {
+    wo.prototype.equal = ec.prototype.equal = function(e) {
+      return di(this, e);
     };
   };
-  var PC = wo.prototype.equal, xC = tc.prototype.equal;
-  hi.restore = function() {
-    wo.prototype.equal = PC, tc.prototype.equal = xC;
+  var OC = wo.prototype.equal, PC = ec.prototype.equal;
+  di.restore = function() {
+    wo.prototype.equal = OC, ec.prototype.equal = PC;
   };
 });
-var sc = J((tv, $p) => {
-  var Ln = Bn().Buffer, vt = X("crypto"), Np = Lu(), Bp = X("util"), BC = `"%s" is not a valid algorithm.
+var oc = z((ev, Mp) => {
+  var Ln = Bn().Buffer, vt = X("crypto"), Bp = ju(), xp = X("util"), xC = `"%s" is not a valid algorithm.
   Supported algorithms are:
-  "HS256", "HS384", "HS512", "RS256", "RS384", "RS512", "PS256", "PS384", "PS512", "ES256", "ES384", "ES512" and "none".`, Do = "secret must be a string or buffer", jn = "key must be a string or a buffer", NC = "key must be a string, a buffer or an object", nc = typeof vt.createPublicKey == "function";
-  nc && (jn += " or a KeyObject", Do += "or a KeyObject");
+  "HS256", "HS384", "HS512", "RS256", "RS384", "RS512", "PS256", "PS384", "PS512", "ES256", "ES384", "ES512" and "none".`, Do = "secret must be a string or buffer", jn = "key must be a string or a buffer", BC = "key must be a string, a buffer or an object", rc = typeof vt.createPublicKey == "function";
+  rc && (jn += " or a KeyObject", Do += "or a KeyObject");
   function Ip(r) {
-    if (!Ln.isBuffer(r) && typeof r != "string" && (!nc || typeof r != "object" || typeof r.type != "string" || typeof r.asymmetricKeyType != "string" || typeof r.export != "function")) throw qt(jn);
+    if (!Ln.isBuffer(r) && typeof r != "string" && (!rc || typeof r != "object" || typeof r.type != "string" || typeof r.asymmetricKeyType != "string" || typeof r.export != "function")) throw qt(jn);
   }
-  function jp(r) {
-    if (!Ln.isBuffer(r) && typeof r != "string" && typeof r != "object") throw qt(NC);
+  function Np(r) {
+    if (!Ln.isBuffer(r) && typeof r != "string" && typeof r != "object") throw qt(BC);
   }
   function IC(r) {
     if (!Ln.isBuffer(r)) {
       if (typeof r == "string") return r;
-      if (!nc || typeof r != "object" || r.type !== "secret" || typeof r.export != "function") throw qt(Do);
+      if (!rc || typeof r != "object" || r.type !== "secret" || typeof r.export != "function") throw qt(Do);
     }
   }
-  function oc(r) {
+  function nc(r) {
     return r.replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
   }
-  function Lp(r) {
+  function jp(r) {
     r = r.toString();
     var e = 4 - r.length % 4;
     if (e !== 4) for (var t = 0; t < e; ++t) r += "=";
     return r.replace(/\-/g, "+").replace(/_/g, "/");
   }
   function qt(r) {
-    var e = [].slice.call(arguments, 1), t = Bp.format.bind(Bp, r).apply(null, e);
+    var e = [].slice.call(arguments, 1), t = xp.format.bind(xp, r).apply(null, e);
     return new TypeError(t);
   }
-  function jC(r) {
+  function NC(r) {
     return Ln.isBuffer(r) || typeof r == "string";
   }
   function So(r) {
-    return jC(r) || (r = JSON.stringify(r)), r;
+    return NC(r) || (r = JSON.stringify(r)), r;
   }
-  function Up(r) {
+  function Lp(r) {
     return function(t, n) {
       IC(n), t = So(t);
       var s = vt.createHmac("sha" + r, n), a = (s.update(t), s.digest("base64"));
-      return oc(a);
+      return nc(a);
     };
   }
-  var rc, LC = "timingSafeEqual" in vt ? function(e, t) {
+  var tc, jC = "timingSafeEqual" in vt ? function(e, t) {
     return e.byteLength !== t.byteLength ? false : vt.timingSafeEqual(e, t);
   } : function(e, t) {
-    return rc || (rc = xp()), rc(e, t);
+    return tc || (tc = Pp()), tc(e, t);
   };
-  function UC(r) {
+  function LC(r) {
     return function(t, n, s) {
-      var a = Up(r)(t, s);
-      return LC(Ln.from(n), Ln.from(a));
+      var a = Lp(r)(t, s);
+      return jC(Ln.from(n), Ln.from(a));
+    };
+  }
+  function Up(r) {
+    return function(t, n) {
+      Np(n), t = So(t);
+      var s = vt.createSign("RSA-SHA" + r), a = (s.update(t), s.sign(n, "base64"));
+      return nc(a);
     };
   }
   function qp(r) {
-    return function(t, n) {
-      jp(n), t = So(t);
-      var s = vt.createSign("RSA-SHA" + r), a = (s.update(t), s.sign(n, "base64"));
-      return oc(a);
-    };
-  }
-  function Mp(r) {
     return function(t, n, s) {
-      Ip(s), t = So(t), n = Lp(n);
+      Ip(s), t = So(t), n = jp(n);
       var a = vt.createVerify("RSA-SHA" + r);
       return a.update(t), a.verify(s, n, "base64");
     };
   }
-  function qC(r) {
+  function UC(r) {
     return function(t, n) {
-      jp(n), t = So(t);
+      Np(n), t = So(t);
       var s = vt.createSign("RSA-SHA" + r), a = (s.update(t), s.sign({ key: n, padding: vt.constants.RSA_PKCS1_PSS_PADDING, saltLength: vt.constants.RSA_PSS_SALTLEN_DIGEST }, "base64"));
-      return oc(a);
+      return nc(a);
     };
   }
-  function MC(r) {
+  function qC(r) {
     return function(t, n, s) {
-      Ip(s), t = So(t), n = Lp(n);
+      Ip(s), t = So(t), n = jp(n);
       var a = vt.createVerify("RSA-SHA" + r);
       return a.update(t), a.verify({ key: s, padding: vt.constants.RSA_PKCS1_PSS_PADDING, saltLength: vt.constants.RSA_PSS_SALTLEN_DIGEST }, n, "base64");
     };
   }
-  function $C(r) {
-    var e = qp(r);
+  function MC(r) {
+    var e = Up(r);
     return function() {
       var n = e.apply(null, arguments);
-      return n = Np.derToJose(n, "ES" + r), n;
+      return n = Bp.derToJose(n, "ES" + r), n;
     };
   }
-  function HC(r) {
-    var e = Mp(r);
+  function $C(r) {
+    var e = qp(r);
     return function(n, s, a) {
-      s = Np.joseToDer(s, "ES" + r).toString("base64");
+      s = Bp.joseToDer(s, "ES" + r).toString("base64");
       var u = e(n, s, a);
       return u;
     };
   }
-  function GC() {
+  function HC() {
     return function() {
       return "";
     };
   }
-  function WC() {
+  function GC() {
     return function(e, t) {
       return t === "";
     };
   }
-  $p.exports = function(e) {
-    var t = { hs: Up, rs: qp, ps: qC, es: $C, none: GC }, n = { hs: UC, rs: Mp, ps: MC, es: HC, none: WC }, s = e.match(/^(RS|PS|ES|HS)(256|384|512)$|^(none)$/);
-    if (!s) throw qt(BC, e);
+  Mp.exports = function(e) {
+    var t = { hs: Lp, rs: Up, ps: UC, es: MC, none: HC }, n = { hs: LC, rs: qp, ps: qC, es: $C, none: GC }, s = e.match(/^(RS|PS|ES|HS)(256|384|512)$|^(none)$/);
+    if (!s) throw qt(xC, e);
     var a = (s[1] || s[3]).toLowerCase(), u = s[2];
     return { sign: t[a](u), verify: n[a](u) };
   };
 });
-var ic = J((rv, Hp) => {
-  var JC = X("buffer").Buffer;
-  Hp.exports = function(e) {
-    return typeof e == "string" ? e : typeof e == "number" || JC.isBuffer(e) ? e.toString() : JSON.stringify(e);
+var sc = z((tv, $p) => {
+  var WC = X("buffer").Buffer;
+  $p.exports = function(e) {
+    return typeof e == "string" ? e : typeof e == "number" || WC.isBuffer(e) ? e.toString() : JSON.stringify(e);
   };
 });
-var Kp = J((nv, Vp) => {
-  var zC = Bn().Buffer, Gp = ec(), VC = sc(), KC = X("stream"), Wp = ic(), ac = X("util");
-  function Jp(r, e) {
+var Vp = z((rv, Jp) => {
+  var zC = Bn().Buffer, Hp = Zu(), JC = oc(), VC = X("stream"), Gp = sc(), ic = X("util");
+  function Wp(r, e) {
     return zC.from(r, e).toString("base64").replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
   }
-  function YC(r, e, t) {
+  function KC(r, e, t) {
     t = t || "utf8";
-    var n = Jp(Wp(r), "binary"), s = Jp(Wp(e), t);
-    return ac.format("%s.%s", n, s);
+    var n = Wp(Gp(r), "binary"), s = Wp(Gp(e), t);
+    return ic.format("%s.%s", n, s);
   }
   function zp(r) {
-    var e = r.header, t = r.payload, n = r.secret || r.privateKey, s = r.encoding, a = VC(e.alg), u = YC(e, t, s), l = a.sign(u, n);
-    return ac.format("%s.%s", u, l);
+    var e = r.header, t = r.payload, n = r.secret || r.privateKey, s = r.encoding, a = JC(e.alg), u = KC(e, t, s), l = a.sign(u, n);
+    return ic.format("%s.%s", u, l);
   }
-  function pi(r) {
-    var e = r.secret || r.privateKey || r.key, t = new Gp(e);
-    this.readable = true, this.header = r.header, this.encoding = r.encoding, this.secret = this.privateKey = this.key = t, this.payload = new Gp(r.payload), this.secret.once("close", function() {
+  function hi(r) {
+    var e = r.secret || r.privateKey || r.key, t = new Hp(e);
+    this.readable = true, this.header = r.header, this.encoding = r.encoding, this.secret = this.privateKey = this.key = t, this.payload = new Hp(r.payload), this.secret.once("close", function() {
       !this.payload.writable && this.readable && this.sign();
     }.bind(this)), this.payload.once("close", function() {
       !this.secret.writable && this.readable && this.sign();
     }.bind(this));
   }
-  ac.inherits(pi, KC);
-  pi.prototype.sign = function() {
+  ic.inherits(hi, VC);
+  hi.prototype.sign = function() {
     try {
       var e = zp({ header: this.header, payload: this.payload.buffer, secret: this.secret.buffer, encoding: this.encoding });
       return this.emit("done", e), this.emit("data", e), this.emit("end"), this.readable = false, e;
@@ -73629,101 +73629,101 @@ var Kp = J((nv, Vp) => {
       this.readable = false, this.emit("error", t), this.emit("close");
     }
   };
-  pi.sign = zp;
-  Vp.exports = pi;
+  hi.sign = zp;
+  Jp.exports = hi;
 });
-var sm = J((ov, om) => {
-  var Xp = Bn().Buffer, Yp = ec(), XC = sc(), QC = X("stream"), Qp = ic(), ZC = X("util"), eE = /^[a-zA-Z0-9\-_]+?\.[a-zA-Z0-9\-_]+?\.([a-zA-Z0-9\-_]+)?$/;
-  function tE(r) {
+var om = z((nv, nm) => {
+  var Yp = Bn().Buffer, Kp = Zu(), YC = oc(), XC = X("stream"), Xp = sc(), QC = X("util"), ZC = /^[a-zA-Z0-9\-_]+?\.[a-zA-Z0-9\-_]+?\.([a-zA-Z0-9\-_]+)?$/;
+  function eE(r) {
     return Object.prototype.toString.call(r) === "[object Object]";
   }
-  function rE(r) {
-    if (tE(r)) return r;
+  function tE(r) {
+    if (eE(r)) return r;
     try {
       return JSON.parse(r);
     } catch {
       return;
     }
   }
-  function Zp(r) {
+  function Qp(r) {
     var e = r.split(".", 1)[0];
-    return rE(Xp.from(e, "base64").toString("binary"));
+    return tE(Yp.from(e, "base64").toString("binary"));
   }
-  function nE(r) {
+  function rE(r) {
     return r.split(".", 2).join(".");
   }
-  function em(r) {
+  function Zp(r) {
     return r.split(".")[2];
   }
-  function oE(r, e) {
+  function nE(r, e) {
     e = e || "utf8";
     var t = r.split(".")[1];
-    return Xp.from(t, "base64").toString(e);
+    return Yp.from(t, "base64").toString(e);
   }
-  function tm(r) {
-    return eE.test(r) && !!Zp(r);
+  function em(r) {
+    return ZC.test(r) && !!Qp(r);
   }
-  function rm(r, e, t) {
+  function tm(r, e, t) {
     if (!e) {
       var n = new Error("Missing algorithm parameter for jws.verify");
       throw n.code = "MISSING_ALGORITHM", n;
     }
-    r = Qp(r);
-    var s = em(r), a = nE(r), u = XC(e);
+    r = Xp(r);
+    var s = Zp(r), a = rE(r), u = YC(e);
     return u.verify(a, s, t);
   }
-  function nm(r, e) {
-    if (e = e || {}, r = Qp(r), !tm(r)) return null;
-    var t = Zp(r);
+  function rm(r, e) {
+    if (e = e || {}, r = Xp(r), !em(r)) return null;
+    var t = Qp(r);
     if (!t) return null;
-    var n = oE(r);
-    return (t.typ === "JWT" || e.json) && (n = JSON.parse(n, e.encoding)), { header: t, payload: n, signature: em(r) };
+    var n = nE(r);
+    return (t.typ === "JWT" || e.json) && (n = JSON.parse(n, e.encoding)), { header: t, payload: n, signature: Zp(r) };
   }
   function Un(r) {
     r = r || {};
-    var e = r.secret || r.publicKey || r.key, t = new Yp(e);
-    this.readable = true, this.algorithm = r.algorithm, this.encoding = r.encoding, this.secret = this.publicKey = this.key = t, this.signature = new Yp(r.signature), this.secret.once("close", function() {
+    var e = r.secret || r.publicKey || r.key, t = new Kp(e);
+    this.readable = true, this.algorithm = r.algorithm, this.encoding = r.encoding, this.secret = this.publicKey = this.key = t, this.signature = new Kp(r.signature), this.secret.once("close", function() {
       !this.signature.writable && this.readable && this.verify();
     }.bind(this)), this.signature.once("close", function() {
       !this.secret.writable && this.readable && this.verify();
     }.bind(this));
   }
-  ZC.inherits(Un, QC);
+  QC.inherits(Un, XC);
   Un.prototype.verify = function() {
     try {
-      var e = rm(this.signature.buffer, this.algorithm, this.key.buffer), t = nm(this.signature.buffer, this.encoding);
+      var e = tm(this.signature.buffer, this.algorithm, this.key.buffer), t = rm(this.signature.buffer, this.encoding);
       return this.emit("done", e, t), this.emit("data", e), this.emit("end"), this.readable = false, e;
     } catch (n) {
       this.readable = false, this.emit("error", n), this.emit("close");
     }
   };
-  Un.decode = nm;
-  Un.isValid = tm;
-  Un.verify = rm;
-  om.exports = Un;
+  Un.decode = rm;
+  Un.isValid = em;
+  Un.verify = tm;
+  nm.exports = Un;
 });
-var uc = J((Nr) => {
-  var im = Kp(), mi = sm(), sE = ["HS256", "HS384", "HS512", "RS256", "RS384", "RS512", "PS256", "PS384", "PS512", "ES256", "ES384", "ES512"];
-  Nr.ALGORITHMS = sE;
-  Nr.sign = im.sign;
-  Nr.verify = mi.verify;
-  Nr.decode = mi.decode;
-  Nr.isValid = mi.isValid;
-  Nr.createSign = function(e) {
-    return new im(e);
+var ac = z((Ir) => {
+  var sm = Vp(), pi = om(), oE = ["HS256", "HS384", "HS512", "RS256", "RS384", "RS512", "PS256", "PS384", "PS512", "ES256", "ES384", "ES512"];
+  Ir.ALGORITHMS = oE;
+  Ir.sign = sm.sign;
+  Ir.verify = pi.verify;
+  Ir.decode = pi.decode;
+  Ir.isValid = pi.isValid;
+  Ir.createSign = function(e) {
+    return new sm(e);
   };
-  Nr.createVerify = function(e) {
-    return new mi(e);
+  Ir.createVerify = function(e) {
+    return new pi(e);
   };
 });
-var Em = J((yi) => {
+var Cm = z((gi) => {
   "use strict";
-  Object.defineProperty(yi, "__esModule", { value: true });
-  yi.GoogleToken = void 0;
-  var am = gi(X("fs")), iE = Ve(), aE = gi(uc()), uE = gi(X("path")), cE = X("util");
-  function gi(r, e) {
+  Object.defineProperty(gi, "__esModule", { value: true });
+  gi.GoogleToken = void 0;
+  var im = mi(X("fs")), sE = Ve(), iE = mi(ac()), aE = mi(X("path")), uE = X("util");
+  function mi(r, e) {
     if (typeof WeakMap == "function") var t = /* @__PURE__ */ new WeakMap(), n = /* @__PURE__ */ new WeakMap();
-    return (gi = function(a, u) {
+    return (mi = function(a, u) {
       if (!u && a && a.__esModule) return a;
       var l, f, h = { __proto__: null, default: a };
       if (a === null || gr(a) != "object" && typeof a != "function") return h;
@@ -73743,86 +73743,86 @@ var Em = J((yi) => {
       return e && typeof Symbol == "function" && e.constructor === Symbol && e !== Symbol.prototype ? "symbol" : typeof e;
     }, gr(r);
   }
-  function lE(r, e) {
-    gm(r, e), e.add(r);
+  function cE(r, e) {
+    mm(r, e), e.add(r);
   }
-  function fE(r, e, t) {
-    gm(r, e), e.set(r, t);
+  function lE(r, e, t) {
+    mm(r, e), e.set(r, t);
   }
-  function gm(r, e) {
+  function mm(r, e) {
     if (e.has(r)) throw new TypeError("Cannot initialize the same private elements twice on an object");
   }
-  function um(r, e, t) {
+  function am(r, e, t) {
     return r.set(Mt(r, e), t), t;
   }
-  function cm(r, e) {
+  function um(r, e) {
     return r.get(Mt(r, e));
   }
   function Mt(r, e, t) {
     if (typeof r == "function" ? r === e : r.has(e)) return arguments.length < 3 ? e : t;
     throw new TypeError("Private element is not present on this object");
   }
-  function lm(r, e) {
+  function cm(r, e) {
     for (var t = 0; t < e.length; t++) {
       var n = e[t];
-      n.enumerable = n.enumerable || false, n.configurable = true, "value" in n && (n.writable = true), Object.defineProperty(r, bm(n.key), n);
+      n.enumerable = n.enumerable || false, n.configurable = true, "value" in n && (n.writable = true), Object.defineProperty(r, _m(n.key), n);
     }
   }
-  function ym(r, e, t) {
-    return e && lm(r.prototype, e), t && lm(r, t), Object.defineProperty(r, "prototype", { writable: false }), r;
+  function gm(r, e, t) {
+    return e && cm(r.prototype, e), t && cm(r, t), Object.defineProperty(r, "prototype", { writable: false }), r;
   }
-  function _m(r, e) {
+  function ym(r, e) {
     if (!(r instanceof e)) throw new TypeError("Cannot call a class as a function");
   }
-  function dE(r, e, t) {
-    return e = ko(e), hE(r, pc() ? Reflect.construct(e, t || [], ko(r).constructor) : e.apply(r, t));
+  function fE(r, e, t) {
+    return e = ko(e), dE(r, hc() ? Reflect.construct(e, t || [], ko(r).constructor) : e.apply(r, t));
   }
-  function hE(r, e) {
+  function dE(r, e) {
     if (e && (gr(e) == "object" || typeof e == "function")) return e;
     if (e !== void 0) throw new TypeError("Derived constructors may only return object or undefined");
-    return pE(r);
+    return hE(r);
   }
-  function pE(r) {
+  function hE(r) {
     if (r === void 0) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
     return r;
   }
-  function mE(r, e) {
+  function pE(r, e) {
     if (typeof e != "function" && e !== null) throw new TypeError("Super expression must either be null or a function");
     r.prototype = Object.create(e && e.prototype, { constructor: { value: r, writable: true, configurable: true } }), Object.defineProperty(r, "prototype", { writable: false }), e && Ro(r, e);
   }
-  function cc(r) {
+  function uc(r) {
     var e = typeof Map == "function" ? /* @__PURE__ */ new Map() : void 0;
-    return cc = function(n) {
-      if (n === null || !yE(n)) return n;
+    return uc = function(n) {
+      if (n === null || !gE(n)) return n;
       if (typeof n != "function") throw new TypeError("Super expression must either be null or a function");
       if (e !== void 0) {
         if (e.has(n)) return e.get(n);
         e.set(n, s);
       }
       function s() {
-        return gE(n, arguments, ko(this).constructor);
+        return mE(n, arguments, ko(this).constructor);
       }
       return s.prototype = Object.create(n.prototype, { constructor: { value: s, enumerable: false, writable: true, configurable: true } }), Ro(s, n);
-    }, cc(r);
+    }, uc(r);
   }
-  function gE(r, e, t) {
-    if (pc()) return Reflect.construct.apply(null, arguments);
+  function mE(r, e, t) {
+    if (hc()) return Reflect.construct.apply(null, arguments);
     var n = [null];
     n.push.apply(n, e);
     var s = new (r.bind.apply(r, n))();
     return t && Ro(s, t.prototype), s;
   }
-  function pc() {
+  function hc() {
     try {
       var r = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {
       }));
     } catch {
     }
-    return (pc = function() {
+    return (hc = function() {
       return !!r;
     })();
   }
-  function yE(r) {
+  function gE(r) {
     try {
       return Function.toString.call(r).indexOf("[native code]") !== -1;
     } catch {
@@ -73840,13 +73840,13 @@ var Em = J((yi) => {
     }, ko(r);
   }
   function mt(r, e, t) {
-    return (e = bm(e)) in r ? Object.defineProperty(r, e, { value: t, enumerable: true, configurable: true, writable: true }) : r[e] = t, r;
+    return (e = _m(e)) in r ? Object.defineProperty(r, e, { value: t, enumerable: true, configurable: true, writable: true }) : r[e] = t, r;
   }
-  function bm(r) {
-    var e = _E(r, "string");
+  function _m(r) {
+    var e = yE(r, "string");
     return gr(e) == "symbol" ? e : e + "";
   }
-  function _E(r, e) {
+  function yE(r, e) {
     if (gr(r) != "object" || !r) return r;
     var t = r[Symbol.toPrimitive];
     if (t !== void 0) {
@@ -73860,14 +73860,14 @@ var Em = J((yi) => {
     var r, e, t = typeof Symbol == "function" ? Symbol : {}, n = t.iterator || "@@iterator", s = t.toStringTag || "@@toStringTag";
     function a(P, v, A, g) {
       var b = v && v.prototype instanceof l ? v : l, R = Object.create(b.prototype);
-      return gt(R, "_invoke", (function(S, I, L) {
+      return gt(R, "_invoke", (function(S, N, L) {
         var U, H, K, W = 0, we = L || [], he = false, fe = { p: 0, n: 0, v: r, a: ye, f: ye.bind(r, 4), d: function(de, Z) {
           return U = de, H = 0, K = r, fe.n = Z, u;
         } };
         function ye(re, de) {
           for (H = re, K = de, e = 0; !he && W && !Z && e < we.length; e++) {
-            var Z, ue = we[e], z = fe.p, oe = ue[2];
-            re > 3 ? (Z = oe === de) && (K = ue[(H = ue[4]) ? 5 : (H = 3, 3)], ue[4] = ue[5] = r) : ue[0] <= z && ((Z = re < 2 && z < ue[1]) ? (H = 0, fe.v = de, fe.n = ue[1]) : z < oe && (Z = re < 3 || ue[0] > de || de > oe) && (ue[4] = re, ue[5] = de, fe.n = oe, H = 0));
+            var Z, ue = we[e], J = fe.p, oe = ue[2];
+            re > 3 ? (Z = oe === de) && (K = ue[(H = ue[4]) ? 5 : (H = 3, 3)], ue[4] = ue[5] = r) : ue[0] <= J && ((Z = re < 2 && J < ue[1]) ? (H = 0, fe.v = de, fe.n = ue[1]) : J < oe && (Z = re < 3 || ue[0] > de || de > oe) && (ue[4] = re, ue[5] = de, fe.n = oe, H = 0));
           }
           if (Z || re > 1) return u;
           throw he = true, de;
@@ -73884,7 +73884,7 @@ var Em = J((yi) => {
                   K = e.value, H < 2 && (H = 0);
                 } else H === 1 && (e = U.return) && e.call(U), H < 2 && (K = TypeError("The iterator does not provide a '" + re + "' method"), H = 1);
                 U = r;
-              } else if ((e = (he = fe.n < 0) ? K : S.call(I, fe)) !== u) break;
+              } else if ((e = (he = fe.n < 0) ? K : S.call(N, fe)) !== u) break;
             } catch (ue) {
               U = r, H = 1, K = ue;
             } finally {
@@ -73936,7 +73936,7 @@ var Em = J((yi) => {
       }
     }, gt(r, e, t, n);
   }
-  function fm(r, e, t, n, s, a, u) {
+  function lm(r, e, t, n, s, a, u) {
     try {
       var l = r[a](u), f = l.value;
     } catch (h) {
@@ -73950,16 +73950,16 @@ var Em = J((yi) => {
       return new Promise(function(n, s) {
         var a = r.apply(e, t);
         function u(f) {
-          fm(a, n, s, u, l, "next", f);
+          lm(a, n, s, u, l, "next", f);
         }
         function l(f) {
-          fm(a, n, s, u, l, "throw", f);
+          lm(a, n, s, u, l, "throw", f);
         }
         u(void 0);
       });
     };
   }
-  var dm = am.readFile ? (0, cE.promisify)(am.readFile) : qn(yt().m(function r() {
+  var fm = im.readFile ? (0, uE.promisify)(im.readFile) : qn(yt().m(function r() {
     return yt().w(function(e) {
       for (; ; ) switch (e.n) {
         case 0:
@@ -73968,19 +73968,19 @@ var Em = J((yi) => {
           return e.a(2);
       }
     }, r);
-  })), hm = "https://oauth2.googleapis.com/token", bE = "https://oauth2.googleapis.com/revoke?token=", To = (function(r) {
+  })), dm = "https://oauth2.googleapis.com/token", _E = "https://oauth2.googleapis.com/revoke?token=", To = (function(r) {
     function e(t, n) {
       var s;
-      return _m(this, e), s = dE(this, e, [t]), mt(s, "code", void 0), s.code = n, s;
+      return ym(this, e), s = fE(this, e, [t]), mt(s, "code", void 0), s.code = n, s;
     }
-    return mE(e, r), ym(e);
-  })(cc(Error)), vo = /* @__PURE__ */ new WeakMap(), Yt = /* @__PURE__ */ new WeakSet(), iv = yi.GoogleToken = (function() {
+    return pE(e, r), gm(e);
+  })(uc(Error)), vo = /* @__PURE__ */ new WeakMap(), Yt = /* @__PURE__ */ new WeakSet(), sv = gi.GoogleToken = (function() {
     function r(e) {
-      _m(this, r), lE(this, Yt), mt(this, "expiresAt", void 0), mt(this, "key", void 0), mt(this, "keyFile", void 0), mt(this, "iss", void 0), mt(this, "sub", void 0), mt(this, "scope", void 0), mt(this, "rawToken", void 0), mt(this, "tokenExpires", void 0), mt(this, "email", void 0), mt(this, "additionalClaims", void 0), mt(this, "eagerRefreshThresholdMillis", void 0), mt(this, "transporter", { request: function(n) {
-        return (0, iE.request)(n);
-      } }), fE(this, vo, void 0), Mt(Yt, this, Cm).call(this, e);
+      ym(this, r), cE(this, Yt), mt(this, "expiresAt", void 0), mt(this, "key", void 0), mt(this, "keyFile", void 0), mt(this, "iss", void 0), mt(this, "sub", void 0), mt(this, "scope", void 0), mt(this, "rawToken", void 0), mt(this, "tokenExpires", void 0), mt(this, "email", void 0), mt(this, "additionalClaims", void 0), mt(this, "eagerRefreshThresholdMillis", void 0), mt(this, "transporter", { request: function(n) {
+        return (0, sE.request)(n);
+      } }), lE(this, vo, void 0), Mt(Yt, this, bm).call(this, e);
     }
-    return ym(r, [{ key: "accessToken", get: function() {
+    return gm(r, [{ key: "accessToken", get: function() {
       return this.rawToken ? this.rawToken.access_token : void 0;
     } }, { key: "idToken", get: function() {
       return this.rawToken ? this.rawToken.id_token : void 0;
@@ -73998,22 +73998,22 @@ var Em = J((yi) => {
       var n = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
       if (gr(t) === "object" && (n = t, t = void 0), n = Object.assign({ forceRefresh: false }, n), t) {
         var s = t;
-        Mt(Yt, this, pm).call(this, n).then(function(a) {
+        Mt(Yt, this, hm).call(this, n).then(function(a) {
           return s(null, a);
         }, t);
         return;
       }
-      return Mt(Yt, this, pm).call(this, n);
+      return Mt(Yt, this, hm).call(this, n);
     } }, { key: "getCredentials", value: (function() {
       var e = qn(yt().m(function n(s) {
         var a, u, l, f, h, d, _;
         return yt().w(function(E) {
           for (; ; ) switch (E.n) {
             case 0:
-              a = uE.extname(s), _ = a, E.n = _ === ".json" ? 1 : _ === ".der" || _ === ".crt" || _ === ".pem" ? 4 : _ === ".p12" || _ === ".pfx" ? 6 : 7;
+              a = aE.extname(s), _ = a, E.n = _ === ".json" ? 1 : _ === ".der" || _ === ".crt" || _ === ".pem" ? 4 : _ === ".p12" || _ === ".pfx" ? 6 : 7;
               break;
             case 1:
-              return E.n = 2, dm(s, "utf8");
+              return E.n = 2, fm(s, "utf8");
             case 2:
               if (u = E.v, l = JSON.parse(u), f = l.private_key, h = l.client_email, !(!f || !h)) {
                 E.n = 3;
@@ -74023,7 +74023,7 @@ var Em = J((yi) => {
             case 3:
               return E.a(2, { privateKey: f, clientEmail: h });
             case 4:
-              return E.n = 5, dm(s, "utf8");
+              return E.n = 5, fm(s, "utf8");
             case 5:
               return d = E.v, E.a(2, { privateKey: d });
             case 6:
@@ -74041,44 +74041,44 @@ var Em = J((yi) => {
       return t;
     })() }, { key: "revokeToken", value: function(t) {
       if (t) {
-        Mt(Yt, this, mm).call(this).then(function() {
+        Mt(Yt, this, pm).call(this).then(function() {
           return t();
         }, t);
         return;
       }
-      return Mt(Yt, this, mm).call(this);
+      return Mt(Yt, this, pm).call(this);
     } }]);
   })();
-  function pm(r) {
-    return lc.apply(this, arguments);
+  function hm(r) {
+    return cc.apply(this, arguments);
   }
-  function lc() {
-    return lc = qn(yt().m(function r(e) {
+  function cc() {
+    return cc = qn(yt().m(function r(e) {
       return yt().w(function(t) {
         for (; ; ) switch (t.n) {
           case 0:
-            if (!(cm(vo, this) && !e.forceRefresh)) {
+            if (!(um(vo, this) && !e.forceRefresh)) {
               t.n = 1;
               break;
             }
-            return t.a(2, cm(vo, this));
+            return t.a(2, um(vo, this));
           case 1:
-            return t.p = 1, t.n = 2, um(vo, this, Mt(Yt, this, CE).call(this, e));
+            return t.p = 1, t.n = 2, am(vo, this, Mt(Yt, this, bE).call(this, e));
           case 2:
             return t.a(2, t.v);
           case 3:
-            return t.p = 3, um(vo, this, void 0), t.f(3);
+            return t.p = 3, am(vo, this, void 0), t.f(3);
           case 4:
             return t.a(2);
         }
       }, r, this, [[1, , 3, 4]]);
-    })), lc.apply(this, arguments);
+    })), cc.apply(this, arguments);
   }
-  function CE(r) {
-    return fc.apply(this, arguments);
+  function bE(r) {
+    return lc.apply(this, arguments);
   }
-  function fc() {
-    return fc = qn(yt().m(function r(e) {
+  function lc() {
+    return lc = qn(yt().m(function r(e) {
       var t;
       return yt().w(function(n) {
         for (; ; ) switch (n.n) {
@@ -74101,21 +74101,21 @@ var Em = J((yi) => {
             }
             return n.n = 3, this.getCredentials(this.keyFile);
           case 3:
-            t = n.v, this.key = t.privateKey, this.iss = t.clientEmail || this.iss, t.clientEmail || Mt(Yt, this, EE).call(this);
+            t = n.v, this.key = t.privateKey, this.iss = t.clientEmail || this.iss, t.clientEmail || Mt(Yt, this, CE).call(this);
           case 4:
-            return n.a(2, Mt(Yt, this, AE).call(this));
+            return n.a(2, Mt(Yt, this, EE).call(this));
         }
       }, r, this);
-    })), fc.apply(this, arguments);
+    })), lc.apply(this, arguments);
   }
-  function EE() {
+  function CE() {
     if (!this.iss) throw new To("email is required.", "MISSING_CREDENTIALS");
   }
-  function mm() {
-    return dc.apply(this, arguments);
+  function pm() {
+    return fc.apply(this, arguments);
   }
-  function dc() {
-    return dc = qn(yt().m(function r() {
+  function fc() {
+    return fc = qn(yt().m(function r() {
       var e;
       return yt().w(function(t) {
         for (; ; ) switch (t.n) {
@@ -74126,29 +74126,29 @@ var Em = J((yi) => {
             }
             throw new Error("No token to revoke.");
           case 1:
-            return e = bE + this.accessToken, t.n = 2, this.transporter.request({ url: e, retry: true });
+            return e = _E + this.accessToken, t.n = 2, this.transporter.request({ url: e, retry: true });
           case 2:
-            Mt(Yt, this, Cm).call(this, { email: this.iss, sub: this.sub, key: this.key, keyFile: this.keyFile, scope: this.scope, additionalClaims: this.additionalClaims });
+            Mt(Yt, this, bm).call(this, { email: this.iss, sub: this.sub, key: this.key, keyFile: this.keyFile, scope: this.scope, additionalClaims: this.additionalClaims });
           case 3:
             return t.a(2);
         }
       }, r, this);
-    })), dc.apply(this, arguments);
+    })), fc.apply(this, arguments);
   }
-  function Cm() {
+  function bm() {
     var r = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
     this.keyFile = r.keyFile, this.key = r.key, this.rawToken = void 0, this.iss = r.email || r.iss, this.sub = r.sub, this.additionalClaims = r.additionalClaims, gr(r.scope) === "object" ? this.scope = r.scope.join(" ") : this.scope = r.scope, this.eagerRefreshThresholdMillis = r.eagerRefreshThresholdMillis, r.transporter && (this.transporter = r.transporter);
   }
-  function AE() {
-    return hc.apply(this, arguments);
+  function EE() {
+    return dc.apply(this, arguments);
   }
-  function hc() {
-    return hc = qn(yt().m(function r() {
+  function dc() {
+    return dc = qn(yt().m(function r() {
       var e, t, n, s, a, u, l, f, h, d;
       return yt().w(function(_) {
         for (; ; ) switch (_.n) {
           case 0:
-            return e = Math.floor((/* @__PURE__ */ new Date()).getTime() / 1e3), t = this.additionalClaims || {}, n = Object.assign({ iss: this.iss, scope: this.scope, aud: hm, exp: e + 3600, iat: e, sub: this.sub }, t), s = aE.sign({ header: { alg: "RS256" }, payload: n, secret: this.key }), _.p = 1, _.n = 2, this.transporter.request({ method: "POST", url: hm, data: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: s }), responseType: "json", retryConfig: { httpMethodsToRetry: ["POST"] } });
+            return e = Math.floor((/* @__PURE__ */ new Date()).getTime() / 1e3), t = this.additionalClaims || {}, n = Object.assign({ iss: this.iss, scope: this.scope, aud: dm, exp: e + 3600, iat: e, sub: this.sub }, t), s = iE.sign({ header: { alg: "RS256" }, payload: n, secret: this.key }), _.p = 1, _.n = 2, this.transporter.request({ method: "POST", url: dm, data: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: s }), responseType: "json", retryConfig: { httpMethodsToRetry: ["POST"] } });
           case 2:
             return a = _.v, this.rawToken = a.data, this.expiresAt = a.data.expires_in === null || a.data.expires_in === void 0 ? void 0 : (e + a.data.expires_in) * 1e3, _.a(2, this.rawToken);
           case 3:
@@ -74157,20 +74157,20 @@ var Em = J((yi) => {
             return _.a(2);
         }
       }, r, this, [[1, 3]]);
-    })), hc.apply(this, arguments);
+    })), dc.apply(this, arguments);
   }
 });
-var gc = J((_i) => {
+var mc = z((yi) => {
   "use strict";
-  Object.defineProperty(_i, "__esModule", { value: true });
-  _i.JWTAccess = void 0;
-  var wE = uc(), DE = Lt(), Am = { alg: "RS256", typ: "JWT" }, mc = class r {
+  Object.defineProperty(yi, "__esModule", { value: true });
+  yi.JWTAccess = void 0;
+  var AE = ac(), wE = Lt(), Em = { alg: "RS256", typ: "JWT" }, pc = class r {
     email;
     key;
     keyId;
     projectId;
     eagerRefreshThresholdMillis;
-    cache = new DE.LRUCache({ capacity: 500, maxAge: 3600 * 1e3 });
+    cache = new wE.LRUCache({ capacity: 500, maxAge: 3600 * 1e3 });
     constructor(e, t, n, s) {
       this.email = e, this.key = t, this.keyId = n, this.eagerRefreshThresholdMillis = s ?? 300 * 1e3;
     }
@@ -74186,7 +74186,7 @@ var gc = J((_i) => {
       if (Array.isArray(n) && (n = n.join(" ")), n ? h = { iss: this.email, sub: this.email, scope: n, exp: f, iat: l } : h = { iss: this.email, sub: this.email, aud: e, exp: f, iat: l }, t) {
         for (let v in h) if (t[v]) throw new Error(`The '${v}' property is not allowed when passing additionalClaims. This claim is included in the JWT by default.`);
       }
-      let d = this.keyId ? { ...Am, kid: this.keyId } : Am, _ = Object.assign(h, t), E = wE.sign({ header: d, payload: _, secret: this.key }), P = new Headers({ authorization: `Bearer ${E}` });
+      let d = this.keyId ? { ...Em, kid: this.keyId } : Em, _ = Object.assign(h, t), E = AE.sign({ header: d, payload: _, secret: this.key }), P = new Headers({ authorization: `Bearer ${E}` });
       return this.cache.set(s, { expiration: f * 1e3, headers: P }), P;
     }
     static getExpirationTime(e) {
@@ -74217,13 +74217,13 @@ var gc = J((_i) => {
       });
     }
   };
-  _i.JWTAccess = mc;
+  yi.JWTAccess = pc;
 });
-var _c = J((Ci) => {
+var yc = z((bi) => {
   "use strict";
-  Object.defineProperty(Ci, "__esModule", { value: true });
-  Ci.JWT = void 0;
-  var wm = Em(), SE = gc(), vE = nn(), bi = pt(), yc = class r extends vE.OAuth2Client {
+  Object.defineProperty(bi, "__esModule", { value: true });
+  bi.JWT = void 0;
+  var Am = Cm(), DE = mc(), SE = nn(), _i = pt(), gc = class r extends SE.OAuth2Client {
     email;
     keyFile;
     key;
@@ -74246,22 +74246,22 @@ var _c = J((Ci) => {
     }
     async getRequestMetadataAsync(e) {
       e = this.defaultServicePath ? `https://${this.defaultServicePath}/` : e;
-      let t = !this.hasUserScopes() && e || this.useJWTAccessWithScope && this.hasAnyScopes() || this.universeDomain !== bi.DEFAULT_UNIVERSE;
-      if (this.subject && this.universeDomain !== bi.DEFAULT_UNIVERSE) throw new RangeError(`Service Account user is configured for the credential. Domain-wide delegation is not supported in universes other than ${bi.DEFAULT_UNIVERSE}`);
+      let t = !this.hasUserScopes() && e || this.useJWTAccessWithScope && this.hasAnyScopes() || this.universeDomain !== _i.DEFAULT_UNIVERSE;
+      if (this.subject && this.universeDomain !== _i.DEFAULT_UNIVERSE) throw new RangeError(`Service Account user is configured for the credential. Domain-wide delegation is not supported in universes other than ${_i.DEFAULT_UNIVERSE}`);
       if (!this.apiKey && t) if (this.additionalClaims && this.additionalClaims.target_audience) {
         let { tokens: n } = await this.refreshToken();
         return { headers: this.addSharedMetadataHeaders(new Headers({ authorization: `Bearer ${n.id_token}` })) };
       } else {
-        this.access || (this.access = new SE.JWTAccess(this.email, this.key, this.keyId, this.eagerRefreshThresholdMillis));
+        this.access || (this.access = new DE.JWTAccess(this.email, this.key, this.keyId, this.eagerRefreshThresholdMillis));
         let n;
         this.hasUserScopes() ? n = this.scopes : e || (n = this.defaultScopes);
-        let s = this.useJWTAccessWithScope || this.universeDomain !== bi.DEFAULT_UNIVERSE, a = await this.access.getRequestHeaders(e ?? void 0, this.additionalClaims, s ? n : void 0);
+        let s = this.useJWTAccessWithScope || this.universeDomain !== _i.DEFAULT_UNIVERSE, a = await this.access.getRequestHeaders(e ?? void 0, this.additionalClaims, s ? n : void 0);
         return { headers: this.addSharedMetadataHeaders(a) };
       }
       else return this.hasAnyScopes() || this.apiKey ? super.getRequestMetadataAsync(e) : { headers: new Headers() };
     }
     async fetchIdToken(e) {
-      let t = new wm.GoogleToken({ iss: this.email, sub: this.subject, scope: this.scopes || this.defaultScopes, keyFile: this.keyFile, key: this.key, additionalClaims: { target_audience: e }, transporter: this.transporter });
+      let t = new Am.GoogleToken({ iss: this.email, sub: this.subject, scope: this.scopes || this.defaultScopes, keyFile: this.keyFile, key: this.key, additionalClaims: { target_audience: e }, transporter: this.transporter });
       if (await t.getToken({ forceRefresh: true }), !t.idToken) throw new Error("Unknown error: Failed to fetch ID token");
       return t.idToken;
     }
@@ -74285,7 +74285,7 @@ var _c = J((Ci) => {
       return this.emit("tokens", n), { res: null, tokens: n };
     }
     createGToken() {
-      return this.gtoken || (this.gtoken = new wm.GoogleToken({ iss: this.email, sub: this.subject, scope: this.scopes || this.defaultScopes, keyFile: this.keyFile, key: this.key, additionalClaims: this.additionalClaims, transporter: this.transporter })), this.gtoken;
+      return this.gtoken || (this.gtoken = new Am.GoogleToken({ iss: this.email, sub: this.subject, scope: this.scopes || this.defaultScopes, keyFile: this.keyFile, key: this.key, additionalClaims: this.additionalClaims, transporter: this.transporter })), this.gtoken;
     }
     fromJSON(e) {
       if (!e) throw new Error("Must pass in a JSON object containing the service account auth settings.");
@@ -74324,15 +74324,15 @@ var _c = J((Ci) => {
       throw new Error("A key or a keyFile must be provided to getCredentials.");
     }
   };
-  Ci.JWT = yc;
+  bi.JWT = gc;
 });
-var Cc = J((Mn) => {
+var bc = z((Mn) => {
   "use strict";
   Object.defineProperty(Mn, "__esModule", { value: true });
   Mn.UserRefreshClient = Mn.USER_REFRESH_ACCOUNT_TYPE = void 0;
-  var TE = nn(), RE = pt();
+  var vE = nn(), TE = pt();
   Mn.USER_REFRESH_ACCOUNT_TYPE = "authorized_user";
-  var bc = class r extends TE.OAuth2Client {
+  var _c = class r extends vE.OAuth2Client {
     _refreshToken;
     constructor(e, t, n, s, a) {
       let u = e && typeof e == "object" ? e : { clientId: e, clientSecret: t, refreshToken: n, eagerRefreshThresholdMillis: s, forceRefreshOnFailure: a };
@@ -74343,7 +74343,7 @@ var Cc = J((Mn) => {
     }
     async fetchIdToken(e) {
       let t = { ...r.RETRY_CONFIG, url: this.endpoints.oauth2TokenUrl, method: "POST", data: new URLSearchParams({ client_id: this._clientId, client_secret: this._clientSecret, grant_type: "refresh_token", refresh_token: this._refreshToken, target_audience: e }) };
-      return RE.AuthClient.setMethodName(t, "fetchIdToken"), (await this.transporter.request(t)).data.id_token;
+      return TE.AuthClient.setMethodName(t, "fetchIdToken"), (await this.transporter.request(t)).data.id_token;
     }
     fromJSON(e) {
       if (!e) throw new Error("Must pass in a JSON object containing the user refresh token");
@@ -74376,15 +74376,15 @@ var Cc = J((Mn) => {
       return t.fromJSON(e), t;
     }
   };
-  Mn.UserRefreshClient = bc;
+  Mn.UserRefreshClient = _c;
 });
-var Ac = J(($n) => {
+var Ec = z(($n) => {
   "use strict";
   Object.defineProperty($n, "__esModule", { value: true });
   $n.Impersonated = $n.IMPERSONATED_ACCOUNT_TYPE = void 0;
-  var Dm = nn(), kE = Ve(), FE = Lt();
+  var wm = nn(), RE = Ve(), kE = Lt();
   $n.IMPERSONATED_ACCOUNT_TYPE = "impersonated_service_account";
-  var Ec = class r extends Dm.OAuth2Client {
+  var Cc = class r extends wm.OAuth2Client {
     sourceClient;
     targetPrincipal;
     targetScopes;
@@ -74392,7 +74392,7 @@ var Ac = J(($n) => {
     lifetime;
     endpoint;
     constructor(e = {}) {
-      if (super(e), this.credentials = { expiry_date: 1, refresh_token: "impersonated-placeholder" }, this.sourceClient = e.sourceClient ?? new Dm.OAuth2Client(), this.targetPrincipal = e.targetPrincipal ?? "", this.delegates = e.delegates ?? [], this.targetScopes = e.targetScopes ?? [], this.lifetime = e.lifetime ?? 3600, !!!(0, FE.originalOrCamelOptions)(e).get("universe_domain")) this.universeDomain = this.sourceClient.universeDomain;
+      if (super(e), this.credentials = { expiry_date: 1, refresh_token: "impersonated-placeholder" }, this.sourceClient = e.sourceClient ?? new wm.OAuth2Client(), this.targetPrincipal = e.targetPrincipal ?? "", this.delegates = e.delegates ?? [], this.targetScopes = e.targetScopes ?? [], this.lifetime = e.lifetime ?? 3600, !!!(0, kE.originalOrCamelOptions)(e).get("universe_domain")) this.universeDomain = this.sourceClient.universeDomain;
       else if (this.sourceClient.universeDomain !== this.universeDomain) throw new RangeError(`Universe domain ${this.sourceClient.universeDomain} in source credentials does not match ${this.universeDomain} universe domain set for impersonated credentials.`);
       this.endpoint = e.endpoint ?? `https://iamcredentials.${this.universeDomain}`;
     }
@@ -74412,7 +74412,7 @@ var Ac = J(($n) => {
       } catch (e) {
         if (!(e instanceof Error)) throw e;
         let t = 0, n = "";
-        throw e instanceof kE.GaxiosError && (t = e?.response?.data?.error?.status, n = e?.response?.data?.error?.message), t && n ? (e.message = `${t}: unable to impersonate: ${n}`, e) : (e.message = `unable to impersonate: ${e}`, e);
+        throw e instanceof RE.GaxiosError && (t = e?.response?.data?.error?.status, n = e?.response?.data?.error?.message), t && n ? (e.message = `${t}: unable to impersonate: ${n}`, e) : (e.message = `unable to impersonate: ${e}`, e);
       }
     }
     async fetchIdToken(e, t) {
@@ -74421,15 +74421,15 @@ var Ac = J(($n) => {
       return (await this.sourceClient.request({ ...r.RETRY_CONFIG, url: s, data: a, method: "POST" })).data.token;
     }
   };
-  $n.Impersonated = Ec;
+  $n.Impersonated = Cc;
 });
-var Dc = J((Fo) => {
+var wc = z((Fo) => {
   "use strict";
   Object.defineProperty(Fo, "__esModule", { value: true });
   Fo.OAuthClientAuthHandler = void 0;
-  Fo.getErrorFromOAuthErrorResponse = xE;
-  var Hn = Ve(), OE = Co(), PE = ["PUT", "POST", "PATCH"], wc = class {
-    #e = (0, OE.createCrypto)();
+  Fo.getErrorFromOAuthErrorResponse = PE;
+  var Hn = Ve(), FE = Co(), OE = ["PUT", "POST", "PATCH"], Ac = class {
+    #e = (0, FE.createCrypto)();
     #t;
     transporter;
     constructor(e) {
@@ -74449,7 +74449,7 @@ var Dc = J((Fo) => {
     injectAuthenticatedRequestBody(e) {
       if (this.#t?.confidentialClientType === "request-body") {
         let t = (e.method || "GET").toUpperCase();
-        if (!PE.includes(t)) throw new Error(`${t} HTTP method does not support ${this.#t.confidentialClientType} client authentication`);
+        if (!OE.includes(t)) throw new Error(`${t} HTTP method does not support ${this.#t.confidentialClientType} client authentication`);
         let s = new Headers(e.headers).get("content-type");
         if (s?.startsWith("application/x-www-form-urlencoded") || e.data instanceof URLSearchParams) {
           let a = new URLSearchParams(e.data ?? "");
@@ -74462,8 +74462,8 @@ var Dc = J((Fo) => {
       return { retry: true, retryConfig: { httpMethodsToRetry: ["GET", "PUT", "POST", "HEAD", "OPTIONS", "DELETE"] } };
     }
   };
-  Fo.OAuthClientAuthHandler = wc;
-  function xE(r, e) {
+  Fo.OAuthClientAuthHandler = Ac;
+  function PE(r, e) {
     let t = r.error, n = r.error_description, s = r.error_uri, a = `Error code ${t}`;
     typeof n < "u" && (a += `: ${n}`), typeof s < "u" && (a += ` - ${s}`);
     let u = new Error(a);
@@ -74476,37 +74476,37 @@ var Dc = J((Fo) => {
     return u;
   }
 });
-var Ai = J((Ei) => {
+var Ei = z((Ci) => {
   "use strict";
-  Object.defineProperty(Ei, "__esModule", { value: true });
-  Ei.StsCredentials = void 0;
-  var BE = Ve(), NE = pt(), Sm = Dc(), IE = Lt(), Sc = class r extends Sm.OAuthClientAuthHandler {
+  Object.defineProperty(Ci, "__esModule", { value: true });
+  Ci.StsCredentials = void 0;
+  var xE = Ve(), BE = pt(), Dm = wc(), IE = Lt(), Dc = class r extends Dm.OAuthClientAuthHandler {
     #e;
     constructor(e = { tokenExchangeEndpoint: "" }, t) {
       (typeof e != "object" || e instanceof URL) && (e = { tokenExchangeEndpoint: e, clientAuthentication: t }), super(e), this.#e = e.tokenExchangeEndpoint;
     }
     async exchangeToken(e, t, n) {
       let s = { grant_type: e.grantType, resource: e.resource, audience: e.audience, scope: e.scope?.join(" "), requested_token_type: e.requestedTokenType, subject_token: e.subjectToken, subject_token_type: e.subjectTokenType, actor_token: e.actingParty?.actorToken, actor_token_type: e.actingParty?.actorTokenType, options: n && JSON.stringify(n) }, a = { ...r.RETRY_CONFIG, url: this.#e.toString(), method: "POST", headers: t, data: new URLSearchParams((0, IE.removeUndefinedValuesInObject)(s)) };
-      NE.AuthClient.setMethodName(a, "exchangeToken"), this.applyClientAuthenticationOptions(a);
+      BE.AuthClient.setMethodName(a, "exchangeToken"), this.applyClientAuthenticationOptions(a);
       try {
         let u = await this.transporter.request(a), l = u.data;
         return l.res = u, l;
       } catch (u) {
-        throw u instanceof BE.GaxiosError && u.response ? (0, Sm.getErrorFromOAuthErrorResponse)(u.response.data, u) : u;
+        throw u instanceof xE.GaxiosError && u.response ? (0, Dm.getErrorFromOAuthErrorResponse)(u.response.data, u) : u;
       }
     }
   };
-  Ei.StsCredentials = Sc;
+  Ci.StsCredentials = Dc;
 });
-var Ir = J((Tt) => {
+var Nr = z((Tt) => {
   "use strict";
   Object.defineProperty(Tt, "__esModule", { value: true });
   Tt.BaseExternalAccountClient = Tt.CLOUD_RESOURCE_MANAGER = Tt.EXTERNAL_ACCOUNT_TYPE = Tt.EXPIRATION_TIME_OFFSET = void 0;
-  var jE = Ve(), LE = X("stream"), vc = pt(), UE = Ai(), vm = Lt(), qE = Mu(), ME = "urn:ietf:params:oauth:grant-type:token-exchange", $E = "urn:ietf:params:oauth:token-type:access_token", Tc = "https://www.googleapis.com/auth/cloud-platform", HE = 3600;
+  var NE = Ve(), jE = X("stream"), Sc = pt(), LE = Ei(), Sm = Lt(), UE = qu(), qE = "urn:ietf:params:oauth:grant-type:token-exchange", ME = "urn:ietf:params:oauth:token-type:access_token", vc = "https://www.googleapis.com/auth/cloud-platform", $E = 3600;
   Tt.EXPIRATION_TIME_OFFSET = 300 * 1e3;
   Tt.EXTERNAL_ACCOUNT_TYPE = "external_account";
   Tt.CLOUD_RESOURCE_MANAGER = "https://cloudresourcemanager.googleapis.com/v1/projects/";
-  var GE = "//iam\\.googleapis\\.com/locations/[^/]+/workforcePools/[^/]+/providers/.+", WE = "https://sts.{universeDomain}/v1/token", Rc = class r extends vc.AuthClient {
+  var HE = "//iam\\.googleapis\\.com/locations/[^/]+/workforcePools/[^/]+/providers/.+", GE = "https://sts.{universeDomain}/v1/token", Tc = class r extends Sc.AuthClient {
     scopes;
     projectNumber;
     audience;
@@ -74525,15 +74525,15 @@ var Ir = J((Tt) => {
     #e = null;
     constructor(e) {
       super(e);
-      let t = (0, vm.originalOrCamelOptions)(e), n = t.get("type");
+      let t = (0, Sm.originalOrCamelOptions)(e), n = t.get("type");
       if (n && n !== Tt.EXTERNAL_ACCOUNT_TYPE) throw new Error(`Expected "${Tt.EXTERNAL_ACCOUNT_TYPE}" type but received "${e.type}"`);
       let s = t.get("client_id"), a = t.get("client_secret");
-      this.tokenUrl = t.get("token_url") ?? WE.replace("{universeDomain}", this.universeDomain);
-      let u = t.get("subject_token_type"), l = t.get("workforce_pool_user_project"), f = t.get("service_account_impersonation_url"), h = t.get("service_account_impersonation"), d = (0, vm.originalOrCamelOptions)(h).get("token_lifetime_seconds");
-      this.cloudResourceManagerURL = new URL(t.get("cloud_resource_manager_url") || `https://cloudresourcemanager.${this.universeDomain}/v1/projects/`), s && (this.clientAuth = { confidentialClientType: "basic", clientId: s, clientSecret: a }), this.stsCredential = new UE.StsCredentials({ tokenExchangeEndpoint: this.tokenUrl, clientAuthentication: this.clientAuth }), this.scopes = t.get("scopes") || [Tc], this.cachedAccessToken = null, this.audience = t.get("audience"), this.subjectTokenType = u, this.workforcePoolUserProject = l;
-      let _ = new RegExp(GE);
+      this.tokenUrl = t.get("token_url") ?? GE.replace("{universeDomain}", this.universeDomain);
+      let u = t.get("subject_token_type"), l = t.get("workforce_pool_user_project"), f = t.get("service_account_impersonation_url"), h = t.get("service_account_impersonation"), d = (0, Sm.originalOrCamelOptions)(h).get("token_lifetime_seconds");
+      this.cloudResourceManagerURL = new URL(t.get("cloud_resource_manager_url") || `https://cloudresourcemanager.${this.universeDomain}/v1/projects/`), s && (this.clientAuth = { confidentialClientType: "basic", clientId: s, clientSecret: a }), this.stsCredential = new LE.StsCredentials({ tokenExchangeEndpoint: this.tokenUrl, clientAuthentication: this.clientAuth }), this.scopes = t.get("scopes") || [vc], this.cachedAccessToken = null, this.audience = t.get("audience"), this.subjectTokenType = u, this.workforcePoolUserProject = l;
+      let _ = new RegExp(HE);
       if (this.workforcePoolUserProject && !this.audience.match(_)) throw new Error("workforcePoolUserProject should not be set for non-workforce pool credentials.");
-      this.serviceAccountImpersonationUrl = f, this.serviceAccountImpersonationLifetime = d, this.serviceAccountImpersonationLifetime ? this.configLifetimeRequested = true : (this.configLifetimeRequested = false, this.serviceAccountImpersonationLifetime = HE), this.projectNumber = this.getProjectNumber(this.audience), this.supplierContext = { audience: this.audience, subjectTokenType: this.subjectTokenType, transporter: this.transporter };
+      this.serviceAccountImpersonationUrl = f, this.serviceAccountImpersonationLifetime = d, this.serviceAccountImpersonationLifetime ? this.configLifetimeRequested = true : (this.configLifetimeRequested = false, this.serviceAccountImpersonationLifetime = $E), this.projectNumber = this.getProjectNumber(this.audience), this.supplierContext = { audience: this.audience, subjectTokenType: this.subjectTokenType, transporter: this.transporter };
     }
     getServiceAccountEmail() {
       if (this.serviceAccountImpersonationUrl) {
@@ -74561,7 +74561,7 @@ var Ir = J((Tt) => {
       if (this.projectId) return this.projectId;
       if (e) {
         let t = await this.getRequestHeaders(), n = { ...r.RETRY_CONFIG, headers: t, url: `${this.cloudResourceManagerURL.toString()}${e}` };
-        vc.AuthClient.setMethodName(n, "getProjectId");
+        Sc.AuthClient.setMethodName(n, "getProjectId");
         let s = await this.transporter.request(n);
         return this.projectId = s.data.projectId, this.projectId;
       }
@@ -74571,11 +74571,11 @@ var Ir = J((Tt) => {
       let n;
       try {
         let s = await this.getRequestHeaders();
-        e.headers = jE.Gaxios.mergeHeaders(e.headers), this.addUserProjectAndAuthHeaders(e.headers, s), n = await this.transporter.request(e);
+        e.headers = NE.Gaxios.mergeHeaders(e.headers), this.addUserProjectAndAuthHeaders(e.headers, s), n = await this.transporter.request(e);
       } catch (s) {
         let a = s.response;
         if (a) {
-          let u = a.status, l = a.config.data instanceof LE.Readable;
+          let u = a.status, l = a.config.data instanceof jE.Readable;
           if (!t && (u === 401 || u === 403) && !l && this.forceRefreshOnFailure) return await this.refreshAccessTokenAsync(), await this.requestAsync(e, true);
         }
         throw s;
@@ -74591,7 +74591,7 @@ var Ir = J((Tt) => {
       }
     }
     async #t() {
-      let e = await this.retrieveSubjectToken(), t = { grantType: ME, audience: this.audience, requestedTokenType: $E, subjectToken: e, subjectTokenType: this.subjectTokenType, scope: this.serviceAccountImpersonationUrl ? [Tc] : this.getScopesArray() }, n = !this.clientAuth && this.workforcePoolUserProject ? { userProject: this.workforcePoolUserProject } : void 0, s = new Headers({ "x-goog-api-client": this.getMetricsHeaderValue() }), a = await this.stsCredential.exchangeToken(t, s, n);
+      let e = await this.retrieveSubjectToken(), t = { grantType: qE, audience: this.audience, requestedTokenType: ME, subjectToken: e, subjectTokenType: this.subjectTokenType, scope: this.serviceAccountImpersonationUrl ? [vc] : this.getScopesArray() }, n = !this.clientAuth && this.workforcePoolUserProject ? { userProject: this.workforcePoolUserProject } : void 0, s = new Headers({ "x-goog-api-client": this.getMetricsHeaderValue() }), a = await this.stsCredential.exchangeToken(t, s, n);
       return this.serviceAccountImpersonationUrl ? this.cachedAccessToken = await this.getImpersonatedAccessToken(a.access_token) : a.expires_in ? this.cachedAccessToken = { access_token: a.access_token, expiry_date: (/* @__PURE__ */ new Date()).getTime() + a.expires_in * 1e3, res: a.res } : this.cachedAccessToken = { access_token: a.access_token, res: a.res }, this.credentials = {}, Object.assign(this.credentials, this.cachedAccessToken), delete this.credentials.res, this.emit("tokens", { refresh_token: null, expiry_date: this.cachedAccessToken.expiry_date, access_token: this.cachedAccessToken.access_token, token_type: "Bearer", id_token: null }), this.cachedAccessToken;
     }
     getProjectNumber(e) {
@@ -74600,7 +74600,7 @@ var Ir = J((Tt) => {
     }
     async getImpersonatedAccessToken(e) {
       let t = { ...r.RETRY_CONFIG, url: this.serviceAccountImpersonationUrl, method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${e}` }, data: { scope: this.getScopesArray(), lifetime: this.serviceAccountImpersonationLifetime + "s" } };
-      vc.AuthClient.setMethodName(t, "getImpersonatedAccessToken");
+      Sc.AuthClient.setMethodName(t, "getImpersonatedAccessToken");
       let n = await this.transporter.request(t), s = n.data;
       return { access_token: s.accessToken, expiry_date: new Date(s.expireTime).getTime(), res: n };
     }
@@ -74609,26 +74609,26 @@ var Ir = J((Tt) => {
       return e.expiry_date ? t >= e.expiry_date - this.eagerRefreshThresholdMillis : false;
     }
     getScopesArray() {
-      return typeof this.scopes == "string" ? [this.scopes] : this.scopes || [Tc];
+      return typeof this.scopes == "string" ? [this.scopes] : this.scopes || [vc];
     }
     getMetricsHeaderValue() {
       let e = process.version.replace(/^v/, ""), t = this.serviceAccountImpersonationUrl !== void 0, n = this.credentialSourceType ? this.credentialSourceType : "unknown";
-      return `gl-node/${e} auth/${qE.pkg.version} google-byoid-sdk source/${n} sa-impersonation/${t} config-lifetime/${this.configLifetimeRequested}`;
+      return `gl-node/${e} auth/${UE.pkg.version} google-byoid-sdk source/${n} sa-impersonation/${t} config-lifetime/${this.configLifetimeRequested}`;
     }
     getTokenUrl() {
       return this.tokenUrl;
     }
   };
-  Tt.BaseExternalAccountClient = Rc;
+  Tt.BaseExternalAccountClient = Tc;
 });
-var Tm = J((wi) => {
+var vm = z((Ai) => {
   "use strict";
-  Object.defineProperty(wi, "__esModule", { value: true });
-  wi.FileSubjectTokenSupplier = void 0;
-  var Fc = X("util"), Oc = X("fs"), JE = (0, Fc.promisify)(Oc.readFile ?? (() => {
-  })), zE = (0, Fc.promisify)(Oc.realpath ?? (() => {
-  })), VE = (0, Fc.promisify)(Oc.lstat ?? (() => {
-  })), kc = class {
+  Object.defineProperty(Ai, "__esModule", { value: true });
+  Ai.FileSubjectTokenSupplier = void 0;
+  var kc = X("util"), Fc = X("fs"), WE = (0, kc.promisify)(Fc.readFile ?? (() => {
+  })), zE = (0, kc.promisify)(Fc.realpath ?? (() => {
+  })), JE = (0, kc.promisify)(Fc.lstat ?? (() => {
+  })), Rc = class {
     filePath;
     formatType;
     subjectTokenFieldName;
@@ -74638,22 +74638,22 @@ var Tm = J((wi) => {
     async getSubjectToken() {
       let e = this.filePath;
       try {
-        if (e = await zE(e), !(await VE(e)).isFile()) throw new Error();
+        if (e = await zE(e), !(await JE(e)).isFile()) throw new Error();
       } catch (s) {
         throw s instanceof Error && (s.message = `The file at ${e} does not exist, or it is not a file. ${s.message}`), s;
       }
-      let t, n = await JE(e, { encoding: "utf8" });
+      let t, n = await WE(e, { encoding: "utf8" });
       if (this.formatType === "text" ? t = n : this.formatType === "json" && this.subjectTokenFieldName && (t = JSON.parse(n)[this.subjectTokenFieldName]), !t) throw new Error("Unable to parse the subject_token from the credential_source file");
       return t;
     }
   };
-  wi.FileSubjectTokenSupplier = kc;
+  Ai.FileSubjectTokenSupplier = Rc;
 });
-var Rm = J((Di) => {
+var Tm = z((wi) => {
   "use strict";
-  Object.defineProperty(Di, "__esModule", { value: true });
-  Di.UrlSubjectTokenSupplier = void 0;
-  var KE = pt(), Pc = class {
+  Object.defineProperty(wi, "__esModule", { value: true });
+  wi.UrlSubjectTokenSupplier = void 0;
+  var VE = pt(), Oc = class {
     url;
     headers;
     formatType;
@@ -74664,19 +74664,19 @@ var Rm = J((Di) => {
     }
     async getSubjectToken(e) {
       let t = { ...this.additionalGaxiosOptions, url: this.url, method: "GET", headers: this.headers };
-      KE.AuthClient.setMethodName(t, "getSubjectToken");
+      VE.AuthClient.setMethodName(t, "getSubjectToken");
       let n;
       if (this.formatType === "text" ? n = (await e.transporter.request(t)).data : this.formatType === "json" && this.subjectTokenFieldName && (n = (await e.transporter.request(t)).data[this.subjectTokenFieldName]), !n) throw new Error("Unable to parse the subject_token from the credential_source URL");
       return n;
     }
   };
-  Di.UrlSubjectTokenSupplier = Pc;
+  wi.UrlSubjectTokenSupplier = Oc;
 });
-var km = J((_t) => {
+var Rm = z((_t) => {
   "use strict";
   Object.defineProperty(_t, "__esModule", { value: true });
   _t.CertificateSubjectTokenSupplier = _t.InvalidConfigurationError = _t.CertificateSourceUnavailableError = _t.CERTIFICATE_CONFIGURATION_ENV_VARIABLE = void 0;
-  var Si = Lt(), vi = X("fs"), Ti = X("crypto"), YE = X("https");
+  var Di = Lt(), Si = X("fs"), vi = X("crypto"), KE = X("https");
   _t.CERTIFICATE_CONFIGURATION_ENV_VARIABLE = "GOOGLE_API_CERTIFICATE_CONFIG";
   var Xt = class extends Error {
     constructor(e) {
@@ -74690,7 +74690,7 @@ var km = J((_t) => {
     }
   };
   _t.InvalidConfigurationError = Rt;
-  var xc = class {
+  var Pc = class {
     certificateConfigPath;
     trustChainPath;
     cert;
@@ -74702,7 +74702,7 @@ var km = J((_t) => {
     }
     async createMtlsHttpsAgent() {
       if (!this.key || !this.cert) throw new Rt("Cannot create mTLS Agent with missing certificate or key");
-      return new YE.Agent({ key: this.key, cert: this.cert });
+      return new KE.Agent({ key: this.key, cert: this.cert });
     }
     async getSubjectToken() {
       this.certificateConfigPath = await this.#e();
@@ -74712,22 +74712,22 @@ var km = J((_t) => {
     async #e() {
       let e = this.certificateConfigPath;
       if (e) {
-        if (await (0, Si.isValidFile)(e)) return e;
+        if (await (0, Di.isValidFile)(e)) return e;
         throw new Xt(`Provided certificate config path is invalid: ${e}`);
       }
       let t = process.env[_t.CERTIFICATE_CONFIGURATION_ENV_VARIABLE];
       if (t) {
-        if (await (0, Si.isValidFile)(t)) return t;
+        if (await (0, Di.isValidFile)(t)) return t;
         throw new Xt(`Path from environment variable "${_t.CERTIFICATE_CONFIGURATION_ENV_VARIABLE}" is invalid: ${t}`);
       }
-      let n = (0, Si.getWellKnownCertificateConfigFileLocation)();
-      if (await (0, Si.isValidFile)(n)) return n;
+      let n = (0, Di.getWellKnownCertificateConfigFileLocation)();
+      if (await (0, Di.isValidFile)(n)) return n;
       throw new Xt(`Could not find certificate configuration file. Searched override path, the "${_t.CERTIFICATE_CONFIGURATION_ENV_VARIABLE}" env var, and the gcloud path (${n}).`);
     }
     async #t() {
       let e = this.certificateConfigPath, t;
       try {
-        t = await vi.promises.readFile(e, "utf8");
+        t = await Si.promises.readFile(e, "utf8");
       } catch {
         throw new Xt(`Failed to read certificate config file at: ${e}`);
       }
@@ -74742,13 +74742,13 @@ var km = J((_t) => {
     async #r(e, t) {
       let n, s;
       try {
-        n = await vi.promises.readFile(e), new Ti.X509Certificate(n);
+        n = await Si.promises.readFile(e), new vi.X509Certificate(n);
       } catch (a) {
         let u = a instanceof Error ? a.message : String(a);
         throw new Xt(`Failed to read certificate file at ${e}: ${u}`);
       }
       try {
-        s = await vi.promises.readFile(t), (0, Ti.createPrivateKey)(s);
+        s = await Si.promises.readFile(t), (0, vi.createPrivateKey)(s);
       } catch (a) {
         let u = a instanceof Error ? a.message : String(a);
         throw new Xt(`Failed to read private key file at ${t}: ${u}`);
@@ -74756,12 +74756,12 @@ var km = J((_t) => {
       return { cert: n, key: s };
     }
     async #n(e) {
-      let t = new Ti.X509Certificate(e);
+      let t = new vi.X509Certificate(e);
       if (!this.trustChainPath) return JSON.stringify([t.raw.toString("base64")]);
       try {
-        let a = ((await vi.promises.readFile(this.trustChainPath, "utf8")).match(/-----BEGIN CERTIFICATE-----[^-]+-----END CERTIFICATE-----/g) ?? []).map((f, h) => {
+        let a = ((await Si.promises.readFile(this.trustChainPath, "utf8")).match(/-----BEGIN CERTIFICATE-----[^-]+-----END CERTIFICATE-----/g) ?? []).map((f, h) => {
           try {
-            return new Ti.X509Certificate(f);
+            return new vi.X509Certificate(f);
           } catch (d) {
             let _ = d instanceof Error ? d.message : String(d);
             throw new Rt(`Failed to parse certificate at index ${h} in trust chain file ${this.trustChainPath}: ${_}`);
@@ -74778,79 +74778,79 @@ var km = J((_t) => {
       }
     }
   };
-  _t.CertificateSubjectTokenSupplier = xc;
+  _t.CertificateSubjectTokenSupplier = Pc;
 });
-var Ic = J((Ri) => {
+var Ic = z((Ti) => {
   "use strict";
-  Object.defineProperty(Ri, "__esModule", { value: true });
-  Ri.IdentityPoolClient = void 0;
-  var XE = Ir(), Bc = Lt(), QE = Tm(), ZE = Rm(), Fm = km(), eA = Ai(), Om = Ve(), Nc = class r extends XE.BaseExternalAccountClient {
+  Object.defineProperty(Ti, "__esModule", { value: true });
+  Ti.IdentityPoolClient = void 0;
+  var YE = Nr(), xc = Lt(), XE = vm(), QE = Tm(), km = Rm(), ZE = Ei(), Fm = Ve(), Bc = class r extends YE.BaseExternalAccountClient {
     subjectTokenSupplier;
     constructor(e) {
       super(e);
-      let t = (0, Bc.originalOrCamelOptions)(e), n = t.get("credential_source"), s = t.get("subject_token_supplier");
+      let t = (0, xc.originalOrCamelOptions)(e), n = t.get("credential_source"), s = t.get("subject_token_supplier");
       if (!n && !s) throw new Error("A credential source or subject token supplier must be specified.");
       if (n && s) throw new Error("Only one of credential source or subject token supplier can be specified.");
       if (s) this.subjectTokenSupplier = s, this.credentialSourceType = "programmatic";
       else {
-        let a = (0, Bc.originalOrCamelOptions)(n), u = (0, Bc.originalOrCamelOptions)(a.get("format")), l = u.get("type") || "text", f = u.get("subject_token_field_name");
+        let a = (0, xc.originalOrCamelOptions)(n), u = (0, xc.originalOrCamelOptions)(a.get("format")), l = u.get("type") || "text", f = u.get("subject_token_field_name");
         if (l !== "json" && l !== "text") throw new Error(`Invalid credential_source format "${l}"`);
         if (l === "json" && !f) throw new Error("Missing subject_token_field_name for JSON credential_source format");
         let h = a.get("file"), d = a.get("url"), _ = a.get("certificate"), E = a.get("headers");
         if (h && d || d && _ || h && _) throw new Error('No valid Identity Pool "credential_source" provided, must be either file, url, or certificate.');
-        if (h) this.credentialSourceType = "file", this.subjectTokenSupplier = new QE.FileSubjectTokenSupplier({ filePath: h, formatType: l, subjectTokenFieldName: f });
-        else if (d) this.credentialSourceType = "url", this.subjectTokenSupplier = new ZE.UrlSubjectTokenSupplier({ url: d, formatType: l, subjectTokenFieldName: f, headers: E, additionalGaxiosOptions: r.RETRY_CONFIG });
+        if (h) this.credentialSourceType = "file", this.subjectTokenSupplier = new XE.FileSubjectTokenSupplier({ filePath: h, formatType: l, subjectTokenFieldName: f });
+        else if (d) this.credentialSourceType = "url", this.subjectTokenSupplier = new QE.UrlSubjectTokenSupplier({ url: d, formatType: l, subjectTokenFieldName: f, headers: E, additionalGaxiosOptions: r.RETRY_CONFIG });
         else if (_) {
           this.credentialSourceType = "certificate";
-          let P = new Fm.CertificateSubjectTokenSupplier({ useDefaultCertificateConfig: _.use_default_certificate_config, certificateConfigLocation: _.certificate_config_location, trustChainPath: _.trust_chain_path });
+          let P = new km.CertificateSubjectTokenSupplier({ useDefaultCertificateConfig: _.use_default_certificate_config, certificateConfigLocation: _.certificate_config_location, trustChainPath: _.trust_chain_path });
           this.subjectTokenSupplier = P;
         } else throw new Error('No valid Identity Pool "credential_source" provided, must be either file, url, or certificate.');
       }
     }
     async retrieveSubjectToken() {
       let e = await this.subjectTokenSupplier.getSubjectToken(this.supplierContext);
-      if (this.subjectTokenSupplier instanceof Fm.CertificateSubjectTokenSupplier) {
+      if (this.subjectTokenSupplier instanceof km.CertificateSubjectTokenSupplier) {
         let t = await this.subjectTokenSupplier.createMtlsHttpsAgent();
-        this.stsCredential = new eA.StsCredentials({ tokenExchangeEndpoint: this.getTokenUrl(), clientAuthentication: this.clientAuth, transporter: new Om.Gaxios({ agent: t }) }), this.transporter = new Om.Gaxios({ ...this.transporter.defaults || {}, agent: t });
+        this.stsCredential = new ZE.StsCredentials({ tokenExchangeEndpoint: this.getTokenUrl(), clientAuthentication: this.clientAuth, transporter: new Fm.Gaxios({ agent: t }) }), this.transporter = new Fm.Gaxios({ ...this.transporter.defaults || {}, agent: t });
       }
       return e;
     }
   };
-  Ri.IdentityPoolClient = Nc;
+  Ti.IdentityPoolClient = Bc;
 });
-var Lc = J((Fi) => {
+var jc = z((ki) => {
   "use strict";
-  Object.defineProperty(Fi, "__esModule", { value: true });
-  Fi.AwsRequestSigner = void 0;
-  var ki = Ve(), xm = Co(), Pm = "AWS4-HMAC-SHA256", tA = "aws4_request", jc = class {
+  Object.defineProperty(ki, "__esModule", { value: true });
+  ki.AwsRequestSigner = void 0;
+  var Ri = Ve(), Pm = Co(), Om = "AWS4-HMAC-SHA256", eA = "aws4_request", Nc = class {
     getCredentials;
     region;
     crypto;
     constructor(e, t) {
-      this.getCredentials = e, this.region = t, this.crypto = (0, xm.createCrypto)();
+      this.getCredentials = e, this.region = t, this.crypto = (0, Pm.createCrypto)();
     }
     async getRequestOptions(e) {
       if (!e.url) throw new RangeError('"url" is required in "amzOptions"');
       let t = typeof e.data == "object" ? JSON.stringify(e.data) : e.data, n = e.url, s = e.method || "GET", a = e.body || t, u = e.headers, l = await this.getCredentials(), f = new URL(n);
       if (typeof a != "string" && a !== void 0) throw new TypeError(`'requestPayload' is expected to be a string if provided. Got: ${a}`);
-      let h = await nA({ crypto: this.crypto, host: f.host, canonicalUri: f.pathname, canonicalQuerystring: f.search.slice(1), method: s, region: this.region, securityCredentials: l, requestPayload: a, additionalAmzHeaders: u }), d = ki.Gaxios.mergeHeaders(h.amzDate ? { "x-amz-date": h.amzDate } : {}, { authorization: h.authorizationHeader, host: f.host }, u || {});
-      l.token && ki.Gaxios.mergeHeaders(d, { "x-amz-security-token": l.token });
+      let h = await rA({ crypto: this.crypto, host: f.host, canonicalUri: f.pathname, canonicalQuerystring: f.search.slice(1), method: s, region: this.region, securityCredentials: l, requestPayload: a, additionalAmzHeaders: u }), d = Ri.Gaxios.mergeHeaders(h.amzDate ? { "x-amz-date": h.amzDate } : {}, { authorization: h.authorizationHeader, host: f.host }, u || {});
+      l.token && Ri.Gaxios.mergeHeaders(d, { "x-amz-security-token": l.token });
       let _ = { url: n, method: s, headers: d };
       return a !== void 0 && (_.body = a), _;
     }
   };
-  Fi.AwsRequestSigner = jc;
+  ki.AwsRequestSigner = Nc;
   async function Oo(r, e, t) {
     return await r.signWithHmacSha256(e, t);
   }
-  async function rA(r, e, t, n, s) {
+  async function tA(r, e, t, n, s) {
     let a = await Oo(r, `AWS4${e}`, t), u = await Oo(r, a, n), l = await Oo(r, u, s);
     return await Oo(r, l, "aws4_request");
   }
-  async function nA(r) {
-    let e = ki.Gaxios.mergeHeaders(r.additionalAmzHeaders), t = r.requestPayload || "", n = r.host.split(".")[0], s = /* @__PURE__ */ new Date(), a = s.toISOString().replace(/[-:]/g, "").replace(/\.[0-9]+/, ""), u = s.toISOString().replace(/[-]/g, "").replace(/T.*/, "");
+  async function rA(r) {
+    let e = Ri.Gaxios.mergeHeaders(r.additionalAmzHeaders), t = r.requestPayload || "", n = r.host.split(".")[0], s = /* @__PURE__ */ new Date(), a = s.toISOString().replace(/[-:]/g, "").replace(/\.[0-9]+/, ""), u = s.toISOString().replace(/[-]/g, "").replace(/T.*/, "");
     r.securityCredentials.token && e.set("x-amz-security-token", r.securityCredentials.token);
-    let l = ki.Gaxios.mergeHeaders({ host: r.host }, e.has("date") ? {} : { "x-amz-date": a }, e), f = "", h = [...l.keys()].sort();
+    let l = Ri.Gaxios.mergeHeaders({ host: r.host }, e.has("date") ? {} : { "x-amz-date": a }, e), f = "", h = [...l.keys()].sort();
     h.forEach((R) => {
       f += `${R}:${l.get(R)}
 `;
@@ -74860,18 +74860,18 @@ ${r.canonicalUri}
 ${r.canonicalQuerystring}
 ${f}
 ${d}
-${_}`, P = `${u}/${r.region}/${n}/${tA}`, v = `${Pm}
+${_}`, P = `${u}/${r.region}/${n}/${eA}`, v = `${Om}
 ${a}
 ${P}
-` + await r.crypto.sha256DigestHex(E), A = await rA(r.crypto, r.securityCredentials.secretAccessKey, u, r.region, n), g = await Oo(r.crypto, A, v), b = `${Pm} Credential=${r.securityCredentials.accessKeyId}/${P}, SignedHeaders=${d}, Signature=${(0, xm.fromArrayBufferToHex)(g)}`;
+` + await r.crypto.sha256DigestHex(E), A = await tA(r.crypto, r.securityCredentials.secretAccessKey, u, r.region, n), g = await Oo(r.crypto, A, v), b = `${Om} Credential=${r.securityCredentials.accessKeyId}/${P}, SignedHeaders=${d}, Signature=${(0, Pm.fromArrayBufferToHex)(g)}`;
     return { amzDate: e.has("date") ? void 0 : a, authorizationHeader: b, canonicalQuerystring: r.canonicalQuerystring };
   }
 });
-var Bm = J((Pi) => {
+var xm = z((Oi) => {
   "use strict";
-  Object.defineProperty(Pi, "__esModule", { value: true });
-  Pi.DefaultAwsSecurityCredentialsSupplier = void 0;
-  var Oi = pt(), Uc = class {
+  Object.defineProperty(Oi, "__esModule", { value: true });
+  Oi.DefaultAwsSecurityCredentialsSupplier = void 0;
+  var Fi = pt(), Lc = class {
     regionUrl;
     securityCredentialsUrl;
     imdsV2SessionTokenUrl;
@@ -74884,7 +74884,7 @@ var Bm = J((Pi) => {
       let t = new Headers();
       if (!this.#n && this.imdsV2SessionTokenUrl && t.set("x-aws-ec2-metadata-token", await this.#e(e.transporter)), !this.regionUrl) throw new RangeError('Unable to determine AWS region due to missing "options.credential_source.region_url"');
       let n = { ...this.additionalGaxiosOptions, url: this.regionUrl, method: "GET", headers: t };
-      Oi.AuthClient.setMethodName(n, "getAwsRegion");
+      Fi.AuthClient.setMethodName(n, "getAwsRegion");
       let s = await e.transporter.request(n);
       return s.data.substr(0, s.data.length - 1);
     }
@@ -74897,16 +74897,16 @@ var Bm = J((Pi) => {
     }
     async #e(e) {
       let t = { ...this.additionalGaxiosOptions, url: this.imdsV2SessionTokenUrl, method: "PUT", headers: { "x-aws-ec2-metadata-token-ttl-seconds": "300" } };
-      return Oi.AuthClient.setMethodName(t, "#getImdsV2SessionToken"), (await e.request(t)).data;
+      return Fi.AuthClient.setMethodName(t, "#getImdsV2SessionToken"), (await e.request(t)).data;
     }
     async #t(e, t) {
       if (!this.securityCredentialsUrl) throw new Error('Unable to determine AWS role name due to missing "options.credential_source.url"');
       let n = { ...this.additionalGaxiosOptions, url: this.securityCredentialsUrl, method: "GET", headers: e };
-      return Oi.AuthClient.setMethodName(n, "#getAwsRoleName"), (await t.request(n)).data;
+      return Fi.AuthClient.setMethodName(n, "#getAwsRoleName"), (await t.request(n)).data;
     }
     async #r(e, t, n) {
       let s = { ...this.additionalGaxiosOptions, url: `${this.securityCredentialsUrl}/${e}`, headers: t };
-      return Oi.AuthClient.setMethodName(s, "#retrieveAwsSecurityCredentials"), (await n.request(s)).data;
+      return Fi.AuthClient.setMethodName(s, "#retrieveAwsSecurityCredentials"), (await n.request(s)).data;
     }
     get #n() {
       return process.env.AWS_REGION || process.env.AWS_DEFAULT_REGION || null;
@@ -74915,13 +74915,13 @@ var Bm = J((Pi) => {
       return process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY ? { accessKeyId: process.env.AWS_ACCESS_KEY_ID, secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY, token: process.env.AWS_SESSION_TOKEN } : null;
     }
   };
-  Pi.DefaultAwsSecurityCredentialsSupplier = Uc;
+  Oi.DefaultAwsSecurityCredentialsSupplier = Lc;
 });
-var Mc = J((xi) => {
+var qc = z((Pi) => {
   "use strict";
-  Object.defineProperty(xi, "__esModule", { value: true });
-  xi.AwsClient = void 0;
-  var oA = Lc(), sA = Ir(), iA = Bm(), Nm = Lt(), aA = Ve(), qc = class r extends sA.BaseExternalAccountClient {
+  Object.defineProperty(Pi, "__esModule", { value: true });
+  Pi.AwsClient = void 0;
+  var nA = jc(), oA = Nr(), sA = xm(), Bm = Lt(), iA = Ve(), Uc = class r extends oA.BaseExternalAccountClient {
     environmentId;
     awsSecurityCredentialsSupplier;
     regionalCredVerificationUrl;
@@ -74932,15 +74932,15 @@ var Mc = J((xi) => {
     static AWS_EC2_METADATA_IPV6_ADDRESS = "fd00:ec2::254";
     constructor(e) {
       super(e);
-      let t = (0, Nm.originalOrCamelOptions)(e), n = t.get("credential_source"), s = t.get("aws_security_credentials_supplier");
+      let t = (0, Bm.originalOrCamelOptions)(e), n = t.get("credential_source"), s = t.get("aws_security_credentials_supplier");
       if (!n && !s) throw new Error("A credential source or AWS security credentials supplier must be specified.");
       if (n && s) throw new Error("Only one of credential source or AWS security credentials supplier can be specified.");
       if (s) this.awsSecurityCredentialsSupplier = s, this.regionalCredVerificationUrl = r.#e, this.credentialSourceType = "programmatic";
       else {
-        let a = (0, Nm.originalOrCamelOptions)(n);
+        let a = (0, Bm.originalOrCamelOptions)(n);
         this.environmentId = a.get("environment_id");
         let u = a.get("region_url"), l = a.get("url"), f = a.get("imdsv2_session_token_url");
-        this.awsSecurityCredentialsSupplier = new iA.DefaultAwsSecurityCredentialsSupplier({ regionUrl: u, securityCredentialsUrl: l, imdsV2SessionTokenUrl: f }), this.regionalCredVerificationUrl = a.get("regional_cred_verification_url"), this.credentialSourceType = "aws", this.validateEnvironmentId();
+        this.awsSecurityCredentialsSupplier = new sA.DefaultAwsSecurityCredentialsSupplier({ regionUrl: u, securityCredentialsUrl: l, imdsV2SessionTokenUrl: f }), this.regionalCredVerificationUrl = a.get("regional_cred_verification_url"), this.credentialSourceType = "aws", this.validateEnvironmentId();
       }
       this.awsRequestSigner = null, this.region = "";
     }
@@ -74950,18 +74950,18 @@ var Mc = J((xi) => {
       if (parseInt(e[2], 10) !== 1) throw new Error(`aws version "${e[2]}" is not supported in the current build.`);
     }
     async retrieveSubjectToken() {
-      this.awsRequestSigner || (this.region = await this.awsSecurityCredentialsSupplier.getAwsRegion(this.supplierContext), this.awsRequestSigner = new oA.AwsRequestSigner(async () => this.awsSecurityCredentialsSupplier.getAwsSecurityCredentials(this.supplierContext), this.region));
+      this.awsRequestSigner || (this.region = await this.awsSecurityCredentialsSupplier.getAwsRegion(this.supplierContext), this.awsRequestSigner = new nA.AwsRequestSigner(async () => this.awsSecurityCredentialsSupplier.getAwsSecurityCredentials(this.supplierContext), this.region));
       let e = await this.awsRequestSigner.getRequestOptions({ ...r.RETRY_CONFIG, url: this.regionalCredVerificationUrl.replace("{region}", this.region), method: "POST" }), t = [];
-      return aA.Gaxios.mergeHeaders({ "x-goog-cloud-target-resource": this.audience }, e.headers).forEach((s, a) => t.push({ key: a, value: s })), encodeURIComponent(JSON.stringify({ url: e.url, method: e.method, headers: t }));
+      return iA.Gaxios.mergeHeaders({ "x-goog-cloud-target-resource": this.audience }, e.headers).forEach((s, a) => t.push({ key: a, value: s })), encodeURIComponent(JSON.stringify({ url: e.url, method: e.method, headers: t }));
     }
   };
-  xi.AwsClient = qc;
+  Pi.AwsClient = Uc;
 });
-var Jc = J((je) => {
+var Wc = z((je) => {
   "use strict";
   Object.defineProperty(je, "__esModule", { value: true });
   je.InvalidSubjectTokenError = je.InvalidMessageFieldError = je.InvalidCodeFieldError = je.InvalidTokenTypeFieldError = je.InvalidExpirationTimeFieldError = je.InvalidSuccessFieldError = je.InvalidVersionFieldError = je.ExecutableResponseError = je.ExecutableResponse = void 0;
-  var Bi = "urn:ietf:params:oauth:token-type:saml2", $c = "urn:ietf:params:oauth:token-type:id_token", Hc = "urn:ietf:params:oauth:token-type:jwt", Gc = class {
+  var xi = "urn:ietf:params:oauth:token-type:saml2", Mc = "urn:ietf:params:oauth:token-type:id_token", $c = "urn:ietf:params:oauth:token-type:jwt", Hc = class {
     version;
     success;
     expirationTime;
@@ -74970,20 +74970,20 @@ var Jc = J((je) => {
     errorMessage;
     subjectToken;
     constructor(e) {
-      if (!e.version) throw new Ni("Executable response must contain a 'version' field.");
+      if (!e.version) throw new Bi("Executable response must contain a 'version' field.");
       if (e.success === void 0) throw new Ii("Executable response must contain a 'success' field.");
       if (this.version = e.version, this.success = e.success, this.success) {
-        if (this.expirationTime = e.expiration_time, this.tokenType = e.token_type, this.tokenType !== Bi && this.tokenType !== $c && this.tokenType !== Hc) throw new ji(`Executable response must contain a 'token_type' field when successful and it must be one of ${$c}, ${Hc}, or ${Bi}.`);
-        if (this.tokenType === Bi) {
-          if (!e.saml_response) throw new Po(`Executable response must contain a 'saml_response' field when token_type=${Bi}.`);
+        if (this.expirationTime = e.expiration_time, this.tokenType = e.token_type, this.tokenType !== xi && this.tokenType !== Mc && this.tokenType !== $c) throw new Ni(`Executable response must contain a 'token_type' field when successful and it must be one of ${Mc}, ${$c}, or ${xi}.`);
+        if (this.tokenType === xi) {
+          if (!e.saml_response) throw new Po(`Executable response must contain a 'saml_response' field when token_type=${xi}.`);
           this.subjectToken = e.saml_response;
         } else {
-          if (!e.id_token) throw new Po(`Executable response must contain a 'id_token' field when token_type=${$c} or ${Hc}.`);
+          if (!e.id_token) throw new Po(`Executable response must contain a 'id_token' field when token_type=${Mc} or ${$c}.`);
           this.subjectToken = e.id_token;
         }
       } else {
-        if (!e.code) throw new Li("Executable response must contain a 'code' field when unsuccessful.");
-        if (!e.message) throw new Ui("Executable response must contain a 'message' field when unsuccessful.");
+        if (!e.code) throw new ji("Executable response must contain a 'code' field when unsuccessful.");
+        if (!e.message) throw new Li("Executable response must contain a 'message' field when unsuccessful.");
         this.errorCode = e.code, this.errorMessage = e.message;
       }
     }
@@ -74994,47 +74994,47 @@ var Jc = J((je) => {
       return this.expirationTime !== void 0 && this.expirationTime < Math.round(Date.now() / 1e3);
     }
   };
-  je.ExecutableResponse = Gc;
+  je.ExecutableResponse = Hc;
   var Qt = class extends Error {
     constructor(e) {
       super(e), Object.setPrototypeOf(this, new.target.prototype);
     }
   };
   je.ExecutableResponseError = Qt;
-  var Ni = class extends Qt {
+  var Bi = class extends Qt {
   };
-  je.InvalidVersionFieldError = Ni;
+  je.InvalidVersionFieldError = Bi;
   var Ii = class extends Qt {
   };
   je.InvalidSuccessFieldError = Ii;
-  var Wc = class extends Qt {
+  var Gc = class extends Qt {
   };
-  je.InvalidExpirationTimeFieldError = Wc;
+  je.InvalidExpirationTimeFieldError = Gc;
+  var Ni = class extends Qt {
+  };
+  je.InvalidTokenTypeFieldError = Ni;
   var ji = class extends Qt {
   };
-  je.InvalidTokenTypeFieldError = ji;
+  je.InvalidCodeFieldError = ji;
   var Li = class extends Qt {
   };
-  je.InvalidCodeFieldError = Li;
-  var Ui = class extends Qt {
-  };
-  je.InvalidMessageFieldError = Ui;
+  je.InvalidMessageFieldError = Li;
   var Po = class extends Qt {
   };
   je.InvalidSubjectTokenError = Po;
 });
-var Kc = J((Gn) => {
+var Vc = z((Gn) => {
   "use strict";
   Object.defineProperty(Gn, "__esModule", { value: true });
   Gn.PluggableAuthHandler = Gn.ExecutableError = void 0;
-  var on = Jc(), uA = X("child_process"), zc = X("fs"), qi = class extends Error {
+  var on = Wc(), aA = X("child_process"), zc = X("fs"), Ui = class extends Error {
     code;
     constructor(e, t) {
       super(`The executable failed with exit code: ${t} and error message: ${e}.`), this.code = t, Object.setPrototypeOf(this, new.target.prototype);
     }
   };
-  Gn.ExecutableError = qi;
-  var Vc = class r {
+  Gn.ExecutableError = Ui;
+  var Jc = class r {
     commandComponents;
     timeoutMillis;
     outputFile;
@@ -75045,7 +75045,7 @@ var Kc = J((Gn) => {
     }
     retrieveResponseFromExecutable(e) {
       return new Promise((t, n) => {
-        let s = uA.spawn(this.commandComponents[0], this.commandComponents.slice(1), { env: { ...process.env, ...Object.fromEntries(e) } }), a = "";
+        let s = aA.spawn(this.commandComponents[0], this.commandComponents.slice(1), { env: { ...process.env, ...Object.fromEntries(e) } }), a = "";
         s.stdout.on("data", (l) => {
           a += l;
         }), s.stderr.on("data", (l) => {
@@ -75059,7 +75059,7 @@ var Kc = J((Gn) => {
           } catch (f) {
             return f instanceof on.ExecutableResponseError ? n(f) : n(new on.ExecutableResponseError(`The executable returned an invalid response: ${a}`));
           }
-          else return n(new qi(a, l.toString()));
+          else return n(new Ui(a, l.toString()));
         });
       });
     }
@@ -75087,17 +75087,17 @@ var Kc = J((Gn) => {
       return t;
     }
   };
-  Gn.PluggableAuthHandler = Vc;
+  Gn.PluggableAuthHandler = Jc;
 });
-var Xc = J((Wn) => {
+var Yc = z((Wn) => {
   "use strict";
   Object.defineProperty(Wn, "__esModule", { value: true });
   Wn.PluggableAuthClient = Wn.ExecutableError = void 0;
-  var cA = Ir(), lA = Jc(), Im = Kc(), fA = Kc();
+  var uA = Nr(), cA = Wc(), Im = Vc(), lA = Vc();
   Object.defineProperty(Wn, "ExecutableError", { enumerable: true, get: function() {
-    return fA.ExecutableError;
+    return lA.ExecutableError;
   } });
-  var dA = 30 * 1e3, jm = 5 * 1e3, Lm = 120 * 1e3, hA = "GOOGLE_EXTERNAL_ACCOUNT_ALLOW_EXECUTABLES", Um = 1, Yc = class extends cA.BaseExternalAccountClient {
+  var fA = 30 * 1e3, Nm = 5 * 1e3, jm = 120 * 1e3, dA = "GOOGLE_EXTERNAL_ACCOUNT_ALLOW_EXECUTABLES", Lm = 1, Kc = class extends uA.BaseExternalAccountClient {
     command;
     timeoutMillis;
     outputFile;
@@ -75105,12 +75105,12 @@ var Xc = J((Wn) => {
     constructor(e) {
       if (super(e), !e.credential_source.executable) throw new Error('No valid Pluggable Auth "credential_source" provided.');
       if (this.command = e.credential_source.executable.command, !this.command) throw new Error('No valid Pluggable Auth "credential_source" provided.');
-      if (e.credential_source.executable.timeout_millis === void 0) this.timeoutMillis = dA;
-      else if (this.timeoutMillis = e.credential_source.executable.timeout_millis, this.timeoutMillis < jm || this.timeoutMillis > Lm) throw new Error(`Timeout must be between ${jm} and ${Lm} milliseconds.`);
+      if (e.credential_source.executable.timeout_millis === void 0) this.timeoutMillis = fA;
+      else if (this.timeoutMillis = e.credential_source.executable.timeout_millis, this.timeoutMillis < Nm || this.timeoutMillis > jm) throw new Error(`Timeout must be between ${Nm} and ${jm} milliseconds.`);
       this.outputFile = e.credential_source.executable.output_file, this.handler = new Im.PluggableAuthHandler({ command: this.command, timeoutMillis: this.timeoutMillis, outputFile: this.outputFile }), this.credentialSourceType = "executable";
     }
     async retrieveSubjectToken() {
-      if (process.env[hA] !== "1") throw new Error("Pluggable Auth executables need to be explicitly allowed to run by setting the GOOGLE_EXTERNAL_ACCOUNT_ALLOW_EXECUTABLES environment Variable to 1.");
+      if (process.env[dA] !== "1") throw new Error("Pluggable Auth executables need to be explicitly allowed to run by setting the GOOGLE_EXTERNAL_ACCOUNT_ALLOW_EXECUTABLES environment Variable to 1.");
       let e;
       if (this.outputFile && (e = await this.handler.retrieveCachedResponse()), !e) {
         let t = /* @__PURE__ */ new Map();
@@ -75118,58 +75118,58 @@ var Xc = J((Wn) => {
         let n = this.getServiceAccountEmail();
         n && t.set("GOOGLE_EXTERNAL_ACCOUNT_IMPERSONATED_EMAIL", n), e = await this.handler.retrieveResponseFromExecutable(t);
       }
-      if (e.version > Um) throw new Error(`Version of executable is not currently supported, maximum supported version is ${Um}.`);
+      if (e.version > Lm) throw new Error(`Version of executable is not currently supported, maximum supported version is ${Lm}.`);
       if (!e.success) throw new Im.ExecutableError(e.errorMessage, e.errorCode);
-      if (this.outputFile && !e.expirationTime) throw new lA.InvalidExpirationTimeFieldError("The executable response must contain the `expiration_time` field for successful responses when an output_file has been specified in the configuration.");
+      if (this.outputFile && !e.expirationTime) throw new cA.InvalidExpirationTimeFieldError("The executable response must contain the `expiration_time` field for successful responses when an output_file has been specified in the configuration.");
       if (e.isExpired()) throw new Error("Executable response is expired.");
       return e.subjectToken;
     }
   };
-  Wn.PluggableAuthClient = Yc;
+  Wn.PluggableAuthClient = Kc;
 });
-var Zc = J((Mi) => {
+var Qc = z((qi) => {
   "use strict";
-  Object.defineProperty(Mi, "__esModule", { value: true });
-  Mi.ExternalAccountClient = void 0;
-  var pA = Ir(), mA = Ic(), gA = Mc(), yA = Xc(), Qc = class {
+  Object.defineProperty(qi, "__esModule", { value: true });
+  qi.ExternalAccountClient = void 0;
+  var hA = Nr(), pA = Ic(), mA = qc(), gA = Yc(), Xc = class {
     constructor() {
       throw new Error("ExternalAccountClients should be initialized via: ExternalAccountClient.fromJSON(), directly via explicit constructors, eg. new AwsClient(options), new IdentityPoolClient(options), newPluggableAuthClientOptions, or via new GoogleAuth(options).getClient()");
     }
     static fromJSON(e) {
-      return e && e.type === pA.EXTERNAL_ACCOUNT_TYPE ? e.credential_source?.environment_id ? new gA.AwsClient(e) : e.credential_source?.executable ? new yA.PluggableAuthClient(e) : new mA.IdentityPoolClient(e) : null;
+      return e && e.type === hA.EXTERNAL_ACCOUNT_TYPE ? e.credential_source?.environment_id ? new mA.AwsClient(e) : e.credential_source?.executable ? new gA.PluggableAuthClient(e) : new pA.IdentityPoolClient(e) : null;
     }
   };
-  Mi.ExternalAccountClient = Qc;
+  qi.ExternalAccountClient = Xc;
 });
-var Hm = J((Jn) => {
+var $m = z((zn) => {
   "use strict";
-  Object.defineProperty(Jn, "__esModule", { value: true });
-  Jn.ExternalAccountAuthorizedUserClient = Jn.EXTERNAL_ACCOUNT_AUTHORIZED_USER_TYPE = void 0;
-  var Mm = pt(), qm = Dc(), $m = Ve(), _A = X("stream"), bA = Ir();
-  Jn.EXTERNAL_ACCOUNT_AUTHORIZED_USER_TYPE = "external_account_authorized_user";
-  var CA = "https://sts.{universeDomain}/v1/oauthtoken", el = class r extends qm.OAuthClientAuthHandler {
+  Object.defineProperty(zn, "__esModule", { value: true });
+  zn.ExternalAccountAuthorizedUserClient = zn.EXTERNAL_ACCOUNT_AUTHORIZED_USER_TYPE = void 0;
+  var qm = pt(), Um = wc(), Mm = Ve(), yA = X("stream"), _A = Nr();
+  zn.EXTERNAL_ACCOUNT_AUTHORIZED_USER_TYPE = "external_account_authorized_user";
+  var bA = "https://sts.{universeDomain}/v1/oauthtoken", Zc = class r extends Um.OAuthClientAuthHandler {
     #e;
     constructor(e) {
       super(e), this.#e = e.tokenRefreshEndpoint;
     }
     async refreshToken(e, t) {
       let n = { ...r.RETRY_CONFIG, url: this.#e, method: "POST", headers: t, data: new URLSearchParams({ grant_type: "refresh_token", refresh_token: e }) };
-      Mm.AuthClient.setMethodName(n, "refreshToken"), this.applyClientAuthenticationOptions(n);
+      qm.AuthClient.setMethodName(n, "refreshToken"), this.applyClientAuthenticationOptions(n);
       try {
         let s = await this.transporter.request(n), a = s.data;
         return a.res = s, a;
       } catch (s) {
-        throw s instanceof $m.GaxiosError && s.response ? (0, qm.getErrorFromOAuthErrorResponse)(s.response.data, s) : s;
+        throw s instanceof Mm.GaxiosError && s.response ? (0, Um.getErrorFromOAuthErrorResponse)(s.response.data, s) : s;
       }
     }
-  }, tl = class extends Mm.AuthClient {
+  }, el = class extends qm.AuthClient {
     cachedAccessToken;
     externalAccountAuthorizedUserHandler;
     refreshToken;
     constructor(e) {
       super(e), e.universe_domain && (this.universeDomain = e.universe_domain), this.refreshToken = e.refresh_token;
       let t = { confidentialClientType: "basic", clientId: e.client_id, clientSecret: e.client_secret };
-      this.externalAccountAuthorizedUserHandler = new el({ tokenRefreshEndpoint: e.token_url ?? CA.replace("{universeDomain}", this.universeDomain), transporter: this.transporter, clientAuthentication: t }), this.cachedAccessToken = null, this.quotaProjectId = e.quota_project_id, typeof e?.eagerRefreshThresholdMillis != "number" ? this.eagerRefreshThresholdMillis = bA.EXPIRATION_TIME_OFFSET : this.eagerRefreshThresholdMillis = e.eagerRefreshThresholdMillis, this.forceRefreshOnFailure = !!e?.forceRefreshOnFailure;
+      this.externalAccountAuthorizedUserHandler = new Zc({ tokenRefreshEndpoint: e.token_url ?? bA.replace("{universeDomain}", this.universeDomain), transporter: this.transporter, clientAuthentication: t }), this.cachedAccessToken = null, this.quotaProjectId = e.quota_project_id, typeof e?.eagerRefreshThresholdMillis != "number" ? this.eagerRefreshThresholdMillis = _A.EXPIRATION_TIME_OFFSET : this.eagerRefreshThresholdMillis = e.eagerRefreshThresholdMillis, this.forceRefreshOnFailure = !!e?.forceRefreshOnFailure;
     }
     async getAccessToken() {
       return (!this.cachedAccessToken || this.isExpired(this.cachedAccessToken)) && await this.refreshAccessTokenAsync(), { token: this.cachedAccessToken.access_token, res: this.cachedAccessToken.res };
@@ -75186,11 +75186,11 @@ var Hm = J((Jn) => {
       let n;
       try {
         let s = await this.getRequestHeaders();
-        e.headers = $m.Gaxios.mergeHeaders(e.headers), this.addUserProjectAndAuthHeaders(e.headers, s), n = await this.transporter.request(e);
+        e.headers = Mm.Gaxios.mergeHeaders(e.headers), this.addUserProjectAndAuthHeaders(e.headers, s), n = await this.transporter.request(e);
       } catch (s) {
         let a = s.response;
         if (a) {
-          let u = a.status, l = a.config.data instanceof _A.Readable;
+          let u = a.status, l = a.config.data instanceof yA.Readable;
           if (!t && (u === 401 || u === 403) && !l && this.forceRefreshOnFailure) return await this.refreshAccessTokenAsync(), await this.requestAsync(e, true);
         }
         throw s;
@@ -75206,13 +75206,13 @@ var Hm = J((Jn) => {
       return e.expiry_date ? t >= e.expiry_date - this.eagerRefreshThresholdMillis : false;
     }
   };
-  Jn.ExternalAccountAuthorizedUserClient = tl;
+  zn.ExternalAccountAuthorizedUserClient = el;
 });
-var zm = J(($t) => {
+var zm = z(($t) => {
   "use strict";
   Object.defineProperty($t, "__esModule", { value: true });
   $t.GoogleAuth = $t.GoogleAuthExceptionMessages = void 0;
-  var EA = X("child_process"), xo = X("fs"), AA = Ve(), Bo = bo(), wA = X("os"), rl = X("path"), DA = Co(), SA = Yu(), vA = Qu(), TA = Zu(), zn = _c(), Gm = Cc(), Vn = Ac(), RA = Zc(), No = Ir(), nl = pt(), Wm = Hm(), Jm = Lt();
+  var CA = X("child_process"), xo = X("fs"), EA = Ve(), Bo = bo(), AA = X("os"), tl = X("path"), wA = Co(), DA = Ku(), SA = Xu(), vA = Qu(), Jn = yc(), Hm = bc(), Vn = Ec(), TA = Qc(), Io = Nr(), rl = pt(), Gm = $m(), Wm = Lt();
   $t.GoogleAuthExceptionMessages = { API_KEY_WITH_CREDENTIALS: "API Keys and Credentials are mutually exclusive authentication methods and cannot be used together.", NO_PROJECT_ID_FOUND: `Unable to detect a Project Id in the current environment. 
 To learn more about authentication and Google APIs, visit: 
 https://cloud.google.com/docs/authentication/getting-started`, NO_CREDENTIALS_FOUND: `Unable to find credentials in current environment. 
@@ -75220,7 +75220,7 @@ To learn more about authentication and Google APIs, visit:
 https://cloud.google.com/docs/authentication/getting-started`, NO_ADC_FOUND: "Could not load the default credentials. Browse to https://cloud.google.com/docs/authentication/getting-started for more information.", NO_UNIVERSE_DOMAIN_FOUND: `Unable to detect a Universe Domain in the current environment.
 To learn more about Universe Domain retrieval, visit: 
 https://cloud.google.com/compute/docs/metadata/predefined-metadata-keys` };
-  var ol = class {
+  var nl = class {
     checkIsGCE = void 0;
     useJWTAccessWithScope;
     defaultServicePath;
@@ -75267,19 +75267,19 @@ https://cloud.google.com/compute/docs/metadata/predefined-metadata-keys` };
     async getUniverseDomainFromMetadataServer() {
       let e;
       try {
-        e = await Bo.universe("universe-domain"), e ||= nl.DEFAULT_UNIVERSE;
+        e = await Bo.universe("universe-domain"), e ||= rl.DEFAULT_UNIVERSE;
       } catch (t) {
-        if (t && t?.response?.status === 404) e = nl.DEFAULT_UNIVERSE;
+        if (t && t?.response?.status === 404) e = rl.DEFAULT_UNIVERSE;
         else throw t;
       }
       return e;
     }
     async getUniverseDomain() {
-      let e = (0, Jm.originalOrCamelOptions)(this.clientOptions).get("universe_domain");
+      let e = (0, Wm.originalOrCamelOptions)(this.clientOptions).get("universe_domain");
       try {
         e ??= (await this.getClient()).universeDomain;
       } catch {
-        e ??= nl.DEFAULT_UNIVERSE;
+        e ??= rl.DEFAULT_UNIVERSE;
       }
       return e;
     }
@@ -75294,9 +75294,9 @@ https://cloud.google.com/compute/docs/metadata/predefined-metadata-keys` };
     async getApplicationDefaultAsync(e = {}) {
       if (this.cachedCredential) return await this.#t(this.cachedCredential, null);
       let t;
-      if (t = await this._tryGetApplicationCredentialsFromEnvironmentVariable(e), t) return t instanceof zn.JWT ? t.scopes = this.scopes : t instanceof No.BaseExternalAccountClient && (t.scopes = this.getAnyScopes()), await this.#t(t);
-      if (t = await this._tryGetApplicationCredentialsFromWellKnownFile(e), t) return t instanceof zn.JWT ? t.scopes = this.scopes : t instanceof No.BaseExternalAccountClient && (t.scopes = this.getAnyScopes()), await this.#t(t);
-      if (await this._checkIsGCE()) return e.scopes = this.getAnyScopes(), await this.#t(new SA.Compute(e));
+      if (t = await this._tryGetApplicationCredentialsFromEnvironmentVariable(e), t) return t instanceof Jn.JWT ? t.scopes = this.scopes : t instanceof Io.BaseExternalAccountClient && (t.scopes = this.getAnyScopes()), await this.#t(t);
+      if (t = await this._tryGetApplicationCredentialsFromWellKnownFile(e), t) return t instanceof Jn.JWT ? t.scopes = this.scopes : t instanceof Io.BaseExternalAccountClient && (t.scopes = this.getAnyScopes()), await this.#t(t);
+      if (await this._checkIsGCE()) return e.scopes = this.getAnyScopes(), await this.#t(new DA.Compute(e));
       throw new Error($t.GoogleAuthExceptionMessages.NO_ADC_FOUND);
     }
     async #t(e, t = process.env.GOOGLE_CLOUD_QUOTA_PROJECT || null) {
@@ -75320,9 +75320,9 @@ https://cloud.google.com/compute/docs/metadata/predefined-metadata-keys` };
       if (this._isWindows()) t = process.env.APPDATA;
       else {
         let s = process.env.HOME;
-        s && (t = rl.join(s, ".config"));
+        s && (t = tl.join(s, ".config"));
       }
-      return t && (t = rl.join(t, "gcloud", "application_default_credentials.json"), xo.existsSync(t) || (t = null)), t ? await this._getApplicationCredentialsFromFilePath(t, e) : null;
+      return t && (t = tl.join(t, "gcloud", "application_default_credentials.json"), xo.existsSync(t) || (t = null)), t ? await this._getApplicationCredentialsFromFilePath(t, e) : null;
     }
     async _getApplicationCredentialsFromFilePath(e, t = {}) {
       if (!e || e.length === 0) throw new Error("The file path is invalid.");
@@ -75347,8 +75347,8 @@ https://cloud.google.com/compute/docs/metadata/predefined-metadata-keys` };
       return new Vn.Impersonated({ ...e, sourceClient: t, targetPrincipal: n, targetScopes: Array.isArray(s) ? s : [s] });
     }
     fromJSON(e, t = {}) {
-      let n, s = (0, Jm.originalOrCamelOptions)(t).get("universe_domain");
-      return e.type === Gm.USER_REFRESH_ACCOUNT_TYPE ? (n = new Gm.UserRefreshClient(t), n.fromJSON(e)) : e.type === Vn.IMPERSONATED_ACCOUNT_TYPE ? n = this.fromImpersonatedJSON(e) : e.type === No.EXTERNAL_ACCOUNT_TYPE ? (n = RA.ExternalAccountClient.fromJSON({ ...e, ...t }), n.scopes = this.getAnyScopes()) : e.type === Wm.EXTERNAL_ACCOUNT_AUTHORIZED_USER_TYPE ? n = new Wm.ExternalAccountAuthorizedUserClient({ ...e, ...t }) : (t.scopes = this.scopes, n = new zn.JWT(t), this.setGapicJWTValues(n), n.fromJSON(e)), s && (n.universeDomain = s), n;
+      let n, s = (0, Wm.originalOrCamelOptions)(t).get("universe_domain");
+      return e.type === Hm.USER_REFRESH_ACCOUNT_TYPE ? (n = new Hm.UserRefreshClient(t), n.fromJSON(e)) : e.type === Vn.IMPERSONATED_ACCOUNT_TYPE ? n = this.fromImpersonatedJSON(e) : e.type === Io.EXTERNAL_ACCOUNT_TYPE ? (n = TA.ExternalAccountClient.fromJSON({ ...e, ...t }), n.scopes = this.getAnyScopes()) : e.type === Gm.EXTERNAL_ACCOUNT_AUTHORIZED_USER_TYPE ? n = new Gm.ExternalAccountAuthorizedUserClient({ ...e, ...t }) : (t.scopes = this.scopes, n = new Jn.JWT(t), this.setGapicJWTValues(n), n.fromJSON(e)), s && (n.universeDomain = s), n;
     }
     _cacheClientFromJSON(e, t) {
       let n = this.fromJSON(e, t);
@@ -75370,7 +75370,7 @@ https://cloud.google.com/compute/docs/metadata/predefined-metadata-keys` };
               return n(l);
             } catch (u) {
               if (!this.keyFilename) throw u;
-              let l = new zn.JWT({ ...this.clientOptions, keyFile: this.keyFilename });
+              let l = new Jn.JWT({ ...this.clientOptions, keyFile: this.keyFilename });
               return this.cachedCredential = l, this.setGapicJWTValues(l), n(l);
             }
           } catch (u) {
@@ -75380,15 +75380,15 @@ https://cloud.google.com/compute/docs/metadata/predefined-metadata-keys` };
       });
     }
     fromAPIKey(e, t = {}) {
-      return new zn.JWT({ ...t, apiKey: e });
+      return new Jn.JWT({ ...t, apiKey: e });
     }
     _isWindows() {
-      let e = wA.platform();
+      let e = AA.platform();
       return !!(e && e.length >= 3 && e.substring(0, 3).toLowerCase() === "win");
     }
     async getDefaultServiceProjectId() {
       return new Promise((e) => {
-        (0, EA.exec)("gcloud config config-helper --format json", (t, n) => {
+        (0, CA.exec)("gcloud config config-helper --format json", (t, n) => {
           if (!t && n) try {
             let s = JSON.parse(n).configuration.properties.core.project;
             e(s);
@@ -75412,7 +75412,7 @@ https://cloud.google.com/compute/docs/metadata/predefined-metadata-keys` };
       return e ? e.projectId : null;
     }
     async getExternalAccountClientProjectId() {
-      return !this.jsonContent || this.jsonContent.type !== No.EXTERNAL_ACCOUNT_TYPE ? null : await (await this.getClient()).getProjectId();
+      return !this.jsonContent || this.jsonContent.type !== Io.EXTERNAL_ACCOUNT_TYPE ? null : await (await this.getClient()).getProjectId();
     }
     async getGCEProjectId() {
       try {
@@ -75428,7 +75428,7 @@ https://cloud.google.com/compute/docs/metadata/predefined-metadata-keys` };
     async getCredentialsAsync() {
       let e = await this.getClient();
       if (e instanceof Vn.Impersonated) return { client_email: e.getTargetPrincipal() };
-      if (e instanceof No.BaseExternalAccountClient) {
+      if (e instanceof Io.BaseExternalAccountClient) {
         let t = e.getServiceAccountEmail();
         if (t) return { client_email: t, universe_domain: e.universeDomain };
       }
@@ -75451,7 +75451,7 @@ https://cloud.google.com/compute/docs/metadata/predefined-metadata-keys` };
     async #r() {
       if (this.jsonContent) return this._cacheClientFromJSON(this.jsonContent, this.clientOptions);
       if (this.keyFilename) {
-        let e = rl.resolve(this.keyFilename), t = xo.createReadStream(e);
+        let e = tl.resolve(this.keyFilename), t = xo.createReadStream(e);
         return await this.fromStreamAsync(t, this.clientOptions);
       } else if (this.apiKey) {
         let e = await this.fromAPIKey(this.apiKey, this.clientOptions);
@@ -75466,7 +75466,7 @@ https://cloud.google.com/compute/docs/metadata/predefined-metadata-keys` };
     async getIdTokenClient(e) {
       let t = await this.getClient();
       if (!("fetchIdToken" in t)) throw new Error("Cannot fetch ID token in this environment, use GCE or set the GOOGLE_APPLICATION_CREDENTIALS environment variable to a service account credentials JSON file.");
-      return new vA.IdTokenClient({ targetAudience: e, idTokenProvider: t });
+      return new SA.IdTokenClient({ targetAudience: e, idTokenProvider: t });
     }
     async getAccessToken() {
       return (await (await this.getClient()).getAccessToken()).token;
@@ -75476,7 +75476,7 @@ https://cloud.google.com/compute/docs/metadata/predefined-metadata-keys` };
     }
     async authorizeRequest(e = {}) {
       let t = e.url, s = await (await this.getClient()).getRequestHeaders(t);
-      return e.headers = AA.Gaxios.mergeHeaders(e.headers, s), e;
+      return e.headers = EA.Gaxios.mergeHeaders(e.headers, s), e;
     }
     async fetch(...e) {
       return (await this.getClient()).fetch(...e);
@@ -75485,13 +75485,13 @@ https://cloud.google.com/compute/docs/metadata/predefined-metadata-keys` };
       return (await this.getClient()).request(e);
     }
     getEnv() {
-      return (0, TA.getEnv)();
+      return (0, vA.getEnv)();
     }
     async sign(e, t) {
       let n = await this.getClient(), s = await this.getUniverseDomain();
       if (t = t || `https://iamcredentials.${s}/v1/projects/-/serviceAccounts/`, n instanceof Vn.Impersonated) return (await n.sign(e)).signedBlob;
-      let a = (0, DA.createCrypto)();
-      if (n instanceof zn.JWT && n.key) return await a.sign(n.key, e);
+      let a = (0, wA.createCrypto)();
+      if (n instanceof Jn.JWT && n.key) return await a.sign(n.key, e);
       let u = await this.getCredentials();
       if (!u.client_email) throw new Error("Cannot sign data without `client_email`.");
       return this.signBlob(a, u.client_email, e, t);
@@ -75501,13 +75501,13 @@ https://cloud.google.com/compute/docs/metadata/predefined-metadata-keys` };
       return (await this.request({ method: "POST", url: a.href, data: { payload: e.encodeBase64StringUtf8(n) }, retry: true, retryConfig: { httpMethodsToRetry: ["POST"] } })).data.signedBlob;
     }
   };
-  $t.GoogleAuth = ol;
+  $t.GoogleAuth = nl;
 });
-var Vm = J(($i) => {
+var Jm = z((Mi) => {
   "use strict";
-  Object.defineProperty($i, "__esModule", { value: true });
-  $i.IAMAuth = void 0;
-  var sl = class {
+  Object.defineProperty(Mi, "__esModule", { value: true });
+  Mi.IAMAuth = void 0;
+  var ol = class {
     selector;
     token;
     constructor(e, t) {
@@ -75517,25 +75517,25 @@ var Vm = J(($i) => {
       return { "x-goog-iam-authority-selector": this.selector, "x-goog-iam-authorization-token": this.token };
     }
   };
-  $i.IAMAuth = sl;
+  Mi.IAMAuth = ol;
 });
-var Km = J((Zt) => {
+var Vm = z((Zt) => {
   "use strict";
   Object.defineProperty(Zt, "__esModule", { value: true });
   Zt.DownscopedClient = Zt.EXPIRATION_TIME_OFFSET = Zt.MAX_ACCESS_BOUNDARY_RULES_COUNT = void 0;
-  var kA = Ve(), FA = X("stream"), il = pt(), OA = Ai(), PA = "urn:ietf:params:oauth:grant-type:token-exchange", xA = "urn:ietf:params:oauth:token-type:access_token", BA = "urn:ietf:params:oauth:token-type:access_token";
+  var RA = Ve(), kA = X("stream"), sl = pt(), FA = Ei(), OA = "urn:ietf:params:oauth:grant-type:token-exchange", PA = "urn:ietf:params:oauth:token-type:access_token", xA = "urn:ietf:params:oauth:token-type:access_token";
   Zt.MAX_ACCESS_BOUNDARY_RULES_COUNT = 10;
   Zt.EXPIRATION_TIME_OFFSET = 300 * 1e3;
-  var al = class extends il.AuthClient {
+  var il = class extends sl.AuthClient {
     authClient;
     credentialAccessBoundary;
     cachedDownscopedAccessToken;
     stsCredential;
     constructor(e, t = { accessBoundary: { accessBoundaryRules: [] } }) {
-      if (super(e instanceof il.AuthClient ? {} : e), e instanceof il.AuthClient ? (this.authClient = e, this.credentialAccessBoundary = t) : (this.authClient = e.authClient, this.credentialAccessBoundary = e.credentialAccessBoundary), this.credentialAccessBoundary.accessBoundary.accessBoundaryRules.length === 0) throw new Error("At least one access boundary rule needs to be defined.");
+      if (super(e instanceof sl.AuthClient ? {} : e), e instanceof sl.AuthClient ? (this.authClient = e, this.credentialAccessBoundary = t) : (this.authClient = e.authClient, this.credentialAccessBoundary = e.credentialAccessBoundary), this.credentialAccessBoundary.accessBoundary.accessBoundaryRules.length === 0) throw new Error("At least one access boundary rule needs to be defined.");
       if (this.credentialAccessBoundary.accessBoundary.accessBoundaryRules.length > Zt.MAX_ACCESS_BOUNDARY_RULES_COUNT) throw new Error(`The provided access boundary has more than ${Zt.MAX_ACCESS_BOUNDARY_RULES_COUNT} access boundary rules.`);
       for (let n of this.credentialAccessBoundary.accessBoundary.accessBoundaryRules) if (n.availablePermissions.length === 0) throw new Error("At least one permission should be defined in access boundary rules.");
-      this.stsCredential = new OA.StsCredentials({ tokenExchangeEndpoint: `https://sts.${this.universeDomain}/v1/token` }), this.cachedDownscopedAccessToken = null;
+      this.stsCredential = new FA.StsCredentials({ tokenExchangeEndpoint: `https://sts.${this.universeDomain}/v1/token` }), this.cachedDownscopedAccessToken = null;
     }
     setCredentials(e) {
       if (!e.expiry_date) throw new Error("The access token expiry_date field is missing in the provided credentials.");
@@ -75556,11 +75556,11 @@ var Km = J((Zt) => {
       let n;
       try {
         let s = await this.getRequestHeaders();
-        e.headers = kA.Gaxios.mergeHeaders(e.headers), this.addUserProjectAndAuthHeaders(e.headers, s), n = await this.transporter.request(e);
+        e.headers = RA.Gaxios.mergeHeaders(e.headers), this.addUserProjectAndAuthHeaders(e.headers, s), n = await this.transporter.request(e);
       } catch (s) {
         let a = s.response;
         if (a) {
-          let u = a.status, l = a.config.data instanceof FA.Readable;
+          let u = a.status, l = a.config.data instanceof kA.Readable;
           if (!t && (u === 401 || u === 403) && !l && this.forceRefreshOnFailure) return await this.refreshAccessTokenAsync(), await this.requestAsync(e, true);
         }
         throw s;
@@ -75568,7 +75568,7 @@ var Km = J((Zt) => {
       return n;
     }
     async refreshAccessTokenAsync() {
-      let e = (await this.authClient.getAccessToken()).token, t = { grantType: PA, requestedTokenType: xA, subjectToken: e, subjectTokenType: BA }, n = await this.stsCredential.exchangeToken(t, void 0, this.credentialAccessBoundary), s = this.authClient.credentials?.expiry_date || null, a = n.expires_in ? (/* @__PURE__ */ new Date()).getTime() + n.expires_in * 1e3 : s;
+      let e = (await this.authClient.getAccessToken()).token, t = { grantType: OA, requestedTokenType: PA, subjectToken: e, subjectTokenType: xA }, n = await this.stsCredential.exchangeToken(t, void 0, this.credentialAccessBoundary), s = this.authClient.credentials?.expiry_date || null, a = n.expires_in ? (/* @__PURE__ */ new Date()).getTime() + n.expires_in * 1e3 : s;
       return this.cachedDownscopedAccessToken = { access_token: n.access_token, expiry_date: a, res: n.res }, this.credentials = {}, Object.assign(this.credentials, this.cachedDownscopedAccessToken), delete this.credentials.res, this.emit("tokens", { refresh_token: null, expiry_date: this.cachedDownscopedAccessToken.expiry_date, access_token: this.cachedDownscopedAccessToken.access_token, token_type: "Bearer", id_token: null }), this.cachedDownscopedAccessToken;
     }
     isExpired(e) {
@@ -75576,13 +75576,13 @@ var Km = J((Zt) => {
       return e.expiry_date ? t >= e.expiry_date - this.eagerRefreshThresholdMillis : false;
     }
   };
-  Zt.DownscopedClient = al;
+  Zt.DownscopedClient = il;
 });
-var Ym = J((Hi) => {
+var Km = z(($i) => {
   "use strict";
-  Object.defineProperty(Hi, "__esModule", { value: true });
-  Hi.PassThroughClient = void 0;
-  var NA = pt(), ul = class extends NA.AuthClient {
+  Object.defineProperty($i, "__esModule", { value: true });
+  $i.PassThroughClient = void 0;
+  var BA = pt(), al = class extends BA.AuthClient {
     async request(e) {
       return this.transporter.request(e);
     }
@@ -75593,111 +75593,111 @@ var Ym = J((Hi) => {
       return new Headers();
     }
   };
-  Hi.PassThroughClient = ul;
+  $i.PassThroughClient = al;
 });
-var ll = J((ee) => {
+var cl = z((ee) => {
   "use strict";
   Object.defineProperty(ee, "__esModule", { value: true });
   ee.GoogleAuth = ee.auth = ee.PassThroughClient = ee.ExecutableError = ee.PluggableAuthClient = ee.DownscopedClient = ee.BaseExternalAccountClient = ee.ExternalAccountClient = ee.IdentityPoolClient = ee.AwsRequestSigner = ee.AwsClient = ee.UserRefreshClient = ee.LoginTicket = ee.ClientAuthentication = ee.OAuth2Client = ee.CodeChallengeMethod = ee.Impersonated = ee.JWT = ee.JWTAccess = ee.IdTokenClient = ee.IAMAuth = ee.GCPEnv = ee.Compute = ee.DEFAULT_UNIVERSE = ee.AuthClient = ee.gaxios = ee.gcpMetadata = void 0;
-  var Xm = zm();
+  var Ym = zm();
   Object.defineProperty(ee, "GoogleAuth", { enumerable: true, get: function() {
-    return Xm.GoogleAuth;
+    return Ym.GoogleAuth;
   } });
   ee.gcpMetadata = bo();
   ee.gaxios = Ve();
-  var Qm = pt();
+  var Xm = pt();
   Object.defineProperty(ee, "AuthClient", { enumerable: true, get: function() {
-    return Qm.AuthClient;
+    return Xm.AuthClient;
   } });
   Object.defineProperty(ee, "DEFAULT_UNIVERSE", { enumerable: true, get: function() {
-    return Qm.DEFAULT_UNIVERSE;
+    return Xm.DEFAULT_UNIVERSE;
   } });
-  var IA = Yu();
+  var IA = Ku();
   Object.defineProperty(ee, "Compute", { enumerable: true, get: function() {
     return IA.Compute;
   } });
-  var jA = Zu();
+  var NA = Qu();
   Object.defineProperty(ee, "GCPEnv", { enumerable: true, get: function() {
-    return jA.GCPEnv;
+    return NA.GCPEnv;
   } });
-  var LA = Vm();
+  var jA = Jm();
   Object.defineProperty(ee, "IAMAuth", { enumerable: true, get: function() {
-    return LA.IAMAuth;
+    return jA.IAMAuth;
   } });
-  var UA = Qu();
+  var LA = Xu();
   Object.defineProperty(ee, "IdTokenClient", { enumerable: true, get: function() {
-    return UA.IdTokenClient;
+    return LA.IdTokenClient;
   } });
-  var qA = gc();
+  var UA = mc();
   Object.defineProperty(ee, "JWTAccess", { enumerable: true, get: function() {
-    return qA.JWTAccess;
+    return UA.JWTAccess;
   } });
-  var MA = _c();
+  var qA = yc();
   Object.defineProperty(ee, "JWT", { enumerable: true, get: function() {
-    return MA.JWT;
+    return qA.JWT;
   } });
-  var $A = Ac();
+  var MA = Ec();
   Object.defineProperty(ee, "Impersonated", { enumerable: true, get: function() {
-    return $A.Impersonated;
+    return MA.Impersonated;
   } });
-  var cl = nn();
+  var ul = nn();
   Object.defineProperty(ee, "CodeChallengeMethod", { enumerable: true, get: function() {
-    return cl.CodeChallengeMethod;
+    return ul.CodeChallengeMethod;
   } });
   Object.defineProperty(ee, "OAuth2Client", { enumerable: true, get: function() {
-    return cl.OAuth2Client;
+    return ul.OAuth2Client;
   } });
   Object.defineProperty(ee, "ClientAuthentication", { enumerable: true, get: function() {
-    return cl.ClientAuthentication;
+    return ul.ClientAuthentication;
   } });
-  var HA = Ju();
+  var $A = Wu();
   Object.defineProperty(ee, "LoginTicket", { enumerable: true, get: function() {
-    return HA.LoginTicket;
+    return $A.LoginTicket;
   } });
-  var GA = Cc();
+  var HA = bc();
   Object.defineProperty(ee, "UserRefreshClient", { enumerable: true, get: function() {
-    return GA.UserRefreshClient;
+    return HA.UserRefreshClient;
   } });
-  var WA = Mc();
+  var GA = qc();
   Object.defineProperty(ee, "AwsClient", { enumerable: true, get: function() {
-    return WA.AwsClient;
+    return GA.AwsClient;
   } });
-  var JA = Lc();
+  var WA = jc();
   Object.defineProperty(ee, "AwsRequestSigner", { enumerable: true, get: function() {
-    return JA.AwsRequestSigner;
+    return WA.AwsRequestSigner;
   } });
   var zA = Ic();
   Object.defineProperty(ee, "IdentityPoolClient", { enumerable: true, get: function() {
     return zA.IdentityPoolClient;
   } });
-  var VA = Zc();
+  var JA = Qc();
   Object.defineProperty(ee, "ExternalAccountClient", { enumerable: true, get: function() {
-    return VA.ExternalAccountClient;
+    return JA.ExternalAccountClient;
   } });
-  var KA = Ir();
+  var VA = Nr();
   Object.defineProperty(ee, "BaseExternalAccountClient", { enumerable: true, get: function() {
-    return KA.BaseExternalAccountClient;
+    return VA.BaseExternalAccountClient;
   } });
-  var YA = Km();
+  var KA = Vm();
   Object.defineProperty(ee, "DownscopedClient", { enumerable: true, get: function() {
-    return YA.DownscopedClient;
+    return KA.DownscopedClient;
   } });
-  var Zm = Xc();
+  var Qm = Yc();
   Object.defineProperty(ee, "PluggableAuthClient", { enumerable: true, get: function() {
-    return Zm.PluggableAuthClient;
+    return Qm.PluggableAuthClient;
   } });
   Object.defineProperty(ee, "ExecutableError", { enumerable: true, get: function() {
-    return Zm.ExecutableError;
+    return Qm.ExecutableError;
   } });
-  var XA = Ym();
+  var YA = Km();
   Object.defineProperty(ee, "PassThroughClient", { enumerable: true, get: function() {
-    return XA.PassThroughClient;
+    return YA.PassThroughClient;
   } });
-  var QA = new Xm.GoogleAuth();
-  ee.auth = QA;
+  var XA = new Ym.GoogleAuth();
+  ee.auth = XA;
 });
-var qf = zr(Ha(), 1);
-var gs = class {
+var Uf = Jr($a(), 1);
+var ms = class {
   config = {};
   options;
   constructor(e = { jsonPath: "./config.json" }) {
@@ -75710,7 +75710,7 @@ var gs = class {
     if (!this.options.jsonPath) return;
     let e = this.isAbsolutePath(this.options.jsonPath) ? this.options.jsonPath : (0, import_path.join)(process.cwd(), this.options.jsonPath);
     if ((0, import_fs.existsSync)(e)) try {
-      let t = (0, import_fs.readFileSync)(e, "utf-8"), n = qf.default.parse(t);
+      let t = (0, import_fs.readFileSync)(e, "utf-8"), n = Uf.default.parse(t);
       this.config = { ...this.config, ...n }, console.log(`Loaded JSON config from: ${e}`);
     } catch (t) {
       console.warn(`Failed to load JSON config from ${e}:`, t);
@@ -75765,12 +75765,12 @@ function nt(r, e = 500, t = "internal_error", n = "api_error") {
   let s = new Error(r);
   return s.statusCode = e, s.code = t, s.type = n, s;
 }
-async function Mf(r, e, t) {
+async function qf(r, e, t) {
   e.log.error(r);
   let n = r.statusCode || 500, s = { error: { message: r.message + r.stack || "Internal Server Error", type: r.type || "api_error", code: r.code || "internal_error" } };
   return t.code(n).send(s);
 }
-function $f(r, e, t, n) {
+function Mf(r, e, t, n) {
   let s = new Headers({ "Content-Type": "application/json" });
   t.headers && Object.entries(t.headers).forEach(([h, d]) => {
     d && s.set(h, d);
@@ -75785,16 +75785,16 @@ function $f(r, e, t, n) {
   let f = JSON.stringify(e);
   return console.log("[HTTP EGRESS DEBUG] ACTUAL REQUEST BODY BEING SENT:", f), console.log("[HTTP EGRESS DEBUG] REQUEST OBJECT KEYS:", Object.keys(e)), console.log("[HTTP EGRESS DEBUG] HAS REASONING PARAM:", "reasoning" in e), console.log("[HTTP EGRESS DEBUG] HAS REASONING_EFFORT PARAM:", "reasoning_effort" in e), "reasoning" in e && e.model && !/^(o3|o4|gpt-5)/.test(e.model) && (console.error("[REASONING ASSERTION FAILED] Reasoning parameter found on non-reasoning model!"), console.error("[REASONING ASSERTION] Model:", e.model), console.error("[REASONING ASSERTION] Reasoning param:", e.reasoning), console.trace("[REASONING ASSERTION] Stack trace:")), fetch(typeof r == "string" ? r : r.toString(), l);
 }
-var Hf = "1.0.26";
-async function f0(r, e, t, n) {
+var $f = "1.0.26";
+async function l0(r, e, t, n) {
   let s = r.body, a = r.provider, u = t._server.providerService.getProvider(a);
   if (!u) throw nt(`Provider '${a}' not found`, 404, "provider_not_found");
-  let { requestBody: l, config: f, bypass: h } = await d0(s, u, n, r.headers), d = await p0(l, f, u, t, h, n), _ = await m0(l, d, u, n, h);
-  return g0(_, e, s);
+  let { requestBody: l, config: f, bypass: h } = await f0(s, u, n, r.headers), d = await h0(l, f, u, t, h, n), _ = await p0(l, d, u, n, h);
+  return m0(_, e, s);
 }
-async function d0(r, e, t, n) {
+async function f0(r, e, t, n) {
   let s = r, a = {}, u = false;
-  if (u = h0(e, t, r), u && (n instanceof Headers ? n.delete("content-length") : delete n["content-length"], a.headers = n), !u && typeof t.transformRequestOut == "function") {
+  if (u = d0(e, t, r), u && (n instanceof Headers ? n.delete("content-length") : delete n["content-length"], a.headers = n), !u && typeof t.transformRequestOut == "function") {
     let l = await t.transformRequestOut(s);
     l.body ? (s = l.body, a = l.config || {}) : s = l;
   }
@@ -75806,10 +75806,10 @@ async function d0(r, e, t, n) {
   if (!u && e.transformer?.[r.model]?.use?.length) for (let l of e.transformer[r.model].use) !l || typeof l.transformRequestIn != "function" || (s = await l.transformRequestIn(s, e));
   return { requestBody: s, config: a, bypass: u };
 }
-function h0(r, e, t) {
+function d0(r, e, t) {
   return r.transformer?.use?.length === 1 && r.transformer.use[0].name === e.name && (!r.transformer?.[t.model]?.use.length || r.transformer?.[t.model]?.use.length === 1 && r.transformer?.[t.model]?.use[0].name === e.name);
 }
-async function p0(r, e, t, n, s, a) {
+async function h0(r, e, t, n, s, a) {
   let u = e.url || new URL(t.baseUrl);
   if (s && typeof a.auth == "function") {
     let f = await a.auth(r, t);
@@ -75819,30 +75819,30 @@ async function p0(r, e, t, n, s, a) {
       f.config?.headers && (h = { ...h, ...f.config.headers }, delete h.host, delete f.config.headers), e = { ...e, ...f.config, headers: h };
     } else r = f;
   }
-  let l = await $f(u, r, { httpsProxy: n._server.configService.getHttpsProxy(), ...e, headers: { Authorization: `Bearer ${t.apiKey}`, ...e?.headers || {} } }, n.log);
+  let l = await Mf(u, r, { httpsProxy: n._server.configService.getHttpsProxy(), ...e, headers: { Authorization: `Bearer ${t.apiKey}`, ...e?.headers || {} } }, n.log);
   if (!l.ok) {
     let f = await l.text();
     throw nt(`Error from provider(${t.name},${r.model}: ${l.status}): ${f}`, l.status, "provider_response_error");
   }
   return l;
 }
-async function m0(r, e, t, n, s) {
+async function p0(r, e, t, n, s) {
   let a = e;
   if (!s && t.transformer?.use?.length) for (let u of Array.from(t.transformer.use).reverse()) !u || typeof u.transformResponseOut != "function" || (a = await u.transformResponseOut(a));
   if (!s && t.transformer?.[r.model]?.use?.length) for (let u of Array.from(t.transformer[r.model].use).reverse()) !u || typeof u.transformResponseOut != "function" || (a = await u.transformResponseOut(a));
   return !s && n.transformResponseIn && (a = await n.transformResponseIn(a)), a;
 }
-function g0(r, e, t) {
+function m0(r, e, t) {
   return r.ok || e.code(r.status), t.stream === true ? (e.header("Content-Type", "text/event-stream"), e.header("Cache-Control", "no-cache"), e.header("Connection", "keep-alive"), e.send(r.body)) : r.json();
 }
-var Gf = async (r) => {
-  r.get("/", async () => ({ message: "LLMs API", version: Hf })), r.get("/health", async () => ({ status: "ok", timestamp: (/* @__PURE__ */ new Date()).toISOString() }));
+var Hf = async (r) => {
+  r.get("/", async () => ({ message: "LLMs API", version: $f })), r.get("/health", async () => ({ status: "ok", timestamp: (/* @__PURE__ */ new Date()).toISOString() }));
   let e = r._server.transformerService.getTransformersWithEndpoint();
-  for (let { transformer: t } of e) t.endPoint && r.post(t.endPoint, async (n, s) => f0(n, s, r, t));
+  for (let { transformer: t } of e) t.endPoint && r.post(t.endPoint, async (n, s) => l0(n, s, r, t));
   r.post("/providers", { schema: { body: { type: "object", properties: { id: { type: "string" }, name: { type: "string" }, type: { type: "string", enum: ["openai", "anthropic"] }, baseUrl: { type: "string" }, apiKey: { type: "string" }, models: { type: "array", items: { type: "string" } } }, required: ["id", "name", "type", "baseUrl", "apiKey", "models"] } } }, async (t, n) => {
     let { name: s, baseUrl: a, apiKey: u, models: l } = t.body;
     if (!s?.trim()) throw nt("Provider name is required", 400, "invalid_request");
-    if (!a || !y0(a)) throw nt("Valid base URL is required", 400, "invalid_request");
+    if (!a || !g0(a)) throw nt("Valid base URL is required", 400, "invalid_request");
     if (!u?.trim()) throw nt("API key is required", 400, "invalid_request");
     if (!l || !Array.isArray(l) || l.length === 0) throw nt("At least one model is required", 400, "invalid_request");
     if (r._server.providerService.getProvider(t.body.name)) throw nt(`Provider with name '${t.body.name}' already exists`, 400, "provider_exists");
@@ -75863,14 +75863,14 @@ var Gf = async (r) => {
     return { message: `Provider ${t.body.enabled ? "enabled" : "disabled"} successfully` };
   });
 };
-function y0(r) {
+function g0(r) {
   try {
     return new URL(r), true;
   } catch {
     return false;
   }
 }
-var ys = class {
+var gs = class {
   constructor(e) {
     this.providerService = e;
   }
@@ -75907,7 +75907,7 @@ var ys = class {
     return this.providerService.getModelRoutes();
   }
 };
-function Wf(r, e = {}) {
+function Gf(r, e = {}) {
   let { resolveEnvVariables: t = true, throwOnMissing: n = true } = e;
   if (!t) return r;
   let s = /^\$\{?([A-Z0-9_]+)\}?$/, a = r.match(s);
@@ -75919,12 +75919,12 @@ function Wf(r, e = {}) {
   }
   return l;
 }
-function Jf(r) {
+function Wf(r) {
   if (!r || r.length <= 8) return "***";
   let e = r.slice(0, 4), t = r.slice(-4), n = "*".repeat(Math.max(0, r.length - 8));
   return `${e}${n}${t}`;
 }
-var _s = class {
+var ys = class {
   constructor(e, t, n) {
     this.configService = e;
     this.transformerService = t;
@@ -75966,8 +75966,8 @@ var _s = class {
             }
           }).filter((u) => typeof u < "u") });
         });
-        let s = Wf(t.api_key, { resolveEnvVariables: true, throwOnMissing: true });
-        this.registerProvider({ name: t.name, baseUrl: t.api_base_url, apiKey: s, models: t.models || [], transformer: t.transformer ? n : void 0 }), this.logger.info(`${t.name} provider registered with API key: ${Jf(s)}`);
+        let s = Gf(t.api_key, { resolveEnvVariables: true, throwOnMissing: true });
+        this.registerProvider({ name: t.name, baseUrl: t.api_base_url, apiKey: s, models: t.models || [], transformer: t.transformer ? n : void 0 }), this.logger.info(`${t.name} provider registered with API key: ${Wf(s)}`);
       } catch (n) {
         this.logger.error(`${t.name} provider registered error: ${n}`);
       }
@@ -76043,21 +76043,21 @@ var _s = class {
     }), { object: "list", data: e };
   }
 };
-var ze = [];
-for (let r = 0; r < 256; ++r) ze.push((r + 256).toString(16).slice(1));
+var Je = [];
+for (let r = 0; r < 256; ++r) Je.push((r + 256).toString(16).slice(1));
 function zf(r, e = 0) {
-  return (ze[r[e + 0]] + ze[r[e + 1]] + ze[r[e + 2]] + ze[r[e + 3]] + "-" + ze[r[e + 4]] + ze[r[e + 5]] + "-" + ze[r[e + 6]] + ze[r[e + 7]] + "-" + ze[r[e + 8]] + ze[r[e + 9]] + "-" + ze[r[e + 10]] + ze[r[e + 11]] + ze[r[e + 12]] + ze[r[e + 13]] + ze[r[e + 14]] + ze[r[e + 15]]).toLowerCase();
+  return (Je[r[e + 0]] + Je[r[e + 1]] + Je[r[e + 2]] + Je[r[e + 3]] + "-" + Je[r[e + 4]] + Je[r[e + 5]] + "-" + Je[r[e + 6]] + Je[r[e + 7]] + "-" + Je[r[e + 8]] + Je[r[e + 9]] + "-" + Je[r[e + 10]] + Je[r[e + 11]] + Je[r[e + 12]] + Je[r[e + 13]] + Je[r[e + 14]] + Je[r[e + 15]]).toLowerCase();
 }
-var Cs = new Uint8Array(256);
-var bs = Cs.length;
-function Ga() {
-  return bs > Cs.length - 16 && ((0, import_crypto.randomFillSync)(Cs), bs = 0), Cs.slice(bs, bs += 16);
+var bs = new Uint8Array(256);
+var _s = bs.length;
+function Ha() {
+  return _s > bs.length - 16 && ((0, import_crypto.randomFillSync)(bs), _s = 0), bs.slice(_s, _s += 16);
 }
-var Wa = { randomUUID: import_crypto2.randomUUID };
-function C0(r, e, t) {
-  if (Wa.randomUUID && !e && !r) return Wa.randomUUID();
+var Ga = { randomUUID: import_crypto2.randomUUID };
+function b0(r, e, t) {
+  if (Ga.randomUUID && !e && !r) return Ga.randomUUID();
   r = r || {};
-  let n = r.random ?? r.rng?.() ?? Ga();
+  let n = r.random ?? r.rng?.() ?? Ha();
   if (n.length < 16) throw new Error("Random bytes length must be >= 16");
   if (n[6] = n[6] & 15 | 64, n[8] = n[8] & 63 | 128, e) {
     if (t = t || 0, t < 0 || t + 16 > e.length) throw new RangeError(`UUID byte range ${t}:${t + 15} is out of buffer bounds`);
@@ -76066,9 +76066,9 @@ function C0(r, e, t) {
   }
   return zf(n);
 }
-var Tr = C0;
-var Vf = (r) => r <= 0 ? "none" : r <= 1024 ? "low" : r <= 8192 ? "medium" : "high";
-var Es = class {
+var Tr = b0;
+var Jf = (r) => r <= 0 ? "none" : r <= 1024 ? "low" : r <= 8192 ? "medium" : "high";
+var Cs = class {
   name = "Anthropic";
   endPoint = "/v1/messages";
   async auth(e, t) {
@@ -76110,7 +76110,7 @@ var Es = class {
       }
     });
     let s = { messages: t, model: e.model, max_tokens: e.max_tokens, temperature: e.temperature, stream: e.stream, tools: e.tools?.length ? this.convertAnthropicToolsToUnified(e.tools) : void 0, tool_choice: e.tool_choice };
-    return e.thinking && (s.reasoning = { effort: Vf(e.thinking.budget_tokens), enabled: e.thinking.type === "enabled" }), e.tool_choice && (e.tool_choice.type === "tool" ? s.tool_choice = { type: "function", function: { name: e.tool_choice.name } } : s.tool_choice = e.tool_choice.type), s;
+    return e.thinking && (s.reasoning = { effort: Jf(e.thinking.budget_tokens), enabled: e.thinking.type === "enabled" }), e.tool_choice && (e.tool_choice.type === "tool" ? s.tool_choice = { type: "function", function: { name: e.tool_choice.name } } : s.tool_choice = e.tool_choice.type), s;
   }
   async transformResponseIn(e, t) {
     if (e.headers.get("Content-Type")?.includes("text/event-stream")) {
@@ -76127,7 +76127,7 @@ var Es = class {
   }
   async convertOpenAIStreamToAnthropic(e) {
     return new ReadableStream({ start: async (n) => {
-      let s = new TextEncoder(), a = `msg_${Date.now()}`, u = null, l = "unknown", f = false, h = false, d = false, _ = /* @__PURE__ */ new Map(), E = /* @__PURE__ */ new Map(), P = 0, v = 0, A = 0, g = false, b = false, R = 0, S = -1, I = (H) => {
+      let s = new TextEncoder(), a = `msg_${Date.now()}`, u = null, l = "unknown", f = false, h = false, d = false, _ = /* @__PURE__ */ new Map(), E = /* @__PURE__ */ new Map(), P = 0, v = 0, A = 0, g = false, b = false, R = 0, S = -1, N = (H) => {
         if (!g) try {
           n.enqueue(H);
           let K = new TextDecoder().decode(H);
@@ -76140,20 +76140,20 @@ var Es = class {
         if (!g) try {
           if (S >= 0) {
             let K = { type: "content_block_stop", index: S };
-            I(s.encode(`event: content_block_stop
+            N(s.encode(`event: content_block_stop
 data: ${JSON.stringify(K)}
 
 `)), S = -1;
           }
-          u ? (I(s.encode(`event: message_delta
+          u ? (N(s.encode(`event: message_delta
 data: ${JSON.stringify(u)}
 
-`)), u = null) : I(s.encode(`event: message_delta
+`)), u = null) : N(s.encode(`event: message_delta
 data: ${JSON.stringify({ type: "message_delta", delta: { stop_reason: "end_turn", stop_sequence: null }, usage: { input_tokens: 0, output_tokens: 0, cache_read_input_tokens: 0 } })}
 
 `));
           let H = { type: "message_stop" };
-          I(s.encode(`event: message_stop
+          N(s.encode(`event: message_stop
 data: ${JSON.stringify(H)}
 
 `)), n.close(), g = true;
@@ -76180,7 +76180,7 @@ data: ${JSON.stringify(H)}
               let re = JSON.parse(ye);
               if (P++, this.logger.debug({ response: re }, "Original Response"), re.error) {
                 let Z = { type: "error", message: { type: "api_error", message: JSON.stringify(re.error) } };
-                I(s.encode(`event: error
+                N(s.encode(`event: error
 data: ${JSON.stringify(Z)}
 
 `));
@@ -76189,7 +76189,7 @@ data: ${JSON.stringify(Z)}
               if (l = re.model || l, !f && !g && !d) {
                 f = true;
                 let Z = { type: "message_start", message: { id: a, type: "message", role: "assistant", content: [], model: l, stop_reason: null, stop_sequence: null, usage: { input_tokens: 0, output_tokens: 0 } } };
-                I(s.encode(`event: message_start
+                N(s.encode(`event: message_start
 data: ${JSON.stringify(Z)}
 
 `));
@@ -76199,32 +76199,32 @@ data: ${JSON.stringify(Z)}
               if (de?.delta?.thinking && !g && !d) {
                 if (S >= 0) {
                   let Z = { type: "content_block_stop", index: S };
-                  I(s.encode(`event: content_block_stop
+                  N(s.encode(`event: content_block_stop
 data: ${JSON.stringify(Z)}
 
 `)), S = -1;
                 }
                 if (!b) {
                   let Z = { type: "content_block_start", index: R, content_block: { type: "thinking", thinking: "" } };
-                  I(s.encode(`event: content_block_start
+                  N(s.encode(`event: content_block_start
 data: ${JSON.stringify(Z)}
 
 `)), S = R, b = true;
                 }
                 if (de.delta.thinking.signature) {
                   let Z = { type: "content_block_delta", index: R, delta: { type: "signature_delta", signature: de.delta.thinking.signature } };
-                  I(s.encode(`event: content_block_delta
+                  N(s.encode(`event: content_block_delta
 data: ${JSON.stringify(Z)}
 
 `));
                   let ue = { type: "content_block_stop", index: R };
-                  I(s.encode(`event: content_block_stop
+                  N(s.encode(`event: content_block_stop
 data: ${JSON.stringify(ue)}
 
 `)), S = -1, R++;
                 } else if (de.delta.thinking.content) {
                   let Z = { type: "content_block_delta", index: R, delta: { type: "thinking_delta", thinking: de.delta.thinking.content || "" } };
-                  I(s.encode(`event: content_block_delta
+                  N(s.encode(`event: content_block_delta
 data: ${JSON.stringify(Z)}
 
 `));
@@ -76233,7 +76233,7 @@ data: ${JSON.stringify(Z)}
               if (de?.delta?.content && !g && !d) {
                 if (v++, S >= 0 && !h) {
                   let ue = { type: "content_block_stop", index: S };
-                  I(s.encode(`event: content_block_stop
+                  N(s.encode(`event: content_block_stop
 data: ${JSON.stringify(ue)}
 
 `)), S = -1;
@@ -76241,14 +76241,14 @@ data: ${JSON.stringify(ue)}
                 if (!h && !d) {
                   h = true;
                   let Z = { type: "content_block_start", index: R, content_block: { type: "text", text: "" } };
-                  I(s.encode(`event: content_block_start
+                  N(s.encode(`event: content_block_start
 data: ${JSON.stringify(Z)}
 
 `)), S = R;
                 }
                 if (!g && !d) {
                   let Z = { type: "content_block_delta", index: S, delta: { type: "text_delta", text: de.delta.content } };
-                  I(s.encode(`event: content_block_delta
+                  N(s.encode(`event: content_block_delta
 data: ${JSON.stringify(Z)}
 
 `));
@@ -76257,7 +76257,7 @@ data: ${JSON.stringify(Z)}
               if (de?.delta?.annotations?.length && !g && !d) {
                 if (S >= 0 && h) {
                   let Z = { type: "content_block_stop", index: S };
-                  I(s.encode(`event: content_block_stop
+                  N(s.encode(`event: content_block_stop
 data: ${JSON.stringify(Z)}
 
 `)), S = -1, h = false;
@@ -76265,13 +76265,13 @@ data: ${JSON.stringify(Z)}
                 de?.delta?.annotations.forEach((Z) => {
                   R++;
                   let ue = { type: "content_block_start", index: R, content_block: { type: "web_search_tool_result", tool_use_id: `srvtoolu_${Tr()}`, content: [{ type: "web_search_result", title: Z.url_citation.title, url: Z.url_citation.url }] } };
-                  I(s.encode(`event: content_block_start
+                  N(s.encode(`event: content_block_start
 data: ${JSON.stringify(ue)}
 
 `));
-                  let z = { type: "content_block_stop", index: R };
-                  I(s.encode(`event: content_block_stop
-data: ${JSON.stringify(z)}
+                  let J = { type: "content_block_stop", index: R };
+                  N(s.encode(`event: content_block_stop
+data: ${JSON.stringify(J)}
 
 `)), S = -1;
                 });
@@ -76281,44 +76281,44 @@ data: ${JSON.stringify(z)}
                 let Z = /* @__PURE__ */ new Set();
                 for (let ue of de.delta.tool_calls) {
                   if (g) break;
-                  let z = ue.index ?? 0;
-                  if (Z.has(z)) continue;
-                  if (Z.add(z), !E.has(z)) {
+                  let J = ue.index ?? 0;
+                  if (Z.has(J)) continue;
+                  if (Z.add(J), !E.has(J)) {
                     if (S >= 0) {
                       let Ee = { type: "content_block_stop", index: S };
-                      I(s.encode(`event: content_block_stop
+                      N(s.encode(`event: content_block_stop
 data: ${JSON.stringify(Ee)}
 
 `)), S = -1;
                     }
                     let se = R;
-                    E.set(z, se), R++;
-                    let Ne = ue.id || `call_${Date.now()}_${z}`, Le = ue.function?.name || `tool_${z}`, G = { type: "content_block_start", index: se, content_block: { type: "tool_use", id: Ne, name: Le, input: {} } };
-                    I(s.encode(`event: content_block_start
+                    E.set(J, se), R++;
+                    let Ie = ue.id || `call_${Date.now()}_${J}`, Le = ue.function?.name || `tool_${J}`, G = { type: "content_block_start", index: se, content_block: { type: "tool_use", id: Ie, name: Le, input: {} } };
+                    N(s.encode(`event: content_block_start
 data: ${JSON.stringify(G)}
 
 `)), S = se;
-                    let pe = { id: Ne, name: Le, arguments: "", contentBlockIndex: se };
-                    _.set(z, pe);
+                    let pe = { id: Ie, name: Le, arguments: "", contentBlockIndex: se };
+                    _.set(J, pe);
                   } else if (ue.id && ue.function?.name) {
-                    let se = _.get(z);
+                    let se = _.get(J);
                     se.id.startsWith("call_") && se.name.startsWith("tool_") && (se.id = ue.id, se.name = ue.function.name);
                   }
                   if (ue.function?.arguments && !g && !d) {
-                    let se = E.get(z);
+                    let se = E.get(J);
                     if (se === void 0) continue;
-                    let Ne = _.get(z);
-                    Ne && (Ne.arguments += ue.function.arguments);
+                    let Ie = _.get(J);
+                    Ie && (Ie.arguments += ue.function.arguments);
                     try {
                       let Le = { type: "content_block_delta", index: se, delta: { type: "input_json_delta", partial_json: ue.function.arguments } };
-                      I(s.encode(`event: content_block_delta
+                      N(s.encode(`event: content_block_delta
 data: ${JSON.stringify(Le)}
 
 `));
                     } catch {
                       try {
                         let G = ue.function.arguments.replace(/[\x00-\x1F\x7F-\x9F]/g, "").replace(/\\/g, "\\\\").replace(/"/g, '\\"'), pe = { type: "content_block_delta", index: se, delta: { type: "input_json_delta", partial_json: G } };
-                        I(s.encode(`event: content_block_delta
+                        N(s.encode(`event: content_block_delta
 data: ${JSON.stringify(pe)}
 
 `));
@@ -76332,7 +76332,7 @@ data: ${JSON.stringify(pe)}
               if (de?.finish_reason && !g && !d) {
                 if (v === 0 && A === 0 && console.error("Warning: No content in the stream response!"), S >= 0) {
                   let Z = { type: "content_block_stop", index: S };
-                  I(s.encode(`event: content_block_stop
+                  N(s.encode(`event: content_block_stop
 data: ${JSON.stringify(Z)}
 
 `)), S = -1;
@@ -76391,7 +76391,7 @@ data: ${JSON.stringify(Z)}
   }
 };
 var Cn = { TYPE_UNSPECIFIED: "TYPE_UNSPECIFIED", STRING: "STRING", NUMBER: "NUMBER", INTEGER: "INTEGER", BOOLEAN: "BOOLEAN", ARRAY: "ARRAY", OBJECT: "OBJECT", NULL: "NULL" };
-function E0(r, e) {
+function C0(r, e) {
   r.includes("null") && (e.nullable = true);
   let t = r.filter((n) => n !== "null");
   if (t.length === 1) {
@@ -76409,7 +76409,7 @@ function io(r) {
   let e = {}, t = ["items"], n = ["anyOf"], s = ["properties"];
   if (r.type && r.anyOf) throw new Error("type and anyOf cannot be both populated.");
   let a = r.anyOf;
-  a != null && Array.isArray(a) && a.length == 2 && (a[0] && a[0].type === "null" ? (e.nullable = true, r = a[1]) : a[1] && a[1].type === "null" && (e.nullable = true, r = a[0])), r.type && Array.isArray(r.type) && E0(r.type, e);
+  a != null && Array.isArray(a) && a.length == 2 && (a[0] && a[0].type === "null" ? (e.nullable = true, r = a[1]) : a[1] && a[1].type === "null" && (e.nullable = true, r = a[0])), r.type && Array.isArray(r.type) && C0(r.type, e);
   for (let [u, l] of Object.entries(r)) if (l != null) if (u == "type") {
     if (l === "null") throw new Error("type: null can not be the only possible type for the field.");
     if (Array.isArray(l)) continue;
@@ -76436,13 +76436,13 @@ function io(r) {
   }
   return e;
 }
-function A0(r) {
+function E0(r) {
   if (r.functionDeclarations) for (let e of r.functionDeclarations) e.parameters && (Object.keys(e.parameters).includes("$schema") ? e.parametersJsonSchema || (e.parametersJsonSchema = e.parameters, delete e.parameters) : e.parameters = io(e.parameters)), e.response && (Object.keys(e.response).includes("$schema") ? e.responseJsonSchema || (e.responseJsonSchema = e.response, delete e.response) : e.response = io(e.response));
   return r;
 }
-function As(r) {
+function Es(r) {
   let e = [], t = r.tools?.filter((u) => u.function.name !== "web_search")?.map((u) => ({ name: u.function.name, description: u.function.description, parametersJsonSchema: u.function.parameters }));
-  t?.length && e.push(A0({ functionDeclarations: t })), r.tools?.find((u) => u.function.name === "web_search") && e.push({ googleSearch: {} });
+  t?.length && e.push(E0({ functionDeclarations: t })), r.tools?.find((u) => u.function.name === "web_search") && e.push({ googleSearch: {} });
   let a = { contents: r.messages.map((u) => {
     let l;
     u.role === "assistant" ? l = "model" : (["user", "system", "tool"].includes(u.role), l = "user");
@@ -76458,7 +76458,7 @@ function As(r) {
   }
   return a;
 }
-function ws(r) {
+function As(r) {
   let e = r.contents, t = r.tools, n = r.model, s = r.max_tokens, a = r.temperature, u = r.stream, l = r.tool_choice, f = { messages: [], model: n, max_tokens: s, temperature: a, stream: u, tool_choice: l };
   return Array.isArray(e) && e.forEach((h) => {
     typeof h == "string" ? f.messages.push({ role: "user", content: h }) : typeof h.text == "string" ? f.messages.push({ role: "user", content: h.text || null }) : h.role === "user" ? f.messages.push({ role: "user", content: h?.parts?.map((d) => ({ type: "text", text: d.text || "" })) || [] }) : h.role === "model" && f.messages.push({ role: "assistant", content: h?.parts?.map((d) => ({ type: "text", text: d.text || "" })) || [] });
@@ -76468,7 +76468,7 @@ function ws(r) {
     });
   })), f;
 }
-async function Ds(r, e, t) {
+async function ws(r, e, t) {
   if (r.headers.get("Content-Type")?.includes("application/json")) {
     let n = await r.json(), s = n.candidates[0].content?.parts?.filter((u) => u.functionCall)?.map((u) => ({ id: u.functionCall?.id || `tool_${Math.random().toString(36).substring(2, 15)}`, type: "function", function: { name: u.functionCall?.name, arguments: JSON.stringify(u.functionCall?.args || {}) } })) || [], a = { id: n.responseId, choices: [{ finish_reason: n.candidates[0].finishReason?.toLowerCase() || null, index: 0, message: { content: n.candidates[0].content?.parts?.filter((u) => u.text)?.map((u) => u.text)?.join(`
 `) || "", role: "assistant", tool_calls: s.length > 0 ? s : void 0 } }], created: parseInt((/* @__PURE__ */ new Date()).getTime() / 1e3 + "", 10), model: n.modelVersion, object: "chat.completion", usage: { completion_tokens: n.usageMetadata.candidatesTokenCount, prompt_tokens: n.usageMetadata.promptTokenCount, cached_content_token_count: n.usageMetadata.cachedContentTokenCount || null, total_tokens: n.usageMetadata.totalTokenCount } };
@@ -76524,20 +76524,20 @@ async function Ds(r, e, t) {
   }
   return r;
 }
-var Ss = class {
+var Ds = class {
   name = "gemini";
   endPoint = "/v1beta/models/:modelAndAction";
   async transformRequestIn(e, t) {
-    return { body: As(e), config: { url: new URL(`./${e.model}:${e.stream ? "streamGenerateContent?alt=sse" : "generateContent"}`, t.baseUrl), headers: { "x-goog-api-key": t.apiKey, Authorization: void 0 } } };
+    return { body: Es(e), config: { url: new URL(`./${e.model}:${e.stream ? "streamGenerateContent?alt=sse" : "generateContent"}`, t.baseUrl), headers: { "x-goog-api-key": t.apiKey, Authorization: void 0 } } };
   }
-  transformRequestOut = ws;
+  transformRequestOut = As;
   async transformResponseOut(e) {
-    return Ds(e, this.name, this.logger);
+    return ws(e, this.name, this.logger);
   }
 };
-async function ZA() {
+async function QA() {
   try {
-    let { GoogleAuth: r } = await Promise.resolve().then(() => zr(ll(), 1));
+    let { GoogleAuth: r } = await Promise.resolve().then(() => Jr(cl(), 1));
     return (await (await new r({ scopes: ["https://www.googleapis.com/auth/cloud-platform"] }).getClient()).getAccessToken()).token || "";
   } catch (r) {
     throw console.error("Error getting access token:", r), new Error(`Failed to get access token for Vertex AI. Please ensure you have set up authentication using one of these methods:
@@ -76546,7 +76546,7 @@ async function ZA() {
 3. Use Google Cloud environment with default service account`);
   }
 }
-var Gi = class {
+var Hi = class {
   name = "vertex-gemini";
   async transformRequestIn(e, t) {
     let n = process.env.GOOGLE_CLOUD_PROJECT, s = process.env.GOOGLE_CLOUD_LOCATION || "us-central1";
@@ -76557,15 +76557,15 @@ var Gi = class {
       console.error("Error extracting project_id from GOOGLE_APPLICATION_CREDENTIALS:", u);
     }
     if (!n) throw new Error("Project ID is required for Vertex AI. Set GOOGLE_CLOUD_PROJECT environment variable or ensure project_id is in GOOGLE_APPLICATION_CREDENTIALS file.");
-    let a = await ZA();
-    return { body: As(e), config: { url: new URL(`./v1beta1/projects/${n}/locations/${s}/publishers/google/models/${e.model}:${e.stream ? "streamGenerateContent" : "generateContent"}`, t.baseUrl.endsWith("/") ? t.baseUrl : t.baseUrl + "/" || `https://${s}-aiplatform.googleapis.com`), headers: { Authorization: `Bearer ${a}`, "x-goog-api-key": void 0 } } };
+    let a = await QA();
+    return { body: Es(e), config: { url: new URL(`./v1beta1/projects/${n}/locations/${s}/publishers/google/models/${e.model}:${e.stream ? "streamGenerateContent" : "generateContent"}`, t.baseUrl.endsWith("/") ? t.baseUrl : t.baseUrl + "/" || `https://${s}-aiplatform.googleapis.com`), headers: { Authorization: `Bearer ${a}`, "x-goog-api-key": void 0 } } };
   }
-  transformRequestOut = ws;
+  transformRequestOut = As;
   async transformResponseOut(e) {
-    return Ds(e, this.name);
+    return ws(e, this.name);
   }
 };
-var Wi = class {
+var Gi = class {
   name = "deepseek";
   async transformRequestIn(e) {
     return e.max_tokens && e.max_tokens > 8192 && (e.max_tokens = 8192), e;
@@ -76654,7 +76654,7 @@ var Wi = class {
     return e;
   }
 };
-var Ji = class {
+var Wi = class {
   name = "tooluse";
   transformRequestIn(e) {
     return e.messages.push({ role: "system", content: "<system-reminder>Tool mode is active. The user expects you to proactively execute the most suitable tool to help complete the task. \nBefore invoking a tool, you must carefully evaluate whether it matches the current task. If no available tool is appropriate for the task, you MUST call the `ExitTool` to exit tool mode \u2014 this is the only valid way to terminate tool mode.\nAlways prioritize completing the user's task effectively and efficiently by using tools whenever appropriate.</system-reminder>" }), e.tools?.length && (e.tool_choice = "required", e.tools.push({ type: "function", function: { name: "ExitTool", description: `Use this tool when you are in tool mode and have completed the task. This is the only valid way to exit tool mode.
@@ -76684,12 +76684,12 @@ Examples:
           if (E.startsWith("data: ") && E.trim() !== "data: [DONE]") try {
             let S = JSON.parse(E.slice(6));
             if (S.choices[0]?.delta?.tool_calls?.length) {
-              let I = S.choices[0].delta.tool_calls[0];
-              if (I.function?.name === "ExitTool") {
-                b(I.index);
+              let N = S.choices[0].delta.tool_calls[0];
+              if (N.function?.name === "ExitTool") {
+                b(N.index);
                 return;
-              } else if (g() > -1 && I.index === g() && I.function.arguments) {
-                R(I.function.arguments);
+              } else if (g() > -1 && N.index === g() && N.function.arguments) {
+                R(N.function.arguments);
                 try {
                   let L = JSON.parse(P.exitToolResponse());
                   S.choices = [{ delta: { role: "assistant", content: L.response || "" } }];
@@ -76703,10 +76703,10 @@ Examples:
               }
             }
             if (S.choices?.[0]?.delta && Object.keys(S.choices[0].delta).length > 0) {
-              let I = `data: ${JSON.stringify(S)}
+              let N = `data: ${JSON.stringify(S)}
 
 `;
-              v.enqueue(A.encode(I));
+              v.enqueue(A.encode(N));
             }
           } catch {
             v.enqueue(A.encode(E + `
@@ -76808,10 +76808,10 @@ var zi = class {
               S.choices?.[0]?.delta?.reasoning && delete S.choices[0].delta.reasoning, S.choices?.[0]?.delta?.tool_calls?.length && !Number.isNaN(parseInt(S.choices?.[0]?.delta?.tool_calls[0].id, 10)) && S.choices?.[0]?.delta?.tool_calls.forEach((L) => {
                 L.id = `call_${Tr()}`;
               }), S.choices?.[0]?.delta?.tool_calls?.length && !l && (l = true), S.choices?.[0]?.delta?.tool_calls?.length && A.hasTextContent() && (typeof S.choices[0].index == "number" ? S.choices[0].index += 1 : S.choices[0].index = 1);
-              let I = `data: ${JSON.stringify(S)}
+              let N = `data: ${JSON.stringify(S)}
 
 `;
-              g.enqueue(b.encode(I));
+              g.enqueue(b.encode(N));
             } catch {
               g.enqueue(b.encode(v + `
 `));
@@ -76841,9 +76841,9 @@ var zi = class {
 `);
               f = R.pop() || "";
               for (let S of R) if (S.trim()) try {
-                P(S, { controller: d, encoder: n, hasTextContent: () => s, setHasTextContent: (I) => s = I, reasoningContent: () => a, appendReasoningContent: (I) => a += I, isReasoningComplete: () => u, setReasoningComplete: (I) => u = I });
-              } catch (I) {
-                console.error("Error processing line:", S, I), d.enqueue(n.encode(S + `
+                P(S, { controller: d, encoder: n, hasTextContent: () => s, setHasTextContent: (N) => s = N, reasoningContent: () => a, appendReasoningContent: (N) => a += N, isReasoningComplete: () => u, setReasoningComplete: (N) => u = N });
+              } catch (N) {
+                console.error("Error processing line:", S, N), d.enqueue(n.encode(S + `
 `));
               }
               continue;
@@ -76874,12 +76874,32 @@ var zi = class {
     return e;
   }
 };
-var Vi = class {
+var Ji = class {
   name = "openai";
   constructor() {
   }
+  normalizeImageContent(e) {
+    return e.type === "image" && e.source ? { type: "image_url", image_url: { url: e.source.type === "base64" ? `data:${e.source.media_type};base64,${e.source.data}` : e.source.url, detail: "high" } } : e.type === "image_url" ? { type: "image_url", image_url: { url: e.image_url?.url || e.url, detail: e.image_url?.detail || "high" } } : e;
+  }
+  normalizeToolMessages(e) {
+    let t = [], n = null;
+    for (let s of e) {
+      if (s.role === "assistant" && s.content && Array.isArray(s.content)) {
+        for (let a of s.content) a.type === "tool_use" && a.id && (n = a.id);
+        t.push(s);
+        continue;
+      }
+      if (s.content && Array.isArray(s.content)) if (s.content.some((u) => u.type === "tool_result" || u.type === "server_tool_use")) {
+        for (let l of s.content) l.type === "tool_result" ? t.push({ role: "tool", tool_call_id: l.tool_use_id, content: typeof l.content == "string" ? l.content : JSON.stringify(l.content) }) : l.type === "server_tool_use" && t.push({ role: "tool", tool_call_id: n || l.id.replace("srvtoolu_", "call_"), content: JSON.stringify(l.result || {}) });
+        let u = s.content.filter((l) => l.type !== "tool_result" && l.type !== "server_tool_use");
+        u.length > 0 && t.push({ ...s, content: u });
+      } else t.push(s);
+      else t.push(s);
+    }
+    return t;
+  }
   async transformRequestOut(e) {
-    return e.max_tokens && (e.max_completion_tokens = e.max_tokens, delete e.max_tokens), e.temperature !== void 0 && e.temperature !== 1 && delete e.temperature, e.reasoning && (typeof e.reasoning == "object" ? (e.reasoning_effort = e.reasoning.effort ?? "medium", delete e.reasoning) : typeof e.reasoning == "string" && delete e.reasoning), e.tools && (e.tools.every((n) => n.function && typeof n.function == "object" && n.function.name && n.function.parameters) ? e.tools = e.tools.map((n) => {
+    return e.messages && (e.messages = e.messages.map((t) => (t.content && Array.isArray(t.content) && (t.content = t.content.map((n) => n.type === "image_url" || n.type === "image" ? this.normalizeImageContent(n) : n)), t))), e.messages && (e.messages = this.normalizeToolMessages(e.messages)), e.max_tokens && (e.max_completion_tokens = e.max_tokens, delete e.max_tokens), e.temperature !== void 0 && e.temperature !== 1 && delete e.temperature, e.reasoning && (typeof e.reasoning == "object" ? (e.reasoning_effort = e.reasoning.effort ?? "medium", delete e.reasoning) : typeof e.reasoning == "string" && delete e.reasoning), e.tools && (e.tools.every((n) => n.function && typeof n.function == "object" && n.function.name && n.function.parameters) ? e.tools = e.tools.map((n) => {
       if (n.function?.parameters) {
         let s = { ...n.function.parameters };
         return delete s.$schema, delete s.additionalProperties, { ...n, function: { ...n.function, parameters: s } };
@@ -76902,9 +76922,7 @@ ${n.message.reasoning_content}
           n.message.content = a + s, n.message._raw_reasoning_content = n.message.reasoning_content;
         } else this.logger?.debug({ messageKeys: Object.keys(n.message || {}), contentPreview: n.message?.content?.substring(0, 100) }, "No reasoning content found in GPT-5 response");
       }
-      return t.usage?.completion_tokens_details?.reasoning_tokens && (this.logger?.debug({ reasoningTokens: t.usage.completion_tokens_details.reasoning_tokens, totalTokens: t.usage.total_tokens }, "GPT-5 reasoning tokens detected in usage"), fs.appendFileSync("/tmp/gpt5-response-debug.log", `[${(/* @__PURE__ */ new Date()).toISOString()}] \u2705 REASONING TOKENS: ${t.usage.completion_tokens_details.reasoning_tokens}
-
-`)), new Response(JSON.stringify(t), { status: e.status, statusText: e.statusText, headers: e.headers });
+      return t.usage?.completion_tokens_details?.reasoning_tokens && this.logger?.debug({ reasoningTokens: t.usage.completion_tokens_details.reasoning_tokens, totalTokens: t.usage.total_tokens }, "GPT-5 reasoning tokens detected in usage"), new Response(JSON.stringify(t), { status: e.status, statusText: e.statusText, headers: e.headers });
     } catch (t) {
       return this.logger?.error({ error: t.message }, "Failed to process GPT-5 response"), e;
     }
@@ -76914,7 +76932,7 @@ ${n.message.reasoning_content}
     return "/chat/completions";
   }
 };
-var Ki = class {
+var Vi = class {
   constructor(e) {
     this.options = e;
     this.max_tokens = this.options?.max_tokens;
@@ -76925,7 +76943,7 @@ var Ki = class {
     return e.max_tokens && e.max_tokens > this.max_tokens && (e.max_tokens = this.max_tokens), e;
   }
 };
-var Yi = class {
+var Ki = class {
   name = "groq";
   async transformRequestIn(e) {
     return e.messages.forEach((t) => {
@@ -76955,8 +76973,8 @@ var Yi = class {
             try {
               let R = JSON.parse(b);
               if (R.error) throw new Error(JSON.stringify(R));
-              R.choices?.[0]?.delta?.content && !v.hasTextContent() && v.setHasTextContent(true), R.choices?.[0]?.delta?.tool_calls?.length && R.choices?.[0]?.delta?.tool_calls.forEach((I) => {
-                I.id = `call_${Tr()}`;
+              R.choices?.[0]?.delta?.content && !v.hasTextContent() && v.setHasTextContent(true), R.choices?.[0]?.delta?.tool_calls?.length && R.choices?.[0]?.delta?.tool_calls.forEach((N) => {
+                N.id = `call_${Tr()}`;
               }), R.choices?.[0]?.delta?.tool_calls?.length && v.hasTextContent() && (typeof R.choices[0].index == "number" ? R.choices[0].index += 1 : R.choices[0].index = 1);
               let S = `data: ${JSON.stringify(R)}
 
@@ -77024,7 +77042,7 @@ var Yi = class {
     return e;
   }
 };
-var Xi = class {
+var Yi = class {
   name = "cleancache";
   async transformRequestIn(e) {
     return Array.isArray(e.messages) && e.messages.forEach((t) => {
@@ -77034,42 +77052,42 @@ var Xi = class {
     }), e;
   }
 };
-var ag = zr(Ha(), 1);
+var ig = Jr($a(), 1);
 var yr = class extends Error {
   constructor(e, t) {
     super(`${e} at position ${t}`), this.position = t;
   }
 };
-function eg(r) {
+function Zm(r) {
   return /^[0-9A-Fa-f]$/.test(r);
 }
 function Lr(r) {
   return r >= "0" && r <= "9";
 }
-function tg(r) {
+function eg(r) {
   return r >= " ";
 }
-function Io(r) {
+function No(r) {
   return `,:[]/{}()
 +`.includes(r);
 }
-function fl(r) {
+function ll(r) {
   return r >= "a" && r <= "z" || r >= "A" && r <= "Z" || r === "_" || r === "$";
 }
-function dl(r) {
+function fl(r) {
   return r >= "a" && r <= "z" || r >= "A" && r <= "Z" || r === "_" || r === "$" || r >= "0" && r <= "9";
 }
-var hl = /^(http|https|ftp|mailto|file|data|irc):\/\/$/;
-var pl = /^[A-Za-z0-9-._~:/?#@!$&'()*+;=]$/;
-function ml(r) {
+var dl = /^(http|https|ftp|mailto|file|data|irc):\/\/$/;
+var hl = /^[A-Za-z0-9-._~:/?#@!$&'()*+;=]$/;
+function pl(r) {
   return `,[]/{}
 +`.includes(r);
 }
-function gl(r) {
-  return jo(r) || ew.test(r);
+function ml(r) {
+  return jo(r) || ZA.test(r);
 }
-var ew = /^[[{\w-]$/;
-function rg(r) {
+var ZA = /^[[{\w-]$/;
+function tg(r) {
   return r === `
 ` || r === "\r" || r === "	" || r === "\b" || r === "\f";
 }
@@ -77077,27 +77095,27 @@ function jr(r, e) {
   let t = r.charCodeAt(e);
   return t === 32 || t === 10 || t === 9 || t === 13;
 }
-function ng(r, e) {
+function rg(r, e) {
   let t = r.charCodeAt(e);
   return t === 32 || t === 9 || t === 13;
 }
-function og(r, e) {
+function ng(r, e) {
   let t = r.charCodeAt(e);
   return t === 160 || t >= 8192 && t <= 8202 || t === 8239 || t === 8287 || t === 12288;
 }
 function jo(r) {
-  return yl(r) || Qi(r);
+  return gl(r) || Xi(r);
 }
-function yl(r) {
+function gl(r) {
   return r === '"' || r === "\u201C" || r === "\u201D";
 }
-function _l(r) {
+function yl(r) {
   return r === '"';
 }
-function Qi(r) {
+function Xi(r) {
   return r === "'" || r === "\u2018" || r === "\u2019" || r === "`" || r === "\xB4";
 }
-function bl(r) {
+function _l(r) {
   return r === "'";
 }
 function Kn(r, e) {
@@ -77110,44 +77128,44 @@ function kt(r, e) {
   for (; jr(r, t - 1); ) t--;
   return r.substring(0, t) + e + r.substring(t);
 }
-function sg(r, e, t) {
+function og(r, e, t) {
   return r.substring(0, e) + r.substring(e + t);
 }
-function ig(r) {
+function sg(r) {
   return /[,\n][ \t\r]*$/.test(r);
 }
-var tw = { "\b": "\\b", "\f": "\\f", "\n": "\\n", "\r": "\\r", "	": "\\t" };
-var rw = { '"': '"', "\\": "\\", "/": "/", b: "\b", f: "\f", n: `
+var ew = { "\b": "\\b", "\f": "\\f", "\n": "\\n", "\r": "\\r", "	": "\\t" };
+var tw = { '"': '"', "\\": "\\", "/": "/", b: "\b", f: "\f", n: `
 `, r: "\r", t: "	" };
-function Cl(r) {
+function bl(r) {
   let e = 0, t = "";
   h(["```", "[```", "{```"]), a() || re(), h(["```", "```]", "```}"]);
   let s = _(",");
-  for (s && u(), gl(r[e]) && ig(t) ? (s || (t = kt(t, ",")), b()) : s && (t = Kn(t, ",")); r[e] === "}" || r[e] === "]"; ) e++, u();
+  for (s && u(), ml(r[e]) && sg(t) ? (s || (t = kt(t, ",")), b()) : s && (t = Kn(t, ",")); r[e] === "}" || r[e] === "]"; ) e++, u();
   if (e >= r.length) return t;
   ye();
   function a() {
     u();
-    let z = A() || g() || R() || I() || L() || H(false) || K();
-    return u(), z;
+    let J = A() || g() || R() || N() || L() || H(false) || K();
+    return u(), J;
   }
   function u() {
-    let z = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : true, oe = e, se = l(z);
+    let J = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : true, oe = e, se = l(J);
     do
-      se = f(), se && (se = l(z));
+      se = f(), se && (se = l(J));
     while (se);
     return e > oe;
   }
-  function l(z) {
-    let oe = z ? jr : ng, se = "";
+  function l(J) {
+    let oe = J ? jr : rg, se = "";
     for (; ; ) if (oe(r, e)) se += r[e], e++;
-    else if (og(r, e)) se += " ", e++;
+    else if (ng(r, e)) se += " ", e++;
     else break;
     return se.length > 0 ? (t += se, true) : false;
   }
   function f() {
     if (r[e] === "/" && r[e + 1] === "*") {
-      for (; e < r.length && !nw(r, e); ) e++;
+      for (; e < r.length && !rw(r, e); ) e++;
       return e += 2, true;
     }
     if (r[e] === "/" && r[e + 1] === "/") {
@@ -77157,25 +77175,25 @@ function Cl(r) {
     }
     return false;
   }
-  function h(z) {
-    if (d(z)) {
-      if (fl(r[e])) for (; e < r.length && dl(r[e]); ) e++;
+  function h(J) {
+    if (d(J)) {
+      if (ll(r[e])) for (; e < r.length && fl(r[e]); ) e++;
       return u(), true;
     }
     return false;
   }
-  function d(z) {
-    for (let oe of z) {
+  function d(J) {
+    for (let oe of J) {
       let se = e + oe.length;
       if (r.slice(e, se) === oe) return e = se, true;
     }
     return false;
   }
-  function _(z) {
-    return r[e] === z ? (t += r[e], e++, true) : false;
+  function _(J) {
+    return r[e] === J ? (t += r[e], e++, true) : false;
   }
-  function E(z) {
-    return r[e] === z ? (e++, true) : false;
+  function E(J) {
+    return r[e] === J ? (e++, true) : false;
   }
   function P() {
     return E("\\");
@@ -77186,16 +77204,16 @@ function Cl(r) {
   function A() {
     if (r[e] === "{") {
       t += "{", e++, u(), E(",") && u();
-      let z = true;
+      let J = true;
       for (; e < r.length && r[e] !== "}"; ) {
         let oe;
-        if (z ? (oe = true, z = false) : (oe = _(","), oe || (t = kt(t, ",")), u()), v(), !(R() || H(true))) {
+        if (J ? (oe = true, J = false) : (oe = _(","), oe || (t = kt(t, ",")), u()), v(), !(R() || H(true))) {
           r[e] === "}" || r[e] === "{" || r[e] === "]" || r[e] === "[" || r[e] === void 0 ? t = Kn(t, ",") : de();
           break;
         }
         u();
-        let Ne = _(":"), Le = e >= r.length;
-        Ne || (gl(r[e]) || Le ? t = kt(t, ":") : Z()), a() || (Ne || Le ? t += "null" : Z());
+        let Ie = _(":"), Le = e >= r.length;
+        Ie || (ml(r[e]) || Le ? t = kt(t, ":") : Z()), a() || (Ie || Le ? t += "null" : Z());
       }
       return r[e] === "}" ? (t += "}", e++) : t = kt(t, "}"), true;
     }
@@ -77204,8 +77222,8 @@ function Cl(r) {
   function g() {
     if (r[e] === "[") {
       t += "[", e++, u(), E(",") && u();
-      let z = true;
-      for (; e < r.length && r[e] !== "]"; ) if (z ? z = false : _(",") || (t = kt(t, ",")), v(), !a()) {
+      let J = true;
+      for (; e < r.length && r[e] !== "]"; ) if (J ? J = false : _(",") || (t = kt(t, ",")), v(), !a()) {
         t = Kn(t, ",");
         break;
       }
@@ -77214,43 +77232,43 @@ function Cl(r) {
     return false;
   }
   function b() {
-    let z = true, oe = true;
-    for (; oe; ) z ? z = false : _(",") || (t = kt(t, ",")), oe = a();
+    let J = true, oe = true;
+    for (; oe; ) J ? J = false : _(",") || (t = kt(t, ",")), oe = a();
     oe || (t = Kn(t, ",")), t = `[
 ${t}
 ]`;
   }
   function R() {
-    let z = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : false, oe = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : -1, se = r[e] === "\\";
+    let J = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : false, oe = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : -1, se = r[e] === "\\";
     if (se && (e++, se = true), jo(r[e])) {
-      let Ne = _l(r[e]) ? _l : bl(r[e]) ? bl : Qi(r[e]) ? Qi : yl, Le = e, G = t.length, pe = '"';
+      let Ie = yl(r[e]) ? yl : _l(r[e]) ? _l : Xi(r[e]) ? Xi : gl, Le = e, G = t.length, pe = '"';
       for (e++; ; ) {
         if (e >= r.length) {
           let Ee = W(e - 1);
-          return !z && Io(r.charAt(Ee)) ? (e = Le, t = t.substring(0, G), R(true)) : (pe = kt(pe, '"'), t += pe, true);
+          return !J && No(r.charAt(Ee)) ? (e = Le, t = t.substring(0, G), R(true)) : (pe = kt(pe, '"'), t += pe, true);
         }
         if (e === oe) return pe = kt(pe, '"'), t += pe, true;
-        if (Ne(r[e])) {
+        if (Ie(r[e])) {
           let Ee = e, er = pe.length;
-          if (pe += '"', e++, t += pe, u(false), z || e >= r.length || Io(r[e]) || jo(r[e]) || Lr(r[e])) return S(), true;
-          let xe = W(Ee - 1), Ie = r.charAt(xe);
-          if (Ie === ",") return e = Le, t = t.substring(0, G), R(false, xe);
-          if (Io(Ie)) return e = Le, t = t.substring(0, G), R(true);
+          if (pe += '"', e++, t += pe, u(false), J || e >= r.length || No(r[e]) || jo(r[e]) || Lr(r[e])) return S(), true;
+          let xe = W(Ee - 1), Ne = r.charAt(xe);
+          if (Ne === ",") return e = Le, t = t.substring(0, G), R(false, xe);
+          if (No(Ne)) return e = Le, t = t.substring(0, G), R(true);
           t = t.substring(0, G), e = Ee + 1, pe = `${pe.substring(0, er)}\\${pe.substring(er)}`;
-        } else if (z && ml(r[e])) {
-          if (r[e - 1] === ":" && hl.test(r.substring(Le + 1, e + 2))) for (; e < r.length && pl.test(r[e]); ) pe += r[e], e++;
+        } else if (J && pl(r[e])) {
+          if (r[e - 1] === ":" && dl.test(r.substring(Le + 1, e + 2))) for (; e < r.length && hl.test(r[e]); ) pe += r[e], e++;
           return pe = kt(pe, '"'), t += pe, S(), true;
         } else if (r[e] === "\\") {
           let Ee = r.charAt(e + 1);
-          if (rw[Ee] !== void 0) pe += r.slice(e, e + 2), e += 2;
+          if (tw[Ee] !== void 0) pe += r.slice(e, e + 2), e += 2;
           else if (Ee === "u") {
             let xe = 2;
-            for (; xe < 6 && eg(r[e + xe]); ) xe++;
+            for (; xe < 6 && Zm(r[e + xe]); ) xe++;
             xe === 6 ? (pe += r.slice(e, e + 6), e += 6) : e + xe >= r.length ? e = r.length : ue();
           } else pe += Ee, e += 2;
         } else {
           let Ee = r.charAt(e);
-          Ee === '"' && r[e - 1] !== "\\" ? (pe += `\\${Ee}`, e++) : rg(Ee) ? (pe += tw[Ee], e++) : (tg(Ee) || fe(Ee), pe += Ee, e++);
+          Ee === '"' && r[e - 1] !== "\\" ? (pe += `\\${Ee}`, e++) : tg(Ee) ? (pe += ew[Ee], e++) : (eg(Ee) || fe(Ee), pe += Ee, e++);
         }
         se && P();
       }
@@ -77258,34 +77276,34 @@ ${t}
     return false;
   }
   function S() {
-    let z = false;
+    let J = false;
     for (u(); r[e] === "+"; ) {
-      z = true, e++, u(), t = Kn(t, '"', true);
+      J = true, e++, u(), t = Kn(t, '"', true);
       let oe = t.length;
-      R() ? t = sg(t, oe, 1) : t = kt(t, '"');
+      R() ? t = og(t, oe, 1) : t = kt(t, '"');
     }
-    return z;
+    return J;
   }
-  function I() {
-    let z = e;
+  function N() {
+    let J = e;
     if (r[e] === "-") {
-      if (e++, we()) return he(z), true;
-      if (!Lr(r[e])) return e = z, false;
+      if (e++, we()) return he(J), true;
+      if (!Lr(r[e])) return e = J, false;
     }
     for (; Lr(r[e]); ) e++;
     if (r[e] === ".") {
-      if (e++, we()) return he(z), true;
-      if (!Lr(r[e])) return e = z, false;
+      if (e++, we()) return he(J), true;
+      if (!Lr(r[e])) return e = J, false;
       for (; Lr(r[e]); ) e++;
     }
     if (r[e] === "e" || r[e] === "E") {
-      if (e++, (r[e] === "-" || r[e] === "+") && e++, we()) return he(z), true;
-      if (!Lr(r[e])) return e = z, false;
+      if (e++, (r[e] === "-" || r[e] === "+") && e++, we()) return he(J), true;
+      if (!Lr(r[e])) return e = J, false;
       for (; Lr(r[e]); ) e++;
     }
-    if (!we()) return e = z, false;
-    if (e > z) {
-      let oe = r.slice(z, e), se = /^0\d/.test(oe);
+    if (!we()) return e = J, false;
+    if (e > J) {
+      let oe = r.slice(J, e), se = /^0\d/.test(oe);
       return t += se ? `"${oe}"` : oe, true;
     }
     return false;
@@ -77293,19 +77311,19 @@ ${t}
   function L() {
     return U("true", "true") || U("false", "false") || U("null", "null") || U("True", "true") || U("False", "false") || U("None", "null");
   }
-  function U(z, oe) {
-    return r.slice(e, e + z.length) === z ? (t += oe, e += z.length, true) : false;
+  function U(J, oe) {
+    return r.slice(e, e + J.length) === J ? (t += oe, e += J.length, true) : false;
   }
-  function H(z) {
+  function H(J) {
     let oe = e;
-    if (fl(r[e])) {
-      for (; e < r.length && dl(r[e]); ) e++;
+    if (ll(r[e])) {
+      for (; e < r.length && fl(r[e]); ) e++;
       let se = e;
       for (; jr(r, se); ) se++;
       if (r[se] === "(") return e = se + 1, a(), r[e] === ")" && (e++, r[e] === ";" && e++), true;
     }
-    for (; e < r.length && !ml(r[e]) && !jo(r[e]) && (!z || r[e] !== ":"); ) e++;
-    if (r[e - 1] === ":" && hl.test(r.substring(oe, e + 2))) for (; e < r.length && pl.test(r[e]); ) e++;
+    for (; e < r.length && !pl(r[e]) && !jo(r[e]) && (!J || r[e] !== ":"); ) e++;
+    if (r[e - 1] === ":" && dl.test(r.substring(oe, e + 2))) for (; e < r.length && hl.test(r[e]); ) e++;
     if (e > oe) {
       for (; jr(r, e - 1) && e > 0; ) e--;
       let se = r.slice(oe, e);
@@ -77314,24 +77332,24 @@ ${t}
   }
   function K() {
     if (r[e] === "/") {
-      let z = e;
+      let J = e;
       for (e++; e < r.length && (r[e] !== "/" || r[e - 1] === "\\"); ) e++;
-      return e++, t += `"${r.substring(z, e)}"`, true;
+      return e++, t += `"${r.substring(J, e)}"`, true;
     }
   }
-  function W(z) {
-    let oe = z;
+  function W(J) {
+    let oe = J;
     for (; oe > 0 && jr(r, oe); ) oe--;
     return oe;
   }
   function we() {
-    return e >= r.length || Io(r[e]) || jr(r, e);
+    return e >= r.length || No(r[e]) || jr(r, e);
   }
-  function he(z) {
-    t += `${r.slice(z, e)}0`;
+  function he(J) {
+    t += `${r.slice(J, e)}0`;
   }
-  function fe(z) {
-    throw new yr(`Invalid character ${JSON.stringify(z)}`, e);
+  function fe(J) {
+    throw new yr(`Invalid character ${JSON.stringify(J)}`, e);
   }
   function ye() {
     throw new yr(`Unexpected character ${JSON.stringify(r[e])}`, e);
@@ -77346,24 +77364,24 @@ ${t}
     throw new yr("Colon expected", e);
   }
   function ue() {
-    let z = r.slice(e, e + 6);
-    throw new yr(`Invalid unicode character "${z}"`, e);
+    let J = r.slice(e, e + 6);
+    throw new yr(`Invalid unicode character "${J}"`, e);
   }
 }
-function nw(r, e) {
+function rw(r, e) {
   return r[e] === "*" && r[e + 1] === "/";
 }
-function El(r, e) {
+function Cl(r, e) {
   if (!r || r.trim() === "" || r === "{}") return "{}";
   try {
     return JSON.parse(r), e?.debug("\u5DE5\u5177\u8C03\u7528\u53C2\u6570\u6807\u51C6JSON\u89E3\u6790\u6210\u529F / Tool arguments standard JSON parsing successful"), r;
   } catch (t) {
     try {
-      let n = ag.default.parse(r);
+      let n = ig.default.parse(r);
       return e?.debug("\u5DE5\u5177\u8C03\u7528\u53C2\u6570JSON5\u89E3\u6790\u6210\u529F / Tool arguments JSON5 parsing successful"), JSON.stringify(n);
     } catch (n) {
       try {
-        let s = Cl(r);
+        let s = bl(r);
         return e?.debug("\u5DE5\u5177\u8C03\u7528\u53C2\u6570\u5B89\u5168\u4FEE\u590D\u6210\u529F / Tool arguments safely repaired"), s;
       } catch (s) {
         return e?.error(`JSON\u89E3\u6790\u5931\u8D25 / JSON parsing failed: ${t.message}. JSON5\u89E3\u6790\u5931\u8D25 / JSON5 parsing failed: ${n.message}. JSON\u4FEE\u590D\u5931\u8D25 / JSON repair failed: ${s.message}. \u8F93\u5165\u6570\u636E / Input data: ${JSON.stringify(r)}`), e?.debug("\u8FD4\u56DE\u5B89\u5168\u7684\u7A7A\u5BF9\u8C61\u4F5C\u4E3A\u540E\u5907\u65B9\u6848 / Returning safe empty object as fallback"), "{}";
@@ -77371,12 +77389,12 @@ function El(r, e) {
     }
   }
 }
-var Zi = class {
+var Qi = class {
   name = "enhancetool";
   async transformResponseOut(e) {
     if (e.headers.get("Content-Type")?.includes("application/json")) {
       let t = await e.json();
-      if (t?.choices?.[0]?.message?.tool_calls?.length) for (let n of t.choices[0].message.tool_calls) n.function?.arguments && (n.function.arguments = El(n.function.arguments, this.logger));
+      if (t?.choices?.[0]?.message?.tool_calls?.length) for (let n of t.choices[0].message.tool_calls) n.function?.arguments && (n.function.arguments = Cl(n.function.arguments, this.logger));
       return new Response(JSON.stringify(t), { status: e.status, statusText: e.statusText, headers: e.headers });
     } else if (e.headers.get("Content-Type")?.includes("stream")) {
       if (!e.body) return e;
@@ -77384,16 +77402,16 @@ var Zi = class {
         let E = e.body.getReader(), P = (g, b, R) => {
           let S = g.split(`
 `);
-          for (let I of S) I.trim() && b.enqueue(R.encode(I + `
+          for (let N of S) N.trim() && b.enqueue(R.encode(N + `
 `));
         }, v = (g, b, R) => {
           let S = "";
           try {
-            S = El(s.arguments || "", this.logger);
+            S = Cl(s.arguments || "", this.logger);
           } catch (H) {
             console.error(`${H.message} ${H.stack}  \u5DE5\u5177\u8C03\u7528\u53C2\u6570\u89E3\u6790\u5931\u8D25: ${JSON.stringify(s)}`), S = s.arguments || "";
           }
-          let I = { role: "assistant", tool_calls: [{ function: { name: s.name, arguments: S }, id: s.id, index: s.index, type: "function" }] }, L = { ...g, choices: [{ ...g.choices[0], delta: I }] };
+          let N = { role: "assistant", tool_calls: [{ function: { name: s.name, arguments: S }, id: s.id, index: s.index, type: "function" }] }, L = { ...g, choices: [{ ...g.choices[0], delta: N }] };
           L.choices[0].delta.content !== void 0 && delete L.choices[0].delta.content;
           let U = `data: ${JSON.stringify(L)}
 
@@ -77402,9 +77420,9 @@ var Zi = class {
         }, A = (g, b) => {
           let { controller: R, encoder: S } = b;
           if (g.startsWith("data: ") && g.trim() !== "data: [DONE]") {
-            let I = g.slice(6);
+            let N = g.slice(6);
             try {
-              let L = JSON.parse(I);
+              let L = JSON.parse(N);
               if (L.choices?.[0]?.delta?.tool_calls?.length) {
                 let H = L.choices[0].delta.tool_calls[0];
                 if (typeof s.index > "u") {
@@ -77449,17 +77467,17 @@ var Zi = class {
             let R;
             try {
               R = t.decode(b, { stream: true });
-            } catch (I) {
-              console.warn("Failed to decode chunk", I);
+            } catch (N) {
+              console.warn("Failed to decode chunk", N);
               continue;
             }
             if (R.length === 0) continue;
             if (h += R, h.length > 1e6) {
               console.warn("Buffer size exceeds limit, processing partial data");
-              let I = h.split(`
+              let N = h.split(`
 `);
-              h = I.pop() || "";
-              for (let L of I) if (L.trim()) try {
+              h = N.pop() || "";
+              for (let L of N) if (L.trim()) try {
                 A(L, { controller: _, encoder: n, hasTextContent: () => a, setHasTextContent: (U) => a = U, reasoningContent: () => u, appendReasoningContent: (U) => u += U, isReasoningComplete: () => l, setReasoningComplete: (U) => l = U });
               } catch (U) {
                 console.error("Error processing line:", L, U), _.enqueue(n.encode(L + `
@@ -77470,10 +77488,10 @@ var Zi = class {
             let S = h.split(`
 `);
             h = S.pop() || "";
-            for (let I of S) if (I.trim()) try {
-              A(I, { controller: _, encoder: n, hasTextContent: () => a, setHasTextContent: (L) => a = L, reasoningContent: () => u, appendReasoningContent: (L) => u += L, isReasoningComplete: () => l, setReasoningComplete: (L) => l = L });
+            for (let N of S) if (N.trim()) try {
+              A(N, { controller: _, encoder: n, hasTextContent: () => a, setHasTextContent: (L) => a = L, reasoningContent: () => u, appendReasoningContent: (L) => u += L, isReasoningComplete: () => l, setReasoningComplete: (L) => l = L });
             } catch (L) {
-              console.error("Error processing line:", I, L), _.enqueue(n.encode(I + `
+              console.error("Error processing line:", N, L), _.enqueue(n.encode(N + `
 `));
             }
           }
@@ -77493,7 +77511,7 @@ var Zi = class {
     return e;
   }
 };
-var ea = class {
+var Zi = class {
   constructor(e) {
     this.options = e;
     this.enable = this.options?.enable ?? true;
@@ -77507,24 +77525,24 @@ var ea = class {
       if (t?.role === "user" && typeof t.content == "string") {
         let n = t.content, s = { "Quick:": { effort: "low", verbosity: "low" }, "Deep:": { effort: "high", verbosity: "medium" }, "Explain:": { effort: "medium", verbosity: "high" }, "Brief:": { effort: "medium", verbosity: "low" } }, a = { "#quick": { effort: "low", verbosity: "low" }, "#deep": { effort: "high", verbosity: "medium" }, "#explain": { effort: "medium", verbosity: "high" }, "#brief": { effort: "medium", verbosity: "low" } }, u = n, l = false;
         for (let [f, h] of Object.entries(s)) if (n.startsWith(f)) {
-          e.reasoning_effort || (e.reasoning_effort = h.effort), e.verbosity || (e.verbosity = h.verbosity), u = n.substring(f.length).trim(), l = true, console.log(`[REASONING TRANSFORMER] Applied prefix token "${f}" -> effort: ${h.effort}, verbosity: ${h.verbosity}`), this.logger?.info({ token: f, params: h }, "Applied reasoning token from prompt prefix");
+          e.reasoning_effort || (e.reasoning_effort = h.effort), e.verbosity || (e.verbosity = h.verbosity), u = n.substring(f.length).trim(), l = true, this.logger?.info({ token: f, params: h }, "Applied reasoning token from prompt prefix");
           break;
         }
         for (let [f, h] of Object.entries(a)) if (n.includes(f)) {
-          e.reasoning_effort || (e.reasoning_effort = h.effort), e.verbosity || (e.verbosity = h.verbosity), u = u.replace(f, "").trim(), l = true, console.log(`[REASONING TRANSFORMER] Applied hashtag token "${f}" -> effort: ${h.effort}, verbosity: ${h.verbosity}`), this.logger?.info({ hashtag: f, params: h }, "Applied reasoning hashtag from prompt");
+          e.reasoning_effort || (e.reasoning_effort = h.effort), e.verbosity || (e.verbosity = h.verbosity), u = u.replace(f, "").trim(), l = true, this.logger?.info({ hashtag: f, params: h }, "Applied reasoning hashtag from prompt");
           break;
         }
         l && (t.content = u);
       }
     }
-    if (e.reasoning && console.log("[REASONING TRANSFORMER] Input reasoning:", JSON.stringify(e.reasoning)), (e.thinking?.type === "enabled" || e.enable_thinking) && (console.log("[REASONING TRANSFORMER] Converting thinking to reasoning_effort"), e.reasoning_effort = "medium", delete e.thinking, delete e.enable_thinking), e.reasoning && typeof e.reasoning == "object") {
-      if (console.log("[REASONING TRANSFORMER] Processing reasoning object:", JSON.stringify(e.reasoning)), "max_tokens" in e.reasoning) {
+    if ((e.thinking?.type === "enabled" || e.enable_thinking) && (e.reasoning_effort = "medium", delete e.thinking, delete e.enable_thinking), e.reasoning && typeof e.reasoning == "object") {
+      if ("max_tokens" in e.reasoning) {
         let t = e.reasoning.max_tokens, n = t > 1e3 ? "high" : t > 500 ? "medium" : "minimal";
-        console.log(`[REASONING TRANSFORMER] Converting max_tokens ${t} to effort: ${n}`), e.reasoning_effort = n;
-      } else "effort" in e.reasoning ? (console.log("[REASONING TRANSFORMER] Converting reasoning.effort to reasoning_effort"), e.reasoning_effort = e.reasoning.effort) : (console.log("[REASONING TRANSFORMER] Unknown reasoning format, removing to avoid API error:", JSON.stringify(e.reasoning)), delete e.reasoning);
+        e.reasoning_effort = n;
+      } else "effort" in e.reasoning ? e.reasoning_effort = e.reasoning.effort : delete e.reasoning;
       delete e.reasoning;
     }
-    return e.reasoning_effort ? console.log("[REASONING TRANSFORMER] Final reasoning_effort parameter:", e.reasoning_effort) : console.log("[REASONING TRANSFORMER] No reasoning_effort parameter in final request"), e;
+    return e;
   }
   async transformResponseOut(e) {
     if (!this.enable) return e;
@@ -77617,7 +77635,7 @@ var ea = class {
     return e;
   }
 };
-var ta = class {
+var ea = class {
   constructor(e) {
     this.options = e;
     this.max_tokens = this.options?.max_tokens, this.temperature = this.options?.temperature, this.top_p = this.options?.top_p, this.top_k = this.options?.top_k, this.repetition_penalty = this.options?.repetition_penalty;
@@ -77632,13 +77650,13 @@ var ta = class {
     return e.max_tokens && e.max_tokens > this.max_tokens && (e.max_tokens = this.max_tokens), typeof this.temperature < "u" && (e.temperature = this.temperature), typeof this.top_p < "u" && (e.top_p = this.top_p), typeof this.top_k < "u" && (e.top_k = this.top_k), typeof this.repetition_penalty < "u" && (e.repetition_penalty = this.repetition_penalty), e;
   }
 };
-var ra = class {
+var ta = class {
   static TransformerName = "maxcompletiontokens";
   async transformRequestIn(e) {
     return e.max_tokens && (e.max_completion_tokens = e.max_tokens, delete e.max_tokens), e;
   }
 };
-function ug(r) {
+function ag(r) {
   let e = [];
   for (let n = 0; n < r.messages.length; n++) {
     let s = r.messages[n], a = n === r.messages.length - 1, u = s.role === "assistant", l = [];
@@ -77649,14 +77667,14 @@ function ug(r) {
   let t = { anthropic_version: "vertex-2023-10-16", messages: e, max_tokens: r.max_tokens || 1e3, stream: r.stream || false, ...r.temperature && { temperature: r.temperature } };
   return r.tools && r.tools.length > 0 && (t.tools = r.tools.map((n) => ({ name: n.function.name, description: n.function.description, input_schema: n.function.parameters }))), r.tool_choice && (r.tool_choice === "auto" || r.tool_choice === "none" ? t.tool_choice = r.tool_choice : typeof r.tool_choice == "string" && (t.tool_choice = { type: "tool", name: r.tool_choice })), t;
 }
-function cg(r) {
+function ug(r) {
   let e = r, n = { messages: e.messages.map((s) => {
     let a = s.content.map((u) => u.type === "text" ? { type: "text", text: u.text || "" } : u.type === "image" && u.source ? { type: "image_url", image_url: { url: u.source.data }, media_type: u.source.media_type } : { type: "text", text: "" });
     return { role: s.role, content: a };
   }), model: r.model || "claude-sonnet-4@20250514", max_tokens: e.max_tokens, temperature: e.temperature, stream: e.stream };
   return e.tools && e.tools.length > 0 && (n.tools = e.tools.map((s) => ({ type: "function", function: { name: s.name, description: s.description, parameters: { type: "object", properties: s.input_schema.properties, required: s.input_schema.required, additionalProperties: s.input_schema.additionalProperties, $schema: s.input_schema.$schema } } }))), e.tool_choice && (typeof e.tool_choice == "string" ? n.tool_choice = e.tool_choice : e.tool_choice.type === "tool" && (n.tool_choice = e.tool_choice.name)), n;
 }
-async function lg(r, e, t) {
+async function cg(r, e, t) {
   if (r.headers.get("Content-Type")?.includes("application/json")) {
     let n = await r.json(), s;
     n.tool_use && n.tool_use.length > 0 && (s = n.tool_use.map((u) => ({ id: u.id, type: "function", function: { name: u.name, arguments: JSON.stringify(u.input) } })));
@@ -77730,9 +77748,9 @@ async function lg(r, e, t) {
   }
   return r;
 }
-async function ow() {
+async function nw() {
   try {
-    let { GoogleAuth: r } = await Promise.resolve().then(() => zr(ll(), 1));
+    let { GoogleAuth: r } = await Promise.resolve().then(() => Jr(cl(), 1));
     return (await (await new r({ scopes: ["https://www.googleapis.com/auth/cloud-platform"] }).getClient()).getAccessToken()).token || "";
   } catch (r) {
     throw console.error("Error getting access token:", r), new Error(`Failed to get access token for Vertex AI. Please ensure you have set up authentication using one of these methods:
@@ -77741,7 +77759,7 @@ async function ow() {
 3. Use Google Cloud environment with default service account`);
   }
 }
-var na = class {
+var ra = class {
   name = "vertex-claude";
   async transformRequestIn(e, t) {
     let n = process.env.GOOGLE_CLOUD_PROJECT, s = process.env.GOOGLE_CLOUD_LOCATION || "us-east5";
@@ -77752,40 +77770,40 @@ var na = class {
       console.error("Error extracting project_id from GOOGLE_APPLICATION_CREDENTIALS:", u);
     }
     if (!n) throw new Error("Project ID is required for Vertex AI. Set GOOGLE_CLOUD_PROJECT environment variable or ensure project_id is in GOOGLE_APPLICATION_CREDENTIALS file.");
-    let a = await ow();
-    return { body: ug(e), config: { url: new URL(`/v1/projects/${n}/locations/${s}/publishers/anthropic/models/${e.model}:${e.stream ? "streamRawPredict" : "rawPredict"}`, `https://${s}-aiplatform.googleapis.com`).toString(), headers: { Authorization: `Bearer ${a}`, "Content-Type": "application/json" } } };
+    let a = await nw();
+    return { body: ag(e), config: { url: new URL(`/v1/projects/${n}/locations/${s}/publishers/anthropic/models/${e.model}:${e.stream ? "streamRawPredict" : "rawPredict"}`, `https://${s}-aiplatform.googleapis.com`).toString(), headers: { Authorization: `Bearer ${a}`, "Content-Type": "application/json" } } };
   }
   async transformRequestOut(e) {
-    return cg(e);
+    return ug(e);
   }
   async transformResponseOut(e) {
-    return lg(e, this.name, this.logger);
+    return cg(e, this.name, this.logger);
   }
 };
-function Al(r) {
+function El(r) {
   return typeof r == "string" ? r : Array.isArray(r) ? r.map((e) => typeof e == "string" ? e : e.type === "text" && e.text ? e.text : "").join("") : "";
 }
-var oa = class {
+var na = class {
   name = "cerebras";
   async transformRequestIn(e, t) {
     let n = JSON.parse(JSON.stringify(e));
     return n.messages && Array.isArray(n.messages) && (n.messages = n.messages.map((s) => {
       let a = { ...s };
-      return s.content !== void 0 && (a.content = Al(s.content)), s.role === "system" && s.content !== void 0 && (a.content = Al(s.content)), a;
-    })), n.system !== void 0 && (n.system = Al(n.system)), { body: n, config: { headers: { Authorization: `Bearer ${t.apiKey}`, "Content-Type": "application/json" } } };
+      return s.content !== void 0 && (a.content = El(s.content)), s.role === "system" && s.content !== void 0 && (a.content = El(s.content)), a;
+    })), n.system !== void 0 && (n.system = El(n.system)), { body: n, config: { headers: { Authorization: `Bearer ${t.apiKey}`, "Content-Type": "application/json" } } };
   }
   async transformResponseOut(e) {
     return e;
   }
 };
-var sa = class {
+var oa = class {
   name = "streamoptions";
   async transformRequestIn(e) {
     return e.stream && (e.stream_options = { include_usage: true }), e;
   }
 };
-var fg = { AnthropicTransformer: Es, GeminiTransformer: Ss, VertexGeminiTransformer: Gi, VertexClaudeTransformer: na, DeepseekTransformer: Wi, TooluseTransformer: Ji, OpenrouterTransformer: zi, OpenAITransformer: Vi, MaxTokenTransformer: Ki, GroqTransformer: Yi, CleancacheTransformer: Xi, EnhanceToolTransformer: Zi, ReasoningTransformer: ea, SamplingTransformer: ta, MaxCompletionTokens: ra, CerebrasTransformer: oa, StreamOptionsTransformer: sa };
-var ia = class {
+var lg = { AnthropicTransformer: Cs, GeminiTransformer: Ds, VertexGeminiTransformer: Hi, VertexClaudeTransformer: ra, DeepseekTransformer: Gi, TooluseTransformer: Wi, OpenrouterTransformer: zi, OpenAITransformer: Ji, MaxTokenTransformer: Vi, GroqTransformer: Ki, CleancacheTransformer: Yi, EnhanceToolTransformer: Qi, ReasoningTransformer: Zi, SamplingTransformer: ea, MaxCompletionTokens: ta, CerebrasTransformer: na, StreamOptionsTransformer: oa };
+var sa = class {
   constructor(e, t) {
     this.configService = e;
     this.logger = t;
@@ -77845,7 +77863,7 @@ Stack: ${e.stack}`);
   }
   async registerDefaultTransformersInternal() {
     try {
-      Object.values(fg).forEach((e) => {
+      Object.values(lg).forEach((e) => {
         if ("TransformerName" in e && typeof e.TransformerName == "string") this.registerTransformer(e.TransformerName, e);
         else {
           let t = new e();
@@ -77861,19 +77879,19 @@ Stack: ${e.stack}`);
     for (let t of e) await this.registerTransformerFromConfig(t);
   }
 };
-function aw(r) {
+function iw(r) {
   let e = (0, import_fastify.default)({ bodyLimit: 52428800, logger: r });
-  return e.setErrorHandler(Mf), e.register(import_cors.default), e;
+  return e.setErrorHandler(qf), e.register(import_cors.default), e;
 }
-var wl = class {
+var Al = class {
   app;
   configService;
   llmService;
   providerService;
   transformerService;
   constructor(e = {}) {
-    this.app = aw(e.logger ?? true), this.configService = new gs(e), this.transformerService = new ia(this.configService, this.app.log), this.transformerService.initialize().finally(() => {
-      this.providerService = new _s(this.configService, this.transformerService, this.app.log), this.llmService = new ys(this.providerService);
+    this.app = iw(e.logger ?? true), this.configService = new ms(e), this.transformerService = new sa(this.configService, this.app.log), this.transformerService.initialize().finally(() => {
+      this.providerService = new ys(this.configService, this.transformerService, this.app.log), this.llmService = new gs(this.providerService);
     });
   }
   async register(e, t) {
@@ -77896,7 +77914,7 @@ var wl = class {
         } catch (a) {
           return n.log.error("Error in modelProviderMiddleware:", a), s.code(500).send({ error: "Internal server error" });
         }
-      }), this.app.register(Gf);
+      }), this.app.register(Hf);
       let e = await this.app.listen({ port: parseInt(this.configService.get("PORT") || "3000", 10), host: this.configService.get("HOST") || "127.0.0.1" });
       this.app.log.info(`\u{1F680} LLMs API server listening on ${e}`);
       let t = async (n) => {
@@ -77908,7 +77926,7 @@ var wl = class {
     }
   }
 };
-var aR = wl;
+var iR = Al;
 
 // src/server.ts
 init_utils();
@@ -77916,7 +77934,7 @@ init_utils();
 var import_path2 = require("path");
 var import_static = __toESM(require_static());
 var createServer = (config) => {
-  const server = new aR(config);
+  const server = new iR(config);
   server.app.get("/api/config", async (req, reply) => {
     return await readConfigFile();
   });
@@ -78348,8 +78366,8 @@ function savePid(pid) {
 function cleanupPidFile() {
   if ((0, import_fs2.existsSync)(PID_FILE)) {
     try {
-      const fs7 = require("fs");
-      fs7.unlinkSync(PID_FILE);
+      const fs6 = require("fs");
+      fs6.unlinkSync(PID_FILE);
     } catch (e) {
     }
   }
