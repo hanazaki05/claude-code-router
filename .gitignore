@@ -4,3 +4,4 @@ log.txt
 .idea
 dist.claude/settings.local.json
 .serena/
+dist/
