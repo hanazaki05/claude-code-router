@@ -471,8 +471,23 @@ export async function parseStatusLineData(input: StatusLineInput): Promise<strin
           model = message.message.model;
           
           if (message.message.usage) {
-            inputTokens = message.message.usage.input_tokens;
-            outputTokens = message.message.usage.output_tokens;
+            // Handle both new format (input_tokens/output_tokens) and old broken format
+            // First try the new correct format
+            if (message.message.usage.input_tokens !== undefined && message.message.usage.output_tokens !== undefined) {
+              inputTokens = message.message.usage.input_tokens;
+              outputTokens = message.message.usage.output_tokens;
+            }
+            // Fall back to old format if available (though this may be 0 due to the double conversion bug)
+            else if (message.message.usage.prompt_tokens !== undefined && message.message.usage.completion_tokens !== undefined) {
+              inputTokens = message.message.usage.prompt_tokens || 0;
+              outputTokens = message.message.usage.completion_tokens || 0;
+            }
+            // Handle _openai_original format if present
+            else if (message.message.usage._openai_original) {
+              const orig = message.message.usage._openai_original;
+              inputTokens = orig.prompt_tokens || 0;
+              outputTokens = orig.completion_tokens || 0;
+            }
           }
           break;
         }

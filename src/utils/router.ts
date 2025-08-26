@@ -129,13 +129,43 @@ const getUseModel = async (
     log("Using think model for ", req.body.thinking);
     return config.Router.think;
   }
+  
+  // Debug: Log all tools being sent
+  if (Array.isArray(req.body.tools) && req.body.tools.length > 0) {
+    log("🔧 Request has tools:", req.body.tools.map((t: any) => t.type || t.name).join(", "));
+  }
   if (
     Array.isArray(req.body.tools) &&
-    req.body.tools.some((tool: any) => tool.type?.startsWith("web_search")) &&
+    req.body.tools.some((tool: any) => 
+      tool.type?.startsWith("web_search") || 
+      tool.name === "WebSearch" ||
+      tool.name?.toLowerCase().includes("websearch")
+    ) &&
     config.Router.webSearch
   ) {
+    log("Using webSearch model for tools:", req.body.tools.map((t: any) => t.type || t.name).join(", "));
     return config.Router.webSearch;
   }
+  
+  // Check if messages contain images and route appropriately
+  if (req.body.messages) {
+    const hasImage = req.body.messages.some((msg: any) => {
+      if (msg.content && Array.isArray(msg.content)) {
+        return msg.content.some((part: any) => 
+          part.type === 'image' || part.type === 'image_url'
+        );
+      }
+      return false;
+    });
+    
+    if (hasImage) {
+      // For now, use the default model but log a warning about image size
+      log("⚠️ Request contains images - may exceed token limits");
+      // Could route to a specific image-capable model if configured
+      // return config.Router.imageModel || config.Router.default;
+    }
+  }
+  
   return config.Router!.default;
 };
 
