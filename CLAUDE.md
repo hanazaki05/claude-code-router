@@ -137,3 +137,23 @@ This project is a TypeScript-based router for Claude Code requests. It allows ro
 **Status**: ✅ RESOLVED - Fixed via inline token system and transformer improvements
 
 **Resolution**: Implemented comprehensive inline reasoning control tokens and fixed all GPT-5 parameter compatibility issues through proper transformer chain configuration.
+
+### **Startup Error Handling (IMPLEMENTED 2025-08-26)**
+
+**Problem**: Service startup failures showed generic "Service startup timeout. Please check the logs." without specific error details, making debugging difficult.
+
+**Solution Implemented**:
+- **Error Capture**: Spawn process now captures both stdout and stderr to temporary files
+- **Detailed Error Display**: Startup failures show complete error messages and stack traces
+- **Context-Aware Messages**: Added specific handling for common issues:
+  - Port conflicts (`EADDRINUSE`)
+  - Route conflicts (`DUPLICATED_ROUTE`)
+  - Permission errors (`EACCES`)
+- **Proper Error Propagation**: LLMS server throws errors instead of calling `process.exit()` 
+- **Clean Error Output**: Errors are formatted with visual separators for readability
+
+**Usage**: When `ccr start` fails, you'll now see the actual error instead of a generic timeout message.
+
+**Key Files**:
+- `src/cli.ts`: Error capture and display logic
+- `src/index.ts`: Enhanced error context and propagation
