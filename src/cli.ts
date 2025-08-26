@@ -13,6 +13,7 @@ import { spawn, exec } from "child_process";
 import { PID_FILE, REFERENCE_COUNT_FILE } from "./constants";
 import fs, { existsSync, readFileSync } from "fs";
 import { join } from "path";
+import { tmpdir } from "os";
 
 const command = process.argv[2];
 
@@ -65,9 +66,14 @@ async function main() {
       
       console.log("Starting claude code router service...");
       const cliPath = join(__dirname, "cli.js");
+      
+      // Enhanced error handling: Capture both stdout and stderr to show detailed 
+      // startup failures instead of generic "timeout" messages
+      const errorFile = join(tmpdir(), `ccr-startup-error-${Date.now()}.log`);
+      
       const startProcess = spawn("node", [cliPath, "start-direct"], {
         detached: true,
-        stdio: "ignore",
+        stdio: ["ignore", fs.openSync(errorFile, "w"), fs.openSync(errorFile, "a")],
       });
 
       startProcess.on("error", (error) => {
@@ -78,15 +84,37 @@ async function main() {
       startProcess.unref();
       
       if (await waitForService()) {
+        // Clean up error file on success
+        try {
+          fs.unlinkSync(errorFile);
+        } catch {}
         console.log("✅ Service started successfully in the background.");
       } else {
-        console.error("Service startup timeout. Please check the logs.");
+        // Read and display any errors that were captured
+        try {
+          const errors = fs.readFileSync(errorFile, "utf-8");
+          if (errors.trim()) {
+            console.error("\n❌ Service startup failed with errors:");
+            console.error("─".repeat(50));
+            console.error(errors);
+            console.error("─".repeat(50));
+          } else {
+            console.error("Service startup timeout. Please check the logs.");
+          }
+          fs.unlinkSync(errorFile);
+        } catch {
+          console.error("Service startup timeout. Please check the logs.");
+        }
         process.exit(1);
       }
       break;
     case "start-direct":
       // This is called by the detached process to actually start the server
-      run();
+      run().catch((error) => {
+        console.error("Failed to start server:", error);
+        console.error("Stack trace:", error.stack);
+        process.exit(1);
+      });
       break;
     case "stop":
       try {

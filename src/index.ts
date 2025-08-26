@@ -150,18 +150,40 @@ async function run(options: RunOptions = {}) {
           const str = dataStr.slice(27);
           try {
             const message = JSON.parse(str);
+            console.log('[CCR DEBUG] Streaming message.usage:', JSON.stringify(message.usage, null, 2));
             sessionUsageCache.put(req.sessionId, message.usage);
           } catch {}
         }
 
         return originalStream;
       } else {
+        console.log('[CCR DEBUG] Non-streaming payload.usage:', JSON.stringify(payload.usage, null, 2));
         sessionUsageCache.put(req.sessionId, payload.usage);
       }
     }
     return payload;
   });
-  server.start();
+  console.log("About to start server on port", servicePort);
+  
+  try {
+    await server.start();
+    console.log("Server started successfully!");
+  } catch (error: any) {
+    console.error(`\n❌ Failed to start server on port ${servicePort}`);
+    
+    // Provide helpful error messages for common issues
+    if (error.message?.includes("EADDRINUSE")) {
+      console.error(`Port ${servicePort} is already in use. Try stopping any existing services or use a different port.`);
+    } else if (error.message?.includes("DUPLICATED_ROUTE")) {
+      console.error("Route conflict detected. This is likely a bug in the LLMS package:");
+      console.error(error.message);
+    } else if (error.message?.includes("EACCES")) {
+      console.error(`Permission denied for port ${servicePort}. Ports below 1024 require admin privileges.`);
+    }
+    
+    // Re-throw to let the caller handle it
+    throw error;
+  }
 }
 
 export { run };
