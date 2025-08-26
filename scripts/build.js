@@ -25,7 +25,6 @@ try {
   execSync('cd ui && npm run build', { stdio: 'inherit' });
   
   // Copy the built UI index.html to dist
-  console.log('Copying UI build artifacts...');
   execSync('shx cp ui/dist/index.html dist/index.html', { stdio: 'inherit' });
   
   console.log('Build completed successfully!');
